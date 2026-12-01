@@ -19,12 +19,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = await getProduit(slug);
   if (!p || !p.actif) return { title: "Produit introuvable" };
-  return meta({
-    titre: `${p.nom} – ${prix(p.prix)}`,
+  // Titre court pour Google (environ 60 caractères affichés) : « … reconditionné – 179,00 € | GCS »
+  const titre = `${p.nom.replace(/ – Reconditionné Grade \S+$/, " reconditionné")} – ${prix(p.prix)}`;
+  const base = meta({
+    titre,
     description: `${p.description} Livraison ou retrait gratuit à Montpellier.`.slice(0, 160),
     chemin: `/boutique/${p.slug}`,
     image: p.images[0],
   });
+  return titre.length > 52 ? { ...base, title: { absolute: `${titre} | GCS` } } : base;
 }
 
 export default async function PageProduit({ params }: { params: Promise<{ slug: string }> }) {

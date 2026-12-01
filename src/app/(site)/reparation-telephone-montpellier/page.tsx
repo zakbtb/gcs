@@ -15,7 +15,7 @@ import { arianeJsonLd, faqJsonLd, meta } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata = meta({
-  titre: "Réparation téléphone Montpellier – iPhone, écran, batterie en 30 min",
+  titre: "Réparation téléphone – écran, batterie en 30 min",
   description:
     "Réparation de téléphone à Montpellier : écran, batterie, caméra, connecteur, désoxydation, consoles et PC. Prix affichés en ligne, diagnostic gratuit, réparation iPhone en 30 min, garantie.",
   chemin: "/reparation-telephone-montpellier",

@@ -10,7 +10,7 @@ import { meta } from "@/lib/seo";
 import { estACompleter } from "@/lib/format";
 
 export const metadata = meta({
-  titre: "Contact – Boutique GCS à Montpellier (horaires, accès, Snapchat)",
+  titre: "Contact, horaires et accès de la boutique",
   description:
     "Contactez GCS à Montpellier : formulaire, téléphone, Snapchat gcs34070, horaires d'ouverture et plan d'accès de la boutique de réparation et création web.",
   chemin: "/contact",

@@ -8,7 +8,7 @@ import { prixCourt } from "@/lib/format";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta({
-  titre: "Téléphones reconditionnés, carte grise, recharge, billets, transfert d'argent",
+  titre: "Carte grise, recharge, billets, transfert d'argent",
   description:
     "À Montpellier, GCS vend et rachète des téléphones reconditionnés garantis, et s'occupe de vos démarches : carte grise, recharge mobile, transfert de crédit, billets d'avion, bus et train, hôtels, location de voiture, transfert d'argent, point relais.",
   chemin: "/services",

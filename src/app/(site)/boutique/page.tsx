@@ -15,7 +15,7 @@ import { prix, prixCourt } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata = meta({
-  titre: "Boutique GCS Montpellier – iPhone reconditionnés, accessoires, protection hydrogel",
+  titre: "iPhone reconditionnés, accessoires et hydrogel",
   description: `iPhone et iPad reconditionnés garantis ${boutique.garantieReconditionneMois} mois, chargeurs, câbles, écouteurs, batteries externes et protection d'écran hydrogel dès ${prixCourt(hydrogel.types[0].prix)}. Retrait gratuit à Montpellier ou livraison.`,
   chemin: "/boutique",
 });

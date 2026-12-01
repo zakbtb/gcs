@@ -8,7 +8,7 @@ import { prixCourt } from "@/lib/format";
 import donnees from "../../../../../data/hydrogel-modeles.json";
 
 export const metadata = meta({
-  titre: `Protection d'écran hydrogel à Montpellier – dès ${prixCourt(hydrogel.types[0].prix)} posée`,
+  titre: `Protection hydrogel posée dès ${prixCourt(hydrogel.types[0].prix)}`,
   description: `Film hydrogel découpé sur mesure pour iPhone, Samsung, Xiaomi, Redmi, Oppo, Pixel… Transparent ${prixCourt(hydrogel.types[0].prix)}, anti-espion ${prixCourt(hydrogel.types[1].prix)}, pose en boutique GCS à Montpellier.`,
   chemin: "/boutique/protection-hydrogel",
 });

@@ -12,7 +12,7 @@ import { arianeJsonLd, faqJsonLd, meta } from "@/lib/seo";
 import { prixCourt } from "@/lib/format";
 
 export const metadata = meta({
-  titre: "Création de site web à Montpellier – vitrine, e-commerce, refonte",
+  titre: "Création de site web – vitrine, e-commerce, refonte",
   description:
     `Création de sites web à Montpellier pour artisans, commerçants et PME : site vitrine dès ${prixCourt(offresWeb[0].prixDepuis ?? 0)}, boutique en ligne, refonte, maintenance et référencement local Google. Devis gratuit sous 48 h.`,
   chemin: "/creation-site-web-montpellier",

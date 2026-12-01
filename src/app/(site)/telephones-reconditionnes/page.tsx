@@ -10,7 +10,7 @@ import { prixCourt } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata = meta({
-  titre: `iPhone reconditionnés et d'occasion à Montpellier – garantis ${boutique.garantieReconditionneMois} mois`,
+  titre: `iPhone reconditionnés garantis ${boutique.garantieReconditionneMois} mois`,
   description:
     `iPhone et iPad reconditionnés ou d'occasion testés, garantis ${boutique.garantieReconditionneMois} mois. Retrait gratuit à la boutique GCS de Montpellier ou livraison, disponibles en 24 h pour toute commande passée avant 19 h.`,
   chemin: "/telephones-reconditionnes",

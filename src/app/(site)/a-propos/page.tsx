@@ -5,7 +5,7 @@ import { entreprise } from "@/config/entreprise";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta({
-  titre: "À propos de GCS – Global Connect Services, Montpellier",
+  titre: "À propos de GCS – Global Connect Services",
   description:
     "GCS (Global Connect Services) est une entreprise montpelliéraine de réparation de smartphones et de création de sites web. Découvrez notre histoire et nos valeurs.",
   chemin: "/a-propos",
