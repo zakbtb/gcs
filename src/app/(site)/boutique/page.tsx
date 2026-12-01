@@ -51,8 +51,11 @@ export default async function Boutique() {
           ))}
         </ul>
         <nav aria-label="Rayons" className="mt-6 flex flex-wrap gap-2 text-sm">
-          {[["#hydrogel", "Protection hydrogel"], ["#telephones", "Téléphones & tablettes"], ["#accessoires", "Accessoires"]].map(([h, n]) => (
-            <a key={h} href={h} className="rounded-full border border-white/20 px-4 py-2 font-semibold hover:bg-white/10">{n}</a>
+          {([["#hydrogel", "Protection hydrogel", 0], ["#telephones", "Téléphones & tablettes", appareils.length], ["#accessoires", "Accessoires", accessoires.length]] as [string, string, number][]).filter(([h, , nb]) => h === "#hydrogel" || nb > 0).map(([h, n, nb]) => (
+            <a key={h} href={h} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 font-semibold hover:bg-white/10">
+              {n}
+              {nb > 0 && <span className="rounded-full bg-accent px-2 text-xs font-bold text-ink">{nb}</span>}
+            </a>
           ))}
         </nav>
       </HeroPage>

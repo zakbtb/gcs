@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight, BadgeCheck, Clock, ShieldCheck, Smartphone, Battery, Droplets, Unlock, Database,
-  Home as HomeIcon, Stethoscope, Gamepad2, Laptop, Store, RefreshCcw, Code2,
+  Home as HomeIcon, Stethoscope, Gamepad2, Laptop, Store, RefreshCcw, Code2, Wrench,
 } from "lucide-react";
 import { VisuelHero } from "@/components/accueil/VisuelHero";
 import { BanniereHydrogel } from "@/components/hydrogel/BanniereHydrogel";
@@ -100,6 +100,30 @@ export default async function Accueil() {
         </div>
       </section>
 
+      {/* ============ ACCÈS RAPIDE ============ */}
+      <section className="py-10 sm:py-14" aria-labelledby="titre-acces">
+        <div className="container-x">
+          <h2 id="titre-acces" className="text-xl font-semibold sm:text-2xl">Que cherchez-vous ?</h2>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {[
+              { i: Wrench, t: "Faire réparer mon téléphone", d: "Prix en ligne, diagnostic gratuit", href: "/reparation-telephone-montpellier#simulateur" },
+              { i: ShieldCheck, t: "Protéger mon écran", d: "Film hydrogel découpé sur mesure", href: "/boutique/protection-hydrogel" },
+              { i: Smartphone, t: "Acheter un téléphone", d: `iPhone reconditionnés garantis ${boutique.garantieReconditionneMois} mois`, href: "/telephones-reconditionnes" },
+              { i: Store, t: "Faire une démarche", d: "Carte grise, recharge, billets, colis", href: "/services" },
+            ].map(({ i: I, t, d, href }) => (
+              <li key={href}>
+                <Link href={href} className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-ink sm:p-5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><I className="size-5" aria-hidden /></span>
+                  <span className="text-sm font-semibold sm:text-base">{t}</span>
+                  <span className="hidden text-sm text-muted sm:block">{d}</span>
+                  <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-brand">Voir <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ============ RÉPARATION ============ */}
       <section className="relative overflow-hidden bg-ink py-20 text-white sm:py-28" aria-labelledby="titre-rep">
         <div className="absolute right-0 top-0 size-[36rem] translate-x-1/3 -translate-y-1/3 rounded-full bg-brand/30 blur-[120px]" aria-hidden />
@@ -124,6 +148,26 @@ export default async function Accueil() {
             </Link>
           </div>
           <Simulateur tarifs={tarifs} compact garantieMois={boutique.garantieReparationMois} />
+        </div>
+      </section>
+
+      {/* ============ ENGAGEMENTS ============ */}
+      <section className="bg-white py-20 sm:py-24" aria-labelledby="titre-engagements">
+        <div className="container-x">
+          <EnTeteSection id="titre-engagements" centre surtitre="Pourquoi GCS" titre="Des engagements simples, tenus à chaque fois." />
+          <ol className="mt-14 grid gap-5 md:grid-cols-3">
+            {[
+              { n: "01", t: "Un prix annoncé avant d'intervenir", d: "Diagnostic gratuit, devis clair. Vous décidez en connaissance de cause, sans frais cachés." },
+              { n: "02", t: "Rapide, sans sacrifier la qualité", d: "Pièces sélectionnées et testées, réparations courantes en moins d'une heure." },
+              { n: "03", t: "Garanti et accompagné", d: `Réparations garanties ${boutique.garantieReparationMois} mois, téléphones reconditionnés garantis ${boutique.garantieReconditionneMois} mois. Une équipe que vous connaissez, joignable en boutique ou sur Snapchat.` },
+            ].map((e) => (
+              <li key={e.n} className="card p-7">
+                <span className="font-display text-4xl font-bold text-brand/25">{e.n}</span>
+                <h3 className="mt-4 text-xl font-semibold">{e.t}</h3>
+                <p className="mt-2 text-muted">{e.d}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -198,26 +242,6 @@ export default async function Accueil() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* ============ ENGAGEMENTS ============ */}
-      <section className="bg-white py-20 sm:py-24" aria-labelledby="titre-engagements">
-        <div className="container-x">
-          <EnTeteSection id="titre-engagements" centre surtitre="Pourquoi GCS" titre="Des engagements simples, tenus à chaque fois." />
-          <ol className="mt-14 grid gap-5 md:grid-cols-3">
-            {[
-              { n: "01", t: "Un prix annoncé avant d'intervenir", d: "Diagnostic gratuit, devis clair. Vous décidez en connaissance de cause, sans frais cachés." },
-              { n: "02", t: "Rapide, sans sacrifier la qualité", d: "Pièces sélectionnées et testées, réparations courantes en moins d'une heure." },
-              { n: "03", t: "Garanti et accompagné", d: `Réparations garanties ${boutique.garantieReparationMois} mois, téléphones reconditionnés garantis ${boutique.garantieReconditionneMois} mois. Une équipe que vous connaissez, joignable en boutique ou sur Snapchat.` },
-            ].map((e) => (
-              <li key={e.n} className="card p-7">
-                <span className="font-display text-4xl font-bold text-brand/25">{e.n}</span>
-                <h3 className="mt-4 text-xl font-semibold">{e.t}</h3>
-                <p className="mt-2 text-muted">{e.d}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 

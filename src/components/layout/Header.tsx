@@ -3,20 +3,52 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, ShoppingBag, X, Sparkles } from "lucide-react";
+import { ChevronDown, Menu, ShoppingBag, X, Sparkles } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { StatutOuverture } from "@/components/ui/StatutOuverture";
 import { usePanier } from "@/components/panier/PanierProvider";
 import { entreprise } from "@/config/entreprise";
 
-export const NAVIGATION = [
-  { href: "/reparation-telephone-montpellier", nom: "Réparation", vedette: true },
-  { href: "/boutique", nom: "Boutique" },
-  { href: "/telephones-reconditionnes", nom: "iPhone reconditionnés" },
-  { href: "/services", nom: "Services" },
-  { href: "/creation-site-web-montpellier", nom: "Sites web" },
-  { href: "/a-propos", nom: "À propos" },
-  { href: "/contact", nom: "Contact" },
+type LienNav = { href: string; nom: string; vedette?: boolean; aussi?: string[]; sous?: { href: string; nom: string }[] };
+
+/** Menu principal : 4 entrées, le reste est rangé dans les sous-menus. */
+export const NAVIGATION: LienNav[] = [
+  {
+    href: "/reparation-telephone-montpellier",
+    nom: "Réparation",
+    vedette: true,
+  },
+  {
+    href: "/boutique",
+    nom: "Boutique",
+    aussi: ["/telephones-reconditionnes"],
+    sous: [
+      { href: "/telephones-reconditionnes", nom: "iPhone reconditionnés" },
+      { href: "/boutique/protection-hydrogel", nom: "Protection hydrogel" },
+      { href: "/boutique#accessoires", nom: "Accessoires" },
+    ],
+  },
+  {
+    href: "/services",
+    nom: "Services",
+    aussi: ["/creation-site-web-montpellier"],
+    sous: [
+      { href: "/services#carte-grise", nom: "Carte grise & démarches" },
+      { href: "/services#billets-avion", nom: "Voyages & billets" },
+      { href: "/services#transfert-argent", nom: "Argent, colis, papiers" },
+      { href: "/services#estimation", nom: "Rachat de votre téléphone" },
+      { href: "/creation-site-web-montpellier", nom: "Création de sites web" },
+    ],
+  },
+  {
+    href: "/contact",
+    nom: "Contact",
+    aussi: ["/a-propos"],
+    sous: [
+      { href: "/contact", nom: "Adresse, horaires, message" },
+      { href: "/a-propos", nom: "À propos de GCS" },
+    ],
+  },
 ];
 
 export function Header() {
@@ -34,7 +66,8 @@ export function Header() {
     return () => window.removeEventListener("keydown", esc);
   }, [ouvert]);
 
-  const actif = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const sur = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const actif = (l: LienNav) => sur(l.href) || (l.aussi ?? []).some(sur);
 
   return (
     <>
@@ -58,19 +91,33 @@ export function Header() {
           <nav aria-label="Navigation principale" className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {NAVIGATION.map((l) => (
-                <li key={l.href}>
+                <li key={l.href} className="group relative">
                   <Link
                     href={l.href}
-                    aria-current={actif(l.href) ? "page" : undefined}
+                    aria-current={sur(l.href) ? "page" : undefined}
                     className={
                       l.vedette
-                        ? `ml-1 mr-2 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${actif(l.href) ? "bg-brand text-white" : "bg-brand-soft text-brand-strong hover:bg-brand hover:text-white"}`
-                        : `rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-surface ${actif(l.href) ? "text-brand-strong" : "text-ink/80 hover:text-ink"}`
+                        ? `ml-1 mr-2 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${actif(l) ? "bg-brand text-white" : "bg-brand-soft text-brand-strong hover:bg-brand hover:text-white"}`
+                        : `inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors hover:bg-surface ${actif(l) ? "text-brand-strong" : "text-ink/80 hover:text-ink"}`
                     }
                   >
                     {l.vedette && <Sparkles className="size-4" aria-hidden />}
                     {l.nom}
+                    {l.sous && <ChevronDown className="size-4 opacity-60 transition-transform group-hover:rotate-180" aria-hidden />}
                   </Link>
+                  {l.sous && (
+                    <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                      <ul className="min-w-60 rounded-2xl border border-line bg-white p-2 shadow-pop">
+                        {l.sous.map((s) => (
+                          <li key={s.href}>
+                            <Link href={s.href} className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink/85 hover:bg-surface hover:text-brand-strong">
+                              {s.nom}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
@@ -138,12 +185,23 @@ export function Header() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    aria-current={actif(l.href) ? "page" : undefined}
-                    className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-medium ${l.vedette ? "bg-brand-soft text-brand-strong" : "hover:bg-surface"} ${actif(l.href) ? "text-brand-strong" : ""}`}
+                    aria-current={sur(l.href) ? "page" : undefined}
+                    className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-medium ${l.vedette ? "bg-brand-soft text-brand-strong" : "hover:bg-surface"} ${actif(l) ? "text-brand-strong" : ""}`}
                   >
                     {l.nom}
                     {l.vedette && <Sparkles className="size-5" aria-hidden />}
                   </Link>
+                  {l.sous && (
+                    <ul className="mb-2 ml-4 border-l border-line pl-2">
+                      {l.sous.filter((s) => s.href !== l.href).map((s) => (
+                        <li key={s.href}>
+                          <Link href={s.href} onClick={() => setOuvert(false)} className="block rounded-lg px-3 py-2.5 text-[0.95rem] text-muted hover:bg-surface hover:text-ink">
+                            {s.nom}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>

@@ -8,12 +8,20 @@ import { BoutonCookies } from "./BoutonCookies";
 
 const colonnes = [
   {
-    titre: "Réparation & boutique",
+    titre: "Réparation",
     liens: [
-      { href: "/reparation-telephone-montpellier", nom: "Réparation smartphone, console, PC" },
+      { href: "/reparation-telephone-montpellier", nom: "Smartphone, console, PC" },
       { href: "/reparation-telephone-montpellier#simulateur", nom: "Simulateur de prix" },
-      { href: "/boutique", nom: "Boutique" },
+      { href: "/conditions-reparation", nom: "Conditions de réparation" },
+    ],
+  },
+  {
+    titre: "Boutique",
+    liens: [
+      { href: "/boutique", nom: "Toute la boutique" },
       { href: "/telephones-reconditionnes", nom: "iPhone reconditionnés" },
+      { href: "/boutique/protection-hydrogel", nom: "Protection hydrogel" },
+      { href: "/boutique#accessoires", nom: "Accessoires" },
     ],
   },
   {
@@ -23,24 +31,27 @@ const colonnes = [
       { href: "/services#recharge-mobile", nom: "Recharge mobile" },
       { href: "/services#billets-avion", nom: "Voyages & billets" },
       { href: "/services#transfert-argent", nom: "Transfert d'argent" },
+      { href: "/services#estimation", nom: "Rachat de téléphone" },
       { href: "/creation-site-web-montpellier", nom: "Création de sites web" },
     ],
   },
   {
-    titre: "Informations légales",
+    titre: "GCS",
     liens: [
       { href: "/about", nom: "À propos" },
-      { href: "/contact", nom: "Contact" },
-      { href: "/mentions-legales", nom: "Mentions légales" },
-      { href: "/confidentialite", nom: "Politique de confidentialité" },
-      { href: "/cookies", nom: "Politique cookies" },
-      { href: "/cgv", nom: "CGV boutique" },
-      { href: "/cgv#retractation", nom: "Formulaire de rétractation" },
-      { href: "/conditions-reparation", nom: "Conditions de réparation" },
-      { href: "/conditions-reconditionnes", nom: "Conditions reconditionnés" },
-      { href: "/conditions-sites-web", nom: "Conditions création de sites" },
+      { href: "/contact", nom: "Contact & horaires" },
     ],
   },
+];
+
+const liensLegaux = [
+  { href: "/mentions-legales", nom: "Mentions légales" },
+  { href: "/confidentialite", nom: "Confidentialité" },
+  { href: "/cookies", nom: "Cookies" },
+  { href: "/cgv", nom: "CGV boutique" },
+  { href: "/cgv#retractation", nom: "Rétractation" },
+  { href: "/conditions-reconditionnes", nom: "Conditions reconditionnés" },
+  { href: "/conditions-sites-web", nom: "Conditions sites web" },
 ];
 
 export function Footer() {
@@ -91,7 +102,7 @@ export function Footer() {
             </dl>
           </div>
         </div>
-        <div className="grid gap-10 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-4">
           {colonnes.map((c) => (
             <nav key={c.titre} aria-label={c.titre}>
               <h2 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-white">{c.titre}</h2>
@@ -103,17 +114,22 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
-                {c.titre === "Informations légales" && (
-                  <li>
-                    <BoutonCookies />
-                  </li>
-                )}
               </ul>
             </nav>
           ))}
         </div>
       </div>
       <div className="border-t border-white/10">
+        <nav aria-label="Informations légales" className="container-x pt-6">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
+            {liensLegaux.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-block py-1.5 hover:text-white hover:underline hover:underline-offset-4">{l.nom}</Link>
+              </li>
+            ))}
+            <li><BoutonCookies className="inline-block py-1.5 text-xs hover:text-white hover:underline hover:underline-offset-4" /></li>
+          </ul>
+        </nav>
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {entreprise.nomCommercial} – {entreprise.nomComplet} · {entreprise.raisonSociale}. Tous droits réservés.

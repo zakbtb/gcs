@@ -8,8 +8,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = entreprise.siteUrl;
   const pages: [string, number][] = [
     ["/", 1],
-    ["/creation-site-web-montpellier", 1],
-    ["/reparation-telephone-montpellier", 0.9],
+    ["/reparation-telephone-montpellier", 1],
+    ["/creation-site-web-montpellier", 0.6],
     ["/boutique", 0.8],
     ["/boutique/protection-hydrogel", 0.8],
     ["/telephones-reconditionnes", 0.9],
