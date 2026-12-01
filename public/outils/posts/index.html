@@ -1542,21 +1542,28 @@ window.GCS_ZIP = function () { return new Promise(function (res, rej) { if (wind
       Array.prototype.forEach.call(liste.options, function (o) { deja[norm(o.value)] = 1; });
       Object.keys(index).forEach(function (k) { if (!deja[k]) { var o = document.createElement('option'); o.value = index[k].nom; liste.appendChild(o); } });
     }
+    var dernier = null; // dernier prix rempli automatiquement
+    function vider(message) {
+      // on n'efface que le prix qu'on avait rempli nous-mêmes, jamais un prix tapé à la main
+      if (dernier !== null && prix.value === dernier) { prix.value = ''; prix.dispatchEvent(new Event('input', { bubbles: true })); }
+      dernier = null;
+      note.textContent = message;
+    }
     function maj() {
       var m = index[norm(mod.value)];
-      if (!m) { note.textContent = mod.value ? 'Ce modèle n\u2019est pas dans la grille du site : tape ton prix.' : ''; return; }
+      if (!m) return vider(mod.value ? 'Ce modèle n\u2019est pas dans la grille du site : tape ton prix.' : '');
       var p = (m.prix || {})[pan.value];
       var nomPanne = ((t.reparations || {})[pan.value] || {}).nom || 'cette panne';
-      if (p === undefined) { note.textContent = 'Pas de prix sur le site pour ' + m.nom + ' · ' + nomPanne + ' : tape ton prix.'; return; }
-      if (p === null) { note.textContent = m.nom + ' · ' + nomPanne + ' est « sur devis » sur le site : tape ton prix.'; return; }
+      if (p === undefined) return vider('Pas de prix sur le site pour ' + m.nom + ' · ' + nomPanne + ' : tape ton prix.');
+      if (p === null) return vider(m.nom + ' · ' + nomPanne + ' est « sur devis » sur le site : tape ton prix.');
       var q = '', v = p;
       if (typeof p === 'object') {
         var cles = Object.keys(p);
         q = (qua && qua.value && p[qua.value] != null) ? qua.value : cles[0];
         v = p[q];
       }
-      if (v == null) { note.textContent = 'Pas de prix sur le site pour cette pièce : tape ton prix.'; return; }
-      prix.value = euros(v);
+      if (v == null) return vider('Pas de prix sur le site pour cette pièce : tape ton prix.');
+      prix.value = dernier = euros(v);
       prix.dispatchEvent(new Event('input', { bubbles: true }));
       note.textContent = 'Prix du site repris : ' + euros(v) + ' € (' + m.nom + ' · ' + nomPanne + (q ? ' · ' + q : '') + '). Tu peux le modifier.';
     }
