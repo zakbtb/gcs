@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata = meta({
   titre: "Réparation téléphone – écran, batterie en 30 min",
   description:
-    "Réparation de téléphone à Montpellier : écran, batterie, caméra, connecteur, désoxydation, consoles et PC. Prix affichés en ligne, diagnostic gratuit, réparation iPhone en 30 min, garantie.",
+    "Réparation de téléphone à Montpellier : écran, batterie, caméra, connecteur, consoles et PC. Prix affichés en ligne, diagnostic gratuit, iPhone réparé dès 30 min.",
   chemin: "/reparation-telephone-montpellier",
 });
 

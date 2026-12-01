@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = meta({
   titre: "iPhone reconditionnés, accessoires et hydrogel",
-  description: `iPhone et iPad reconditionnés garantis ${boutique.garantieReconditionneMois} mois, chargeurs, câbles, écouteurs, batteries externes et protection d'écran hydrogel dès ${prixCourt(hydrogel.types[0].prix)}. Retrait gratuit à Montpellier ou livraison.`,
+  description: `iPhone et iPad reconditionnés garantis ${boutique.garantieReconditionneMois} mois, chargeurs, câbles, écouteurs et film hydrogel dès ${prixCourt(hydrogel.types[0].prix)}. Retrait gratuit à Montpellier ou livraison.`,
   chemin: "/boutique",
 });
 

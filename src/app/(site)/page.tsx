@@ -26,7 +26,7 @@ export const dynamic = "force-dynamic";
 export const metadata = meta({
   titre: "Réparation de téléphone et iPhone reconditionnés",
   description:
-    "GCS à Montpellier : réparation de smartphones, consoles et PC dès 30 min, diagnostic gratuit, accessoires, smartphones reconditionnés, et services du quotidien (carte grise, recharge mobile, billets, transfert d'argent, point relais).",
+    "GCS à Montpellier : réparation de smartphones, consoles et PC dès 30 min, diagnostic gratuit, accessoires, iPhone reconditionnés et services du quotidien.",
   chemin: "/",
 });
 

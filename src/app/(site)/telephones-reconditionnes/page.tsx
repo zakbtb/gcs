@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata = meta({
   titre: `iPhone reconditionnés garantis ${boutique.garantieReconditionneMois} mois`,
   description:
-    `iPhone et iPad reconditionnés ou d'occasion testés, garantis ${boutique.garantieReconditionneMois} mois. Retrait gratuit à la boutique GCS de Montpellier ou livraison, disponibles en 24 h pour toute commande passée avant 19 h.`,
+    `iPhone et iPad reconditionnés testés et garantis ${boutique.garantieReconditionneMois} mois. Retrait gratuit à la boutique GCS de Montpellier ou livraison, disponibles en 24 h.`,
   chemin: "/telephones-reconditionnes",
 });
 
