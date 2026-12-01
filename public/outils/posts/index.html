@@ -1520,4 +1520,52 @@ window.GCS_ZIP = function () { return new Promise(function (res, rej) { if (wind
   });
 })();
 </script>
+<script>/* GCS · prix de réparation repris du site : choisis le modèle et la panne, le prix du simulateur se remplit tout seul. */
+(function () {
+  var mod = document.getElementById('g-modele'), pan = document.getElementById('g-panne');
+  var qua = document.getElementById('g-qualite'), prix = document.getElementById('g-prix');
+  var liste = document.getElementById('g-modeles');
+  if (!mod || !pan || !prix) return;
+  var note = document.createElement('p');
+  note.className = 'g-aide'; note.id = 'g-prix-site'; note.setAttribute('aria-live', 'polite');
+  var bloc = prix.closest('.g-champs');
+  note.style.gridColumn = '1 / -1'; note.style.margin = '0';
+  if (bloc) bloc.appendChild(note);
+  function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); }
+  function euros(v) { return String(v).replace('.', ','); }
+  fetch('/api/tarifs', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
+    if (!t || !t.marques) return;
+    var index = {};
+    t.marques.forEach(function (m) { (m.modeles || []).forEach(function (x) { index[norm(x.nom)] = x; }); });
+    if (liste) {
+      var deja = {};
+      Array.prototype.forEach.call(liste.options, function (o) { deja[norm(o.value)] = 1; });
+      Object.keys(index).forEach(function (k) { if (!deja[k]) { var o = document.createElement('option'); o.value = index[k].nom; liste.appendChild(o); } });
+    }
+    function maj() {
+      var m = index[norm(mod.value)];
+      if (!m) { note.textContent = mod.value ? 'Ce modèle n\u2019est pas dans la grille du site : tape ton prix.' : ''; return; }
+      var p = (m.prix || {})[pan.value];
+      var nomPanne = ((t.reparations || {})[pan.value] || {}).nom || 'cette panne';
+      if (p === undefined) { note.textContent = 'Pas de prix sur le site pour ' + m.nom + ' · ' + nomPanne + ' : tape ton prix.'; return; }
+      if (p === null) { note.textContent = m.nom + ' · ' + nomPanne + ' est « sur devis » sur le site : tape ton prix.'; return; }
+      var q = '', v = p;
+      if (typeof p === 'object') {
+        var cles = Object.keys(p);
+        q = (qua && qua.value && p[qua.value] != null) ? qua.value : cles[0];
+        v = p[q];
+      }
+      if (v == null) { note.textContent = 'Pas de prix sur le site pour cette pièce : tape ton prix.'; return; }
+      prix.value = euros(v);
+      prix.dispatchEvent(new Event('input', { bubbles: true }));
+      note.textContent = 'Prix du site repris : ' + euros(v) + ' € (' + m.nom + ' · ' + nomPanne + (q ? ' · ' + q : '') + '). Tu peux le modifier.';
+    }
+    mod.addEventListener('change', maj);
+    mod.addEventListener('input', function () { if (index[norm(mod.value)]) maj(); });
+    pan.addEventListener('change', maj);
+    if (qua) qua.addEventListener('change', maj);
+    maj();
+  }).catch(function () { /* hors ligne : le générateur marche comme avant, prix à la main */ });
+})();
+</script>
 </body></html>
