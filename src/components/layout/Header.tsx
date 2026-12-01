@@ -25,7 +25,10 @@ export const NAVIGATION: LienNav[] = [
     sous: [
       { href: "/telephones-reconditionnes", nom: "iPhone reconditionnés" },
       { href: "/boutique/protection-hydrogel", nom: "Protection hydrogel" },
-      { href: "/boutique#accessoires", nom: "Accessoires" },
+      { href: "/boutique?acc-categorie=batteries-externes#accessoires", nom: "Batteries externes" },
+      { href: "/boutique?acc-categorie=chargeurs#accessoires", nom: "Chargeurs" },
+      { href: "/boutique?acc-categorie=audio#accessoires", nom: "Écouteurs & audio" },
+      { href: "/boutique#accessoires", nom: "Tous les accessoires" },
     ],
   },
   {

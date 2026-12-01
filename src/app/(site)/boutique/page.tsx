@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Store, ShieldCheck, MessageCircle, CalendarClock, ArrowRight, Sparkles } from "lucide-react";
 import { HeroPage } from "@/components/ui/Section";
 import { Catalogue } from "@/components/boutique/Catalogue";
-import { CatalogueAppareils } from "@/components/boutique/CatalogueAppareils";
+import { CarteProduit } from "@/components/boutique/CarteProduit";
 import { AccessoiresEnBoutique } from "@/components/boutique/AccessoiresEnBoutique";
 import { BanniereHydrogel } from "@/components/hydrogel/BanniereHydrogel";
 import { boutique, hydrogel } from "@/config/entreprise";
@@ -28,6 +28,23 @@ export default async function Boutique() {
   const accessoires = actifs.filter((p) => !p.appareil);
   const catsAppareils = categories.filter((c) => appareils.some((p) => p.categorie === c.id));
   const catsAccessoires = categories.filter((c) => accessoires.some((p) => p.categorie === c.id));
+  // Aperçu : le moins cher de chaque modèle, puis les 4 premiers prix. Le catalogue complet est sur /telephones-reconditionnes.
+  const parModele = new Map<string, (typeof appareils)[number]>();
+  for (const p of [...appareils].sort((x, y) => x.prix - y.prix)) {
+    const m = p.appareil!.modele;
+    if (!parModele.has(m)) parModele.set(m, p);
+  }
+  const apercuAppareils = [...parModele.values()].slice(0, 4);
+  const nomCat = Object.fromEntries(categories.map((c) => [c.id, c.nom]));
+  const rayons = [
+    { href: "#hydrogel", nom: "Protection hydrogel", nb: 0 },
+    ...(appareils.length > 0 ? [{ href: "/telephones-reconditionnes", nom: "Téléphones & tablettes", nb: appareils.length }] : []),
+    ...catsAccessoires.map((c) => ({
+      href: `/boutique?acc-categorie=${c.id}#accessoires`,
+      nom: c.nom,
+      nb: accessoires.filter((p) => p.categorie === c.id).length,
+    })),
+  ];
 
   return (
     <>
@@ -50,13 +67,18 @@ export default async function Boutique() {
             </li>
           ))}
         </ul>
-        <nav aria-label="Rayons" className="mt-6 flex flex-wrap gap-2 text-sm">
-          {([["#hydrogel", "Protection hydrogel", 0], ["#telephones", "Téléphones & tablettes", appareils.length], ["#accessoires", "Accessoires", accessoires.length]] as [string, string, number][]).filter(([h, , nb]) => h === "#hydrogel" || nb > 0).map(([h, n, nb]) => (
-            <a key={h} href={h} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 font-semibold hover:bg-white/10">
-              {n}
-              {nb > 0 && <span className="rounded-full bg-accent px-2 text-xs font-bold text-ink">{nb}</span>}
-            </a>
-          ))}
+        <nav aria-label="Rayons" className="mt-6">
+          <p className="text-sm font-semibold uppercase tracking-wider text-white/60">Aller directement au rayon</p>
+          <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+            {rayons.map((r) => (
+              <li key={r.href}>
+                <a href={r.href} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 font-semibold hover:bg-white/10">
+                  {r.nom}
+                  {r.nb > 0 && <span className="rounded-full bg-accent px-2 text-xs font-bold text-ink">{r.nb}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       </HeroPage>
 
@@ -100,10 +122,17 @@ export default async function Boutique() {
               </div>
               <Link href="/conditions-reconditionnes#etat" className="text-sm font-semibold text-brand underline underline-offset-4">États et grades expliqués</Link>
             </div>
-            <div className="mt-8">
-              <Suspense fallback={<p className="text-muted">Chargement…</p>}>
-                <CatalogueAppareils produits={appareils} categories={catsAppareils} />
-              </Suspense>
+            <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+              {apercuAppareils.map((p) => (
+                <li key={p.id} className="flex">
+                  <div className="w-full"><CarteProduit produit={p} nomCategorie={nomCat[p.categorie]} /></div>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex justify-center">
+              <Link href="/telephones-reconditionnes" className="btn-dark">
+                Voir les {appareils.length} téléphones et tablettes <ArrowRight className="size-5" aria-hidden />
+              </Link>
             </div>
           </div>
         </section>
