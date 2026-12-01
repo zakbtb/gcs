@@ -91,7 +91,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-009",
@@ -126,7 +126,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-010",
@@ -232,7 +232,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-013",
@@ -267,7 +267,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-014",
@@ -409,7 +409,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-018",
@@ -624,7 +624,7 @@
         "grade": "C",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-024",
@@ -659,7 +659,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-025",
@@ -694,7 +694,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-037",
@@ -765,7 +765,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-039",
@@ -802,7 +802,7 @@
         "version": "US",
         "infoClient": "Version US"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-046",
@@ -947,7 +947,7 @@
         "version": "Chinoise",
         "infoClient": "Version Chinoise"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-052",
@@ -1056,7 +1056,7 @@
         "version": "US",
         "infoClient": "Version US"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-056",
@@ -1092,7 +1092,7 @@
         "version": "",
         "infoClient": "Couleur et grade non choisis par le client"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-057",
@@ -1236,7 +1236,7 @@
         "version": "US",
         "infoClient": "Version US"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-061",
@@ -1307,7 +1307,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-063",
@@ -1451,7 +1451,7 @@
         "version": "",
         "infoClient": "Couleur et grade non choisis par le client"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-067",
@@ -1595,7 +1595,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-071",
@@ -1630,7 +1630,7 @@
         "grade": "C",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-072",
@@ -1665,7 +1665,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-073",
@@ -1700,7 +1700,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-074",
@@ -1735,7 +1735,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-075",
@@ -1770,7 +1770,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-076",
@@ -1805,7 +1805,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-077",
@@ -1840,7 +1840,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-078",
@@ -1875,7 +1875,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-079",
@@ -1910,7 +1910,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-080",
@@ -1945,7 +1945,7 @@
         "grade": "C",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-081",
@@ -1980,7 +1980,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-082",
@@ -2015,7 +2015,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-083",
@@ -2050,7 +2050,7 @@
         "grade": "C",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-084",
@@ -2085,7 +2085,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-085",
@@ -2120,7 +2120,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-086",
@@ -2193,7 +2193,7 @@
         "version": "",
         "infoClient": "Couleur et grade non choisis par le client"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-088",
@@ -2228,7 +2228,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-089",
@@ -2263,7 +2263,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-090",
@@ -2298,7 +2298,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-091",
@@ -2369,7 +2369,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-093",
@@ -2405,7 +2405,7 @@
         "version": "",
         "infoClient": "Couleur et grade non choisis par le client"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-094",
@@ -2547,7 +2547,7 @@
         "grade": "A",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-098",
@@ -2618,7 +2618,7 @@
         "version": "",
         "infoClient": "Couleur et grade non choisis par le client"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-100",
@@ -2653,7 +2653,7 @@
         "grade": "B",
         "version": ""
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-101",
@@ -2690,7 +2690,7 @@
         "version": "US",
         "infoClient": "Version US"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-102",
@@ -2756,7 +2756,7 @@
         "reference": "GCS-A001"
       },
       "misEnAvant": true,
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a002",
@@ -2786,7 +2786,7 @@
       "accessoire": {
         "reference": "GCS-A002"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a003",
@@ -2843,7 +2843,7 @@
       "accessoire": {
         "reference": "GCS-A004"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a005",
@@ -2897,7 +2897,7 @@
       "accessoire": {
         "reference": "GCS-A006"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a007",
@@ -3135,7 +3135,7 @@
       "accessoire": {
         "reference": "GCS-A014"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a015",
@@ -3853,7 +3853,7 @@
       "accessoire": {
         "reference": "GCS-A039"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a040",
@@ -4301,7 +4301,7 @@
       "accessoire": {
         "reference": "GCS-A055"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a056",
@@ -4331,7 +4331,7 @@
       "accessoire": {
         "reference": "GCS-A056"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a057",
@@ -4361,7 +4361,7 @@
       "accessoire": {
         "reference": "GCS-A057"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a058",
@@ -4590,7 +4590,7 @@
       "accessoire": {
         "reference": "GCS-A065"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a066",
@@ -4701,7 +4701,7 @@
       "accessoire": {
         "reference": "GCS-A069"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a070",
@@ -4929,7 +4929,7 @@
       "accessoire": {
         "reference": "GCS-A077"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a078",
@@ -5118,7 +5118,7 @@
       "accessoire": {
         "reference": "GCS-A084"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a085",
@@ -5145,7 +5145,7 @@
       "accessoire": {
         "reference": "GCS-A085"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a086",
@@ -5199,7 +5199,7 @@
       "accessoire": {
         "reference": "GCS-A087"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a088",
@@ -5226,7 +5226,7 @@
       "accessoire": {
         "reference": "GCS-A088"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a089",
@@ -5253,7 +5253,7 @@
       "accessoire": {
         "reference": "GCS-A089"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a090",
@@ -5361,7 +5361,7 @@
       "accessoire": {
         "reference": "GCS-A093"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a094",
@@ -5388,7 +5388,7 @@
       "accessoire": {
         "reference": "GCS-A094"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a095",
@@ -5442,7 +5442,7 @@
       "accessoire": {
         "reference": "GCS-A096"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a097",
@@ -5469,7 +5469,7 @@
       "accessoire": {
         "reference": "GCS-A097"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a098",
@@ -5496,7 +5496,7 @@
       "accessoire": {
         "reference": "GCS-A098"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a099",
@@ -5523,7 +5523,7 @@
       "accessoire": {
         "reference": "GCS-A099"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a100",
@@ -5550,7 +5550,7 @@
       "accessoire": {
         "reference": "GCS-A100"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a101",
@@ -5664,7 +5664,7 @@
       "accessoire": {
         "reference": "GCS-A104"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a105",
@@ -5754,7 +5754,7 @@
       "accessoire": {
         "reference": "GCS-A107"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a108",
@@ -5781,7 +5781,7 @@
       "accessoire": {
         "reference": "GCS-A108"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a109",
@@ -6012,7 +6012,7 @@
       "accessoire": {
         "reference": "GCS-A116"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a117",
@@ -6039,7 +6039,7 @@
       "accessoire": {
         "reference": "GCS-A117"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a118",
@@ -6066,7 +6066,7 @@
       "accessoire": {
         "reference": "GCS-A118"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a119",
@@ -6093,7 +6093,7 @@
       "accessoire": {
         "reference": "GCS-A119"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a120",
@@ -6120,7 +6120,7 @@
       "accessoire": {
         "reference": "GCS-A120"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a121",
@@ -6147,7 +6147,7 @@
       "accessoire": {
         "reference": "GCS-A121"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a122",
@@ -6174,7 +6174,7 @@
       "accessoire": {
         "reference": "GCS-A122"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a123",
@@ -6201,7 +6201,7 @@
       "accessoire": {
         "reference": "GCS-A123"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a124",
@@ -6228,7 +6228,7 @@
       "accessoire": {
         "reference": "GCS-A124"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a125",
@@ -6255,7 +6255,7 @@
       "accessoire": {
         "reference": "GCS-A125"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a126",
@@ -6282,7 +6282,7 @@
       "accessoire": {
         "reference": "GCS-A126"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a127",
@@ -6336,7 +6336,7 @@
       "accessoire": {
         "reference": "GCS-A128"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a129",
@@ -6444,7 +6444,7 @@
       "accessoire": {
         "reference": "GCS-A132"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a133",
@@ -6660,7 +6660,7 @@
       "accessoire": {
         "reference": "GCS-A140"
       },
-      "actif": true
+      "actif": false
     },
     {
       "id": "gcs-a141",
