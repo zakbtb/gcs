@@ -132,7 +132,7 @@ export function CarrouselPromos() {
         {PROMOS.map((p, i) => (
           <article
             key={p.id}
-            className="grid min-w-0 shrink-0 basis-full snap-start md:grid-cols-2"
+            className="grid min-w-0 shrink-0 basis-full snap-start grid-rows-[auto_1fr] md:grid-cols-2 md:grid-rows-1"
             aria-roledescription="affiche"
             aria-label={`${i + 1} sur ${PROMOS.length} : ${p.titre}`}
           >
@@ -142,7 +142,7 @@ export function CarrouselPromos() {
               width={1024}
               height={688}
               loading={i === 0 ? "eager" : "lazy"}
-              className="aspect-[3/2] w-full object-cover md:order-2 md:aspect-auto md:h-full md:max-h-[26rem]"
+              className="aspect-[3/2] w-full object-cover md:order-2 md:aspect-auto md:h-full md:min-h-[25rem]"
             />
             <div className="flex flex-col justify-center gap-3 border-t-8 border-accent px-5 pb-14 pt-6 sm:px-10 md:border-l-8 md:border-t-0 md:py-10 lg:px-16">
               <p className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.14em]">
