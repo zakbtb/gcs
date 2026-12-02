@@ -197,7 +197,7 @@ export default async function Accueil() {
               <Link href="/boutique" className="btn-ghost shrink-0">Voir toute la boutique <ArrowRight className="size-4" aria-hidden /></Link>
             </div>
             <div className="mt-10 space-y-12">
-              <RailProduits titre="Chargeurs et câbles" href="/boutique?acc-categorie=chargeurs#accessoires" produits={rail(["chargeurs", "cables"])} nomCategorie={nomCat} />
+              <RailProduits titre="Chargeurs et câbles" href="/boutique?acc-categorie=chargeurs#accessoires" produits={[...rail(["chargeurs"]).slice(0, 5), ...rail(["cables"]).slice(0, 5)]} nomCategorie={nomCat} />
               <RailProduits titre="Écouteurs et audio" href="/boutique?acc-categorie=audio#accessoires" produits={rail(["audio"])} nomCategorie={nomCat} />
               <RailProduits titre="Batteries externes" href="/boutique?acc-categorie=batteries-externes#accessoires" produits={rail(["batteries-externes"])} nomCategorie={nomCat} />
             </div>

@@ -30,7 +30,7 @@ export function indexModeles(tarifs: Tarifs): MarqueIndex[] {
     const tarifsMarque = tarifs.marques.find((t) => t.id === m.id)?.modeles ?? [];
     const avecPrix = new Set(tarifsMarque.map((t) => slugifier(t.nom)));
     const connus = new Set(m.modeles.map((n) => slugifier(n)));
-    const noms = [...tarifsMarque.filter((t) => !connus.has(slugifier(t.nom))).map((t) => t.nom), ...m.modeles];
+    const noms = [...m.modeles, ...tarifsMarque.filter((t) => !connus.has(slugifier(t.nom))).map((t) => t.nom).reverse()];
     return {
       id: m.id,
       nom: m.nom,
