@@ -6,6 +6,7 @@ import {
 import { HeroPage, EnTeteSection } from "@/components/ui/Section";
 import { Simulateur } from "@/components/reparation/Simulateur";
 import { FormulaireRdv } from "@/components/reparation/FormulaireRdv";
+import { BanniereSnap } from "@/components/reparation/BanniereSnap";
 import { Accordeon } from "@/components/ui/Accordeon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { boutique, entreprise } from "@/config/entreprise";
@@ -53,6 +54,7 @@ export default async function PageReparation() {
     <>
       <JsonLd data={faqJsonLd(faq)} />
       <JsonLd data={arianeJsonLd(ariane)} />
+      <BanniereSnap />
       <HeroPage
         ariane={[{ nom: "Accueil", href: "/" }, { nom: "Réparation" }]}
         surtitre="Réparation de smartphones · Montpellier"

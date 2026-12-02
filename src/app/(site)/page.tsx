@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { VisuelHero } from "@/components/accueil/VisuelHero";
 import { BanniereHydrogel } from "@/components/hydrogel/BanniereHydrogel";
+import { BanniereSnap } from "@/components/reparation/BanniereSnap";
 import { Simulateur } from "@/components/reparation/Simulateur";
 import { CarteProduit } from "@/components/boutique/CarteProduit";
 import { IconeService } from "@/components/services/IconeService";
@@ -59,6 +60,7 @@ export default async function Accueil() {
       <JsonLd data={faqJsonLd(faq.map((f) => ({ q: f.q, r: f.r })))} />
 
       <BanniereHydrogel />
+      <BanniereSnap />
 
       {/* ============ HERO ============ */}
       <section className="relative overflow-hidden bg-ink text-white">
