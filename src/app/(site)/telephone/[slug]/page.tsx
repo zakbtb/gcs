@@ -50,10 +50,11 @@ export default async function PageModele({ params }: { params: Promise<{ slug: s
   // Accessoires : uniquement quand le connecteur du modèle est connu (iPhone et iPad).
   const conn = connecteur(modele.nom);
   const moinsChers = (l: Produit[], n: number) => [...l].sort((a, b) => a.prix - b.prix).slice(0, n);
+  // Chargeur USB-C 20 W et câble qui va avec : USB-C vers Lightning ou USB-C vers USB-C.
   const accessoires = conn
     ? [
-        ...moinsChers(actifs.filter((p) => p.categorie === "chargeurs" && /usb-c/i.test(p.nom)), 2),
-        ...moinsChers(actifs.filter((p) => p.categorie === "cables" && (conn === "Lightning" ? /lightning/i.test(p.nom) : /usb-c vers usb-c/i.test(p.nom))), 2),
+        ...moinsChers(actifs.filter((p) => p.categorie === "chargeurs" && /usb-c/i.test(p.nom) && /20 ?w/i.test(p.nom)), 2),
+        ...moinsChers(actifs.filter((p) => p.categorie === "cables" && (conn === "Lightning" ? /usb-c vers lightning/i.test(p.nom) : /usb-c vers usb-c/i.test(p.nom))), 2),
       ]
     : [];
 
