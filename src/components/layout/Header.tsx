@@ -8,10 +8,11 @@ import { Logo } from "@/components/ui/Logo";
 import { StatutOuverture } from "@/components/ui/StatutOuverture";
 import { usePanier } from "@/components/panier/PanierProvider";
 import { entreprise } from "@/config/entreprise";
+import { RechercheModele } from "./RechercheModele";
 
 type LienNav = { href: string; nom: string; vedette?: boolean; aussi?: string[]; sous?: { href: string; nom: string }[] };
 
-/** Menu principal : 4 entrées, le reste est rangé dans les sous-menus. */
+/** Menu principal : 5 entrées, le reste est rangé dans les sous-menus. */
 export const NAVIGATION: LienNav[] = [
   {
     href: "/reparation-telephone-montpellier",
@@ -29,6 +30,19 @@ export const NAVIGATION: LienNav[] = [
       { href: "/boutique?acc-categorie=chargeurs#accessoires", nom: "Chargeurs" },
       { href: "/boutique?acc-categorie=audio#accessoires", nom: "Écouteurs & audio" },
       { href: "/boutique#accessoires", nom: "Tous les accessoires" },
+    ],
+  },
+  {
+    href: "/telephone",
+    nom: "Marques",
+    sous: [
+      { href: "/telephone#apple", nom: "Apple" },
+      { href: "/telephone#samsung", nom: "Samsung" },
+      { href: "/telephone#xiaomi", nom: "Xiaomi" },
+      { href: "/telephone#redmi", nom: "Redmi" },
+      { href: "/telephone#google", nom: "Google Pixel" },
+      { href: "/telephone#oppo", nom: "Oppo" },
+      { href: "/telephone", nom: "Toutes les marques" },
     ],
   },
   {
@@ -153,6 +167,12 @@ export function Header() {
           </div>
         </div>
       </header>
+      {/* Recherche par modèle : sous l'en-tête, elle défile avec la page */}
+      <div className="no-print relative z-40 border-b border-line bg-white">
+        <div className="container-x py-2.5">
+          <RechercheModele />
+        </div>
+      </div>
 
       {/* Menu mobile */}
       <div

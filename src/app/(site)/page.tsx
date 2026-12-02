@@ -5,9 +5,10 @@ import {
 } from "lucide-react";
 import { VisuelHero } from "@/components/accueil/VisuelHero";
 import { CarrouselPromos } from "@/components/accueil/CarrouselPromos";
+import { BandeauConfiance } from "@/components/accueil/BandeauConfiance";
+import { RailProduits } from "@/components/boutique/RailProduits";
 import { BanniereSnap } from "@/components/reparation/BanniereSnap";
 import { Simulateur } from "@/components/reparation/Simulateur";
-import { CarteProduit } from "@/components/boutique/CarteProduit";
 import { IconeService } from "@/components/services/IconeService";
 import { Accordeon } from "@/components/ui/Accordeon";
 import { EnTeteSection } from "@/components/ui/Section";
@@ -54,6 +55,12 @@ export default async function Accueil() {
   const [tarifs, catalogue] = await Promise.all([getTarifs(), getCatalogue()]);
   const vedettes = catalogue.produits.filter((p) => p.actif && p.misEnAvant && !p.appareil).slice(0, 4);
   const nomCat = Object.fromEntries(catalogue.categories.map((c) => [c.id, c.nom]));
+  // Rails de l'accueil : les produits mis en avant d'abord, puis du moins cher au plus cher.
+  const rail = (categories: string[]) =>
+    catalogue.produits
+      .filter((p) => p.actif && !p.appareil && categories.includes(p.categorie))
+      .sort((a, b) => Number(Boolean(b.misEnAvant)) - Number(Boolean(a.misEnAvant)) || a.prix - b.prix)
+      .slice(0, 10);
 
   return (
     <>
@@ -61,6 +68,7 @@ export default async function Accueil() {
 
       <BanniereSnap />
       <CarrouselPromos />
+      <BandeauConfiance />
 
       {/* ============ HERO ============ */}
       <section className="relative overflow-hidden bg-ink text-white">
@@ -188,8 +196,10 @@ export default async function Accueil() {
               <EnTeteSection id="titre-boutique" surtitre="Boutique accessoires" titre="Coques, protections, chargeurs : tout pour votre téléphone" texte={`Commandez en ligne, faites-vous livrer ou retirez gratuitement en boutique.${boutique.livraison.gratuiteDes ? ` Livraison offerte dès ${prixCourt(boutique.livraison.gratuiteDes)}.` : ""}`} />
               <Link href="/boutique" className="btn-ghost shrink-0">Voir toute la boutique <ArrowRight className="size-4" aria-hidden /></Link>
             </div>
-            <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {vedettes.map((p) => <CarteProduit key={p.id} produit={p} nomCategorie={nomCat[p.categorie]} />)}
+            <div className="mt-10 space-y-12">
+              <RailProduits titre="Chargeurs et câbles" href="/boutique?acc-categorie=chargeurs#accessoires" produits={rail(["chargeurs", "cables"])} nomCategorie={nomCat} />
+              <RailProduits titre="Écouteurs et audio" href="/boutique?acc-categorie=audio#accessoires" produits={rail(["audio"])} nomCategorie={nomCat} />
+              <RailProduits titre="Batteries externes" href="/boutique?acc-categorie=batteries-externes#accessoires" produits={rail(["batteries-externes"])} nomCategorie={nomCat} />
             </div>
           </div>
         </section>

@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/boutique", 0.8],
     ["/boutique/protection-hydrogel", 0.8],
     ["/telephones-reconditionnes", 0.9],
+    ["/telephone", 0.7],
     ["/services", 0.7],
     ["/a-propos", 0.5],
     ["/contact", 0.7],
