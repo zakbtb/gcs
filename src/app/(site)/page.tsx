@@ -4,7 +4,7 @@ import {
   Home as HomeIcon, Stethoscope, Gamepad2, Laptop, Store, RefreshCcw, Code2, Wrench,
 } from "lucide-react";
 import { VisuelHero } from "@/components/accueil/VisuelHero";
-import { BanniereHydrogel } from "@/components/hydrogel/BanniereHydrogel";
+import { CarrouselPromos } from "@/components/accueil/CarrouselPromos";
 import { BanniereSnap } from "@/components/reparation/BanniereSnap";
 import { Simulateur } from "@/components/reparation/Simulateur";
 import { CarteProduit } from "@/components/boutique/CarteProduit";
@@ -59,8 +59,8 @@ export default async function Accueil() {
     <>
       <JsonLd data={faqJsonLd(faq.map((f) => ({ q: f.q, r: f.r })))} />
 
-      <BanniereHydrogel />
       <BanniereSnap />
+      <CarrouselPromos />
 
       {/* ============ HERO ============ */}
       <section className="relative overflow-hidden bg-ink text-white">
