@@ -62,7 +62,7 @@ export function RechercheModele() {
         id="recherche-modele"
         type="search"
         autoComplete="off"
-        placeholder="Mon téléphone : iPhone 13, Galaxy S23, Redmi Note 13…"
+        placeholder="Mon modèle : iPhone 13, Galaxy S23…"
         value={q}
         onFocus={() => {
           charger();
