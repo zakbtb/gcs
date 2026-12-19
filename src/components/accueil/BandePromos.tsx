@@ -23,7 +23,7 @@ export function BandePromos() {
       <div className="container-x flex items-end justify-between gap-6">
         <div>
           <h2 id="titre-promos" className="text-2xl font-extrabold sm:text-3xl">Les promos du moment</h2>
-          <p className="mt-1 text-muted">Prix TTC, affichés en boutique. Valables jusqu&apos;à nouvel ordre.</p>
+          <p className="mt-1 text-muted">Prix TTC, les mêmes qu&apos;en boutique.</p>
         </div>
         <div className="hidden gap-2 md:flex">
           <button type="button" onClick={() => defiler(-1)} aria-label="Promos précédentes" className="grid size-11 place-items-center rounded-full border border-line bg-white text-ink transition-[background-color,transform] duration-150 hover:bg-brand-soft active:scale-95">

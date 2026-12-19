@@ -243,11 +243,11 @@ export const hydrogel = {
  * ========================================================================== */
 export const prixVitrine = {
   reconditionnesDes: 119 as number | null, // smartphones reconditionnés, « dès »
-  simPrepayee: 10 as number | null, // cartes SIM prépayées 200 Go
+  simPrepayee: 9.9 as number | null, // cartes SIM prépayées (prix en ,90 comme le reste)
   coquesDes: 9.9 as number | null,
   hydrogel: 14.9 as number | null, // film hydrogel transparent posé
   hydrogelAntiEspion: 19.9 as number | null,
-  batteriesExternesDes: 14.9 as number | null,
+  batteriesExternesDes: 21.9 as number | null, // aligné sur la batterie externe la moins chère du catalogue
 };
 
 /* ============================================================================
