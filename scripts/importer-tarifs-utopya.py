@@ -40,7 +40,7 @@ def arrondi9(x: float) -> int:
 def prix_client(piece_ttc: float, piece: str) -> int:
     return max(PLANCHER[piece], arrondi9(piece_ttc * COEF + FORFAIT_MO[piece]))
 
-def nombre(s: str):
+def nombre(s):
     s = (s or "").strip().replace("\u202f", "").replace(" ", "").replace(",", ".")
     return float(s) if s else None
 
@@ -79,9 +79,12 @@ def construire(lignes):
                     continue
                 if piece == "ecran":
                     # Qualité GCS : pas d'Incell/LCD bas de gamme si un OLED existe ; Service Pack = origine.
-                    oled = [r for r in rows if r["qualite"].strip() == "OLED compatible" and "Refurb" not in r.get("note", "")]
-                    incell = [r for r in rows if r["qualite"].strip().startswith("Incell")]
-                    orig = [r for r in rows if r["qualite"].strip() == "Service Pack" or "Refurb" in r.get("note", "")]
+                    # Pliables : on tarife l'écran intérieur ; l'écran externe est un devis à part.
+                    rows = [r for r in rows if "(externe)" not in r["qualite"]]
+                    q = lambda r: r["qualite"].strip().replace(" (interne)", "")
+                    oled = [r for r in rows if q(r) == "OLED compatible" and "Refurb" not in (r.get("note") or "")]
+                    incell = [r for r in rows if q(r).startswith("Incell")]
+                    orig = [r for r in rows if q(r) == "Service Pack" or "Refurb" in (r.get("note") or "")]
                     compat = oled or incell
                     pc = prix_client(min(nombre(r["prix_ttc"]) for r in compat), piece) if compat else None
                     po = prix_client(min(nombre(r["prix_ttc"]) for r in orig), piece) if orig else None
@@ -94,6 +97,8 @@ def construire(lignes):
                     base = orig or rows
                     prix[piece] = prix_client(min(nombre(r["prix_ttc"]) for r in base), piece)
             prix.setdefault("desoxydation", None)
+            if all(v is None for v in prix.values()):
+                continue  # modèle absent du catalogue fournisseur : on ne l'affiche pas
             out[marque][modele] = prix
     return out
 

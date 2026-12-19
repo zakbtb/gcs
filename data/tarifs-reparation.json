@@ -891,6 +891,69 @@
           }
         },
         {
+          "id": "samsung-galaxy-a26",
+          "nom": "Galaxy A26",
+          "annee": 2025,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 79,
+              "Qualité origine": 99
+            },
+            "batterie": 59,
+            "camera-arriere": null,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a36",
+          "nom": "Galaxy A36",
+          "annee": 2025,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 89,
+              "Qualité origine": 129
+            },
+            "batterie": 59,
+            "camera-arriere": 69,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a56",
+          "nom": "Galaxy A56",
+          "annee": 2025,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 89,
+              "Qualité origine": 109
+            },
+            "batterie": 59,
+            "camera-arriere": 89,
+            "camera-avant": 49,
+            "lentille-camera": null,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
           "id": "samsung-galaxy-s25",
           "nom": "Galaxy S25",
           "annee": 2025,
@@ -930,6 +993,24 @@
           }
         },
         {
+          "id": "samsung-galaxy-z-fold-6",
+          "nom": "Galaxy Z Fold 6",
+          "annee": 2024,
+          "prix": {
+            "ecran": 669,
+            "batterie": 59,
+            "camera-arriere": 109,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
           "id": "samsung-galaxy-s24-plus",
           "nom": "Galaxy S24+",
           "annee": 2024,
@@ -944,6 +1025,150 @@
             "lentille-camera": 19,
             "connecteur-charge": 59,
             "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-z-flip-6",
+          "nom": "Galaxy Z Flip 6",
+          "annee": 2024,
+          "prix": {
+            "ecran": 329,
+            "batterie": 49,
+            "camera-arriere": 49,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a06",
+          "nom": "Galaxy A06",
+          "annee": 2024,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 49,
+              "Qualité origine": 79
+            },
+            "batterie": 59,
+            "camera-arriere": 59,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 59,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a15",
+          "nom": "Galaxy A15",
+          "annee": 2024,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 79,
+              "Qualité origine": 89
+            },
+            "batterie": 49,
+            "camera-arriere": 59,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 59,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a16",
+          "nom": "Galaxy A16",
+          "annee": 2024,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 79,
+              "Qualité origine": 89
+            },
+            "batterie": 49,
+            "camera-arriere": 59,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 59,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a25",
+          "nom": "Galaxy A25",
+          "annee": 2024,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 89,
+              "Qualité origine": 109
+            },
+            "batterie": 59,
+            "camera-arriere": 69,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 59,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a35",
+          "nom": "Galaxy A35",
+          "annee": 2024,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 79,
+              "Qualité origine": 99
+            },
+            "batterie": 59,
+            "camera-arriere": 69,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a55",
+          "nom": "Galaxy A55",
+          "annee": 2024,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 89,
+              "Qualité origine": 99
+            },
+            "batterie": 59,
+            "camera-arriere": 79,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
             "haut-parleur": 49,
             "ecouteur-interne": 49,
             "boutons": 49,
@@ -1008,6 +1233,24 @@
           }
         },
         {
+          "id": "samsung-galaxy-z-fold-5",
+          "nom": "Galaxy Z Fold 5",
+          "annee": 2023,
+          "prix": {
+            "ecran": 659,
+            "batterie": 59,
+            "camera-arriere": 99,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 69,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
           "id": "samsung-galaxy-s23-plus",
           "nom": "Galaxy S23+",
           "annee": 2023,
@@ -1022,6 +1265,144 @@
             "lentille-camera": 19,
             "connecteur-charge": 59,
             "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-z-flip-5",
+          "nom": "Galaxy Z Flip 5",
+          "annee": 2023,
+          "prix": {
+            "ecran": 269,
+            "batterie": 49,
+            "camera-arriere": 89,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a05",
+          "nom": "Galaxy A05",
+          "annee": 2023,
+          "prix": {
+            "ecran": 59,
+            "batterie": 59,
+            "camera-arriere": 59,
+            "camera-avant": 49,
+            "lentille-camera": null,
+            "connecteur-charge": 49,
+            "vitre-arriere": 59,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": null,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a05s",
+          "nom": "Galaxy A05s",
+          "annee": 2023,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 59,
+              "Qualité origine": 79
+            },
+            "batterie": 49,
+            "camera-arriere": 59,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 59,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a14",
+          "nom": "Galaxy A14",
+          "annee": 2023,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 49,
+              "Qualité origine": 89
+            },
+            "batterie": 59,
+            "camera-arriere": 59,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 59,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a24",
+          "nom": "Galaxy A24",
+          "annee": 2023,
+          "prix": {
+            "ecran": 89,
+            "batterie": null,
+            "camera-arriere": null,
+            "camera-avant": null,
+            "lentille-camera": null,
+            "connecteur-charge": null,
+            "vitre-arriere": null,
+            "haut-parleur": null,
+            "ecouteur-interne": null,
+            "boutons": null,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a34",
+          "nom": "Galaxy A34",
+          "annee": 2023,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 89,
+              "Qualité origine": 119
+            },
+            "batterie": 59,
+            "camera-arriere": 69,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a54",
+          "nom": "Galaxy A54",
+          "annee": 2023,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 89,
+              "Qualité origine": 119
+            },
+            "batterie": 59,
+            "camera-arriere": null,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 69,
             "haut-parleur": 49,
             "ecouteur-interne": 49,
             "boutons": 49,
@@ -1113,6 +1494,111 @@
           }
         },
         {
+          "id": "samsung-galaxy-a04s",
+          "nom": "Galaxy A04s",
+          "annee": 2022,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 49,
+              "Qualité origine": 79
+            },
+            "batterie": 49,
+            "camera-arriere": 59,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 59,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a13",
+          "nom": "Galaxy A13",
+          "annee": 2022,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 49,
+              "Qualité origine": 79
+            },
+            "batterie": 59,
+            "camera-arriere": 59,
+            "camera-avant": 49,
+            "lentille-camera": null,
+            "connecteur-charge": 49,
+            "vitre-arriere": 59,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a23",
+          "nom": "Galaxy A23",
+          "annee": 2022,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 59,
+              "Qualité origine": 79
+            },
+            "batterie": 59,
+            "camera-arriere": 69,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 59,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a33",
+          "nom": "Galaxy A33",
+          "annee": 2022,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 79,
+              "Qualité origine": 119
+            },
+            "batterie": 59,
+            "camera-arriere": 69,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a53",
+          "nom": "Galaxy A53",
+          "annee": 2022,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 79,
+              "Qualité origine": 129
+            },
+            "batterie": 59,
+            "camera-arriere": 79,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
           "id": "samsung-galaxy-s22",
           "nom": "Galaxy S22",
           "annee": 2022,
@@ -1176,6 +1662,48 @@
           }
         },
         {
+          "id": "samsung-galaxy-a52",
+          "nom": "Galaxy A52",
+          "annee": 2021,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 89,
+              "Qualité origine": 129
+            },
+            "batterie": 59,
+            "camera-arriere": 49,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-a52s",
+          "nom": "Galaxy A52s",
+          "annee": 2021,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 79,
+              "Qualité origine": 129
+            },
+            "batterie": 59,
+            "camera-arriere": 49,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
           "id": "samsung-galaxy-s21",
           "nom": "Galaxy S21",
           "annee": 2021,
@@ -1213,6 +1741,27 @@
             "vitre-arriere": 69,
             "haut-parleur": 49,
             "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-note-20-ultra",
+          "nom": "Galaxy Note 20 Ultra",
+          "annee": 2020,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 119,
+              "Qualité origine": 379
+            },
+            "batterie": 49,
+            "camera-arriere": 129,
+            "camera-avant": null,
+            "lentille-camera": null,
+            "connecteur-charge": null,
+            "vitre-arriere": 89,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
             "boutons": 49,
             "desoxydation": null
           }
@@ -1256,6 +1805,147 @@
             "haut-parleur": 49,
             "ecouteur-interne": null,
             "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-note-20",
+          "nom": "Galaxy Note 20",
+          "annee": 2020,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 109,
+              "Qualité origine": 259
+            },
+            "batterie": 59,
+            "camera-arriere": 69,
+            "camera-avant": null,
+            "lentille-camera": null,
+            "connecteur-charge": 59,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": null,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s20",
+          "nom": "Galaxy S20",
+          "annee": 2020,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 119,
+              "Qualité origine": 249
+            },
+            "batterie": 59,
+            "camera-arriere": 149,
+            "camera-avant": 59,
+            "lentille-camera": null,
+            "connecteur-charge": 59,
+            "vitre-arriere": 89,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s20-fe",
+          "nom": "Galaxy S20 FE",
+          "annee": 2020,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 89,
+              "Qualité origine": 119
+            },
+            "batterie": 59,
+            "camera-arriere": 59,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-note-10-plus",
+          "nom": "Galaxy Note 10+",
+          "annee": 2019,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 109,
+              "Qualité origine": 299
+            },
+            "batterie": 49,
+            "camera-arriere": 179,
+            "camera-avant": null,
+            "lentille-camera": null,
+            "connecteur-charge": 59,
+            "vitre-arriere": 89,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": null,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s10-plus",
+          "nom": "Galaxy S10+",
+          "annee": 2019,
+          "prix": {
+            "ecran": 169,
+            "batterie": 59,
+            "camera-arriere": 49,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s10",
+          "nom": "Galaxy S10",
+          "annee": 2019,
+          "prix": {
+            "ecran": 159,
+            "batterie": 59,
+            "camera-arriere": 49,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s10e",
+          "nom": "Galaxy S10e",
+          "annee": 2019,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 149,
+              "Qualité origine": 179
+            },
+            "batterie": 59,
+            "camera-arriere": 49,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 49,
+            "vitre-arriere": 79,
+            "haut-parleur": null,
+            "ecouteur-interne": null,
+            "boutons": null,
             "desoxydation": null
           }
         }
