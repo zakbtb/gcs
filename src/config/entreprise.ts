@@ -47,7 +47,10 @@ export const entreprise = {
   snapchat: "gcs34070",
   instagram: "", // ex. "https://instagram.com/xxx" (laisser vide si aucun)
   facebook: "",
-  googleAvis: "", // lien « Laisser un avis Google » de votre fiche Google Business Profile
+  googleAvis: "https://maps.google.com/?cid=10419461280825108457", // fiche Google de la boutique (avis)
+  // Vraie note Google, à mettre à jour de temps en temps (relevée le 19/12/2026). Jamais d'étoiles décoratives sur le site.
+  googleNote: 4.8,
+  googleNbAvis: 52,
 
   /* ---------- Site ---------- */
   // Adresse définitive du site (sans / final). Sert au SEO, au sitemap et aux e-mails.

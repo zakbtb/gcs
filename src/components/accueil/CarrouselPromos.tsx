@@ -173,7 +173,7 @@ export function CarrouselPromos() {
               onClick={() => { setPause(true); aller(i); }}
               aria-label={`Afficher la promo ${i + 1} : ${p.titre}`}
               aria-current={i === actif}
-              className={`h-2.5 rounded-full transition-all ${i === actif ? "w-7 bg-accent" : "w-2.5 bg-white/50"}`}
+              className={`h-2.5 rounded-full transition-[width,background-color] duration-200 ${i === actif ? "w-7 bg-accent" : "w-2.5 bg-white/50"}`}
             />
           ))}
         </div>

@@ -1,5 +1,5 @@
 import { Check, ShieldCheck, Star } from "lucide-react";
-import { prixVitrine } from "@/config/entreprise";
+import { entreprise, prixVitrine } from "@/config/entreprise";
 import { prixCourt } from "@/lib/format";
 
 /** Illustration du hero : un iPhone réparé + étiquettes prix de la boutique (100 % CSS, aucune image à charger). */
@@ -24,9 +24,10 @@ export function VisuelHero() {
             </div>
             <p className="flex items-center gap-1.5 text-sm font-semibold text-brand-strong"><Check className="size-4" /> Prêt en 30 min</p>
             <p className="flex items-center gap-1.5 text-sm text-muted"><ShieldCheck className="size-4 text-brand" /> Garantie incluse</p>
-            <div className="flex gap-1 pt-1">
-              {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-4 fill-brand text-brand" />)}
-            </div>
+            <p className="flex items-center gap-1.5 pt-1 text-sm text-muted">
+              <Star className="size-4 fill-brand text-brand" />
+              <span className="font-semibold text-ink">{entreprise.googleNote.toLocaleString("fr-FR")}/5</span> · {entreprise.googleNbAvis} avis Google
+            </p>
           </div>
         </div>
       </div>

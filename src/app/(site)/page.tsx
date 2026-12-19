@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  ArrowRight, BadgeCheck, Clock, ShieldCheck, Smartphone, Battery, Droplets, Unlock, Database,
+  ArrowRight, BadgeCheck, Clock, ShieldCheck, Smartphone, Star, Battery, Droplets, Unlock, Database,
   Home as HomeIcon, Stethoscope, Gamepad2, Laptop, Store, RefreshCcw, Code2, Wrench,
 } from "lucide-react";
 import { VisuelHero } from "@/components/accueil/VisuelHero";
@@ -97,6 +97,11 @@ export default async function Accueil() {
                 <li key={t} className="flex items-center gap-2"><I className="size-4 text-cyan" aria-hidden /> {t}</li>
               ))}
             </ul>
+            <a href={entreprise.googleAvis} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/90 transition-colors hover:bg-white/10">
+              <Star className="size-4 fill-cyan text-cyan" aria-hidden />
+              <span className="font-semibold">{entreprise.googleNote.toLocaleString("fr-FR")}/5</span>
+              <span className="text-white/70">· {entreprise.googleNbAvis} avis Google</span>
+            </a>
           </div>
           <VisuelHero />
         </div>
@@ -185,7 +190,7 @@ export default async function Accueil() {
         <section className="py-20 sm:py-24" aria-labelledby="titre-boutique">
           <div className="container-x">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-              <EnTeteSection id="titre-boutique" surtitre="Boutique accessoires" titre="Coques, protections, chargeurs : tout pour votre téléphone" texte={`Commandez en ligne, faites-vous livrer ou retirez gratuitement en boutique.${boutique.livraison.gratuiteDes ? ` Livraison offerte dès ${prixCourt(boutique.livraison.gratuiteDes)}.` : ""}`} />
+              <EnTeteSection id="titre-boutique" surtitre="Boutique accessoires" titre="Coques, protections, chargeurs. Tout pour votre téléphone." texte={`Commandez en ligne, faites-vous livrer ou retirez gratuitement en boutique.${boutique.livraison.gratuiteDes ? ` Livraison offerte dès ${prixCourt(boutique.livraison.gratuiteDes)}.` : ""}`} />
               <Link href="/boutique" className="btn-ghost shrink-0">Voir toute la boutique <ArrowRight className="size-4" aria-hidden /></Link>
             </div>
             <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -204,7 +209,7 @@ export default async function Accueil() {
               <h2 id="titre-reco" className="mt-4 text-3xl font-semibold sm:text-4xl">
                 Smartphones reconditionnés{prixVitrine.reconditionnesDes != null && <><br /><span className="text-gradient">dès {prixCourt(prixVitrine.reconditionnesDes)}</span></>}
               </h2>
-              <p className="mt-4 max-w-xl text-white/75">Testés et garantis {boutique.garantieReconditionneMois} mois, avec {boutique.avantagesAppareil.join(" et ").toLowerCase()} offerts. On rachète aussi votre ancien téléphone, payé tout de suite.</p>
+              <p className="mt-4 max-w-xl text-white/75">Testés et garantis {boutique.garantieReconditionneMois} mois, avec {boutique.avantagesAppareil.map((a) => a.replace(/ offerts?$/i, "")).join(" et ").toLowerCase()} offerts. On rachète aussi votre ancien téléphone, payé tout de suite.</p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link href="/telephones-reconditionnes" className="btn-accent">Voir les téléphones <ArrowRight className="size-5" aria-hidden /></Link>
                 <Link href="/services#estimation" className="btn-ghost-dark">Faire estimer mon téléphone</Link>

@@ -63,6 +63,9 @@ export function localBusinessJsonLd() {
       ? { geo: { "@type": "GeoCoordinates", latitude: adresse.latitude, longitude: adresse.longitude } }
       : {}),
     areaServed: [{ "@type": "City", name: "Montpellier" }, "Hérault", "Occitanie"],
+    ...(entreprise.googleNbAvis
+      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: entreprise.googleNote, reviewCount: entreprise.googleNbAvis, bestRating: 5 } }
+      : {}),
     openingHoursSpecification: entreprise.horaires.flatMap((h) =>
       h.plages.map(([opens, closes]) => ({
         "@type": "OpeningHoursSpecification",

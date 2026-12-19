@@ -1,6 +1,6 @@
 GCS · Pseudo et bios
 
-Pseudo pour tous les réseaux : gcs.34070  (secours : gcs.repare)
+Pseudo pour tous les réseaux : gcs34070  (secours : gcs.repare)
 Règle : minuscules, chiffres et un seul point ; commence par une lettre ; 15 caractères maximum (limite de Snapchat).
 Disponibilité non vérifiée : à tester sur chaque réseau.
 
