@@ -847,9 +847,420 @@
     {
       "id": "samsung",
       "nom": "Samsung",
-      "bientot": true,
-      "modeles": []
+      "modeles": [
+        {
+          "id": "samsung-galaxy-s25-ultra",
+          "nom": "Galaxy S25 Ultra",
+          "annee": 2025,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 129,
+              "Qualité origine": 279
+            },
+            "batterie": 79,
+            "camera-arriere": 139,
+            "camera-avant": 99,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 99,
+            "haut-parleur": 49,
+            "ecouteur-interne": 79,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s25-plus",
+          "nom": "Galaxy S25+",
+          "annee": 2025,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 139,
+              "Qualité origine": 189
+            },
+            "batterie": 79,
+            "camera-arriere": 109,
+            "camera-avant": 79,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 89,
+            "haut-parleur": 49,
+            "ecouteur-interne": 79,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s25",
+          "nom": "Galaxy S25",
+          "annee": 2025,
+          "prix": {
+            "ecran": 159,
+            "batterie": 59,
+            "camera-arriere": null,
+            "camera-avant": 89,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 89,
+            "haut-parleur": 49,
+            "ecouteur-interne": 79,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s24-ultra",
+          "nom": "Galaxy S24 Ultra",
+          "annee": 2024,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 129,
+              "Qualité origine": 269
+            },
+            "batterie": 69,
+            "camera-arriere": 149,
+            "camera-avant": 99,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 89,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s24-plus",
+          "nom": "Galaxy S24+",
+          "annee": 2024,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 129,
+              "Qualité origine": 219
+            },
+            "batterie": 69,
+            "camera-arriere": 109,
+            "camera-avant": 89,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s24",
+          "nom": "Galaxy S24",
+          "annee": 2024,
+          "prix": {
+            "ecran": 159,
+            "batterie": 79,
+            "camera-arriere": 119,
+            "camera-avant": 89,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s24-fe",
+          "nom": "Galaxy S24 FE",
+          "annee": 2024,
+          "prix": {
+            "ecran": 109,
+            "batterie": 69,
+            "camera-arriere": 89,
+            "camera-avant": 69,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 59,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s23-ultra",
+          "nom": "Galaxy S23 Ultra",
+          "annee": 2023,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 129,
+              "Qualité origine": 289
+            },
+            "batterie": 79,
+            "camera-arriere": 149,
+            "camera-avant": 69,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 89,
+            "haut-parleur": 49,
+            "ecouteur-interne": 89,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s23-plus",
+          "nom": "Galaxy S23+",
+          "annee": 2023,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 119,
+              "Qualité origine": 189
+            },
+            "batterie": 79,
+            "camera-arriere": 119,
+            "camera-avant": 69,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s23",
+          "nom": "Galaxy S23",
+          "annee": 2023,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 159,
+              "Qualité origine": 179
+            },
+            "batterie": 79,
+            "camera-arriere": 119,
+            "camera-avant": 69,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s23-fe",
+          "nom": "Galaxy S23 FE",
+          "annee": 2023,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 89,
+              "Qualité origine": 99
+            },
+            "batterie": 59,
+            "camera-arriere": 89,
+            "camera-avant": 69,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s22-ultra",
+          "nom": "Galaxy S22 Ultra",
+          "annee": 2022,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 129,
+              "Qualité origine": 309
+            },
+            "batterie": 59,
+            "camera-arriere": 109,
+            "camera-avant": 69,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 89,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s22-plus",
+          "nom": "Galaxy S22+",
+          "annee": 2022,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 119,
+              "Qualité origine": 239
+            },
+            "batterie": 59,
+            "camera-arriere": 99,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s22",
+          "nom": "Galaxy S22",
+          "annee": 2022,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 159,
+              "Qualité origine": 209
+            },
+            "batterie": 59,
+            "camera-arriere": 99,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s21-ultra",
+          "nom": "Galaxy S21 Ultra",
+          "annee": 2021,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 129,
+              "Qualité origine": 359
+            },
+            "batterie": 59,
+            "camera-arriere": 149,
+            "camera-avant": 49,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 99,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s21-plus",
+          "nom": "Galaxy S21+",
+          "annee": 2021,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 119,
+              "Qualité origine": 249
+            },
+            "batterie": 59,
+            "camera-arriere": 69,
+            "camera-avant": 59,
+            "lentille-camera": null,
+            "connecteur-charge": 59,
+            "vitre-arriere": 89,
+            "haut-parleur": null,
+            "ecouteur-interne": null,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s21",
+          "nom": "Galaxy S21",
+          "annee": 2021,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 119,
+              "Qualité origine": 259
+            },
+            "batterie": 59,
+            "camera-arriere": 69,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s21-fe",
+          "nom": "Galaxy S21 FE",
+          "annee": 2021,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 89,
+              "Qualité origine": 159
+            },
+            "batterie": 59,
+            "camera-arriere": 79,
+            "camera-avant": 59,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 69,
+            "haut-parleur": 49,
+            "ecouteur-interne": 49,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s20-ultra",
+          "nom": "Galaxy S20 Ultra",
+          "annee": 2020,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 119,
+              "Qualité origine": 289
+            },
+            "batterie": 59,
+            "camera-arriere": 69,
+            "camera-avant": 69,
+            "lentille-camera": 19,
+            "connecteur-charge": 59,
+            "vitre-arriere": 89,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        },
+        {
+          "id": "samsung-galaxy-s20-plus",
+          "nom": "Galaxy S20+",
+          "annee": 2020,
+          "prix": {
+            "ecran": {
+              "Qualité compatible": 109,
+              "Qualité origine": 259
+            },
+            "batterie": 59,
+            "camera-arriere": 79,
+            "camera-avant": 59,
+            "lentille-camera": null,
+            "connecteur-charge": 59,
+            "vitre-arriere": 79,
+            "haut-parleur": 49,
+            "ecouteur-interne": null,
+            "boutons": 49,
+            "desoxydation": null
+          }
+        }
+      ]
     }
   ],
-  "_releve": "Prix recalculés le 01/12/2026 : pièce Utopya TTC + forfait main-d'œuvre GCS, arrondi en 9. null = sur devis."
+  "_releve": "Apple : prix recalculés le 01/12/2026 (pièce Utopya TTC + forfait main-d'œuvre GCS, arrondi en 9). Android : relevé Utopya importé le 19/12/2026 par scripts/importer-tarifs-utopya.py (pièce TTC × 1.5 + forfait, arrondi en 9). null = sur devis."
 }

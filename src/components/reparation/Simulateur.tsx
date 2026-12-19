@@ -26,6 +26,8 @@ function prixMin(p: PrixReparation | undefined): number | null | undefined {
 
 /** Regroupe les modèles par génération pour la liste déroulante */
 function generation(nom: string) {
+  const g = nom.match(/Galaxy (S\d+|A\d+|Z Flip|Z Fold|Note \d+)/);
+  if (g) return `Galaxy ${g[1]}`;
   const m = nom.match(/iPhone (\d+|X[SR]?|SE|Air)/);
   if (!m) return "Autres";
   if (m[1] === "SE") return "iPhone SE";
@@ -67,6 +69,23 @@ export function Simulateur({
     groupesMap.set(k, [...(groupesMap.get(k) ?? []), m]);
   }
   const groupes = [...groupesMap.entries()];
+  // Version compacte : toutes les marques dans un seul menu, groupées « Marque · génération »
+  const groupesToutesMarques: [string, { id: string; nom: string }[]][] = [];
+  for (const mq of marques) {
+    const gm = new Map<string, { id: string; nom: string }[]>();
+    for (const m of mq.modeles) {
+      const k = `${mq.nom} · ${generation(m.nom)}`;
+      gm.set(k, [...(gm.get(k) ?? []), m]);
+    }
+    groupesToutesMarques.push(...gm.entries());
+  }
+  const choisirModeleCompact = (id: string) => {
+    const mq = marques.find((x) => x.modeles.some((m) => m.id === id));
+    if (mq && mq.id !== marqueId) setMarqueId(mq.id);
+    setModeleId(id);
+    setRepId("");
+    setQualite("");
+  };
 
   const reparations = Object.entries(tarifs.reparations).filter(([id]) => !modele || modele.prix[id] !== undefined);
   const prixBrut = modele && repId ? modele.prix[repId] : undefined;
@@ -97,10 +116,10 @@ export function Simulateur({
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="sim-c-modele" className="field-label">Mon iPhone</label>
-            <select id="sim-c-modele" className="field" value={modeleId} onChange={(e) => (setModeleId(e.target.value), setQualite(""))}>
+            <label htmlFor="sim-c-modele" className="field-label">Mon téléphone</label>
+            <select id="sim-c-modele" className="field" value={modeleId} onChange={(e) => choisirModeleCompact(e.target.value)}>
               <option value="">Choisir le modèle…</option>
-              {groupes.map(([g, ms]) => (
+              {groupesToutesMarques.map(([g, ms]) => (
                 <optgroup key={g} label={g}>
                   {ms.map((m) => <option key={m.id} value={m.id}>{m.nom}</option>)}
                 </optgroup>

@@ -105,7 +105,7 @@ export default async function Accueil() {
           </div>
           <div data-cascade id="simulateur" className="min-w-0">
             <Simulateur tarifs={tarifs} compact garantieMois={boutique.garantieReparationMois} />
-            <p className="mt-3 text-center text-sm text-white/70 lg:text-left">Pas un iPhone ? <Link href="/reparation-telephone-montpellier#simulateur" className="font-semibold text-white underline underline-offset-4">Tous les tarifs, toutes marques</Link></p>
+            <p className="mt-3 text-center text-sm text-white/70 lg:text-left">Autre marque ou autre panne ? <Link href="/reparation-telephone-montpellier#simulateur" className="font-semibold text-white underline underline-offset-4">Tous les tarifs</Link></p>
           </div>
         </Apparition>
       </section>
