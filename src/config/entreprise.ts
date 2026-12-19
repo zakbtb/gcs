@@ -117,17 +117,17 @@ export const boutique = {
   devise: "EUR",
   livraison: {
     nom: "Livraison à domicile (Colis Privé, suivi)",
-    delai: "Livré en 24 h pour toute commande passée avant 19 h",
+    delai: "Expédiée après confirmation, suivi envoyé par e-mail",
     prix: 4.9, // € TTC
-    gratuiteDes: 49, // € TTC : livraison offerte à partir de ce montant (null pour désactiver)
+    gratuiteDes: null as number | null, // € TTC : livraison offerte à partir de ce montant (null = pas d'offre, choix du 19/12/2026)
     zones: "France métropolitaine",
   },
   retrait: {
     nom: "Retrait gratuit en boutique à Montpellier",
-    delai: "Prêt en 24 h pour toute commande passée avant 19 h (vous êtes prévenu)",
+    delai: "On vous prévient dès que c'est prêt",
     prix: 0,
   },
-  expeditionSous: "24 h", // délai de livraison affiché (commande avant heureLimite)
+  expeditionSous: "quelques jours", // délai indicatif : aucun engagement chiffré tant qu'il n'est pas tenu à coup sûr
   heureLimite: "19 h",
   // Garantie commerciale sur les réparations (en mois). Indiquez la vôtre.
   garantieReparationMois: 6,
@@ -141,9 +141,9 @@ export const boutique = {
   // Numéro WhatsApp (format international sans +) pour les réservations
   whatsapp: "33615987593",
   // Délai des produits commandés sur demande (commande passée avant heureLimite)
-  delaiSurCommande: "24 h",
+  delaiSurCommande: "sur commande",
   // Phrase complète affichée sur le site
-  delaiTexte: "Disponible en 24 h pour toute commande passée avant 19 h",
+  delaiTexte: "Commandé pour vous, on vous prévient dès réception",
 };
 
 /* ============================================================================

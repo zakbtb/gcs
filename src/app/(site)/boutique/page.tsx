@@ -57,7 +57,7 @@ export default async function Boutique() {
       >
         <ul className="mt-10 hidden max-w-4xl grid-cols-2 gap-3 text-sm sm:grid lg:grid-cols-4">
           {[
-            { i: CalendarClock, t: `En 24 h si commande avant ${boutique.heureLimite}` },
+            { i: CalendarClock, t: "On vous prévient dès que c'est prêt" },
             { i: Store, t: "Retrait gratuit en boutique" },
             { i: ShieldCheck, t: `Téléphones garantis ${boutique.garantieReconditionneMois} mois` },
             { i: MessageCircle, t: paiement ? "Paiement en ligne ou WhatsApp" : "Réservation sur WhatsApp" },

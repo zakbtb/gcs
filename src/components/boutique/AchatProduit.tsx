@@ -276,7 +276,7 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false 
 
         <ul className="mt-8 space-y-3 rounded-3xl bg-white p-5 text-sm ring-1 ring-line">
           <li className="flex gap-3"><Truck className="size-5 shrink-0 text-brand" aria-hidden /> {livraisonTexte}</li>
-          <li className="flex gap-3"><Store className="size-5 shrink-0 text-brand" aria-hidden /> Retrait gratuit en boutique à Montpellier en 24 h (commande avant {boutique.heureLimite})</li>
+          <li className="flex gap-3"><Store className="size-5 shrink-0 text-brand" aria-hidden /> Retrait gratuit en boutique à Montpellier, on vous prévient dès que c&apos;est prêt</li>
           {produit.appareil ? (
             <li className="flex gap-3"><ShieldCheck className="size-5 shrink-0 text-brand" aria-hidden /> Garantie {boutique.garantieReconditionneMois} mois · <Link href="/conditions-reconditionnes" className="underline underline-offset-2">états et grades expliqués</Link></li>
           ) : (

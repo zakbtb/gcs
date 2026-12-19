@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata = meta({
   titre: `iPhone reconditionnés garantis ${boutique.garantieReconditionneMois} mois`,
   description:
-    `iPhone et iPad reconditionnés testés et garantis ${boutique.garantieReconditionneMois} mois. Retrait gratuit à la boutique GCS de Montpellier ou livraison, disponibles en 24 h.`,
+    `iPhone et iPad reconditionnés testés et garantis ${boutique.garantieReconditionneMois} mois. Retrait gratuit à la boutique GCS de Montpellier ou livraison.`,
   chemin: "/telephones-reconditionnes",
 });
 
@@ -45,7 +45,7 @@ export default async function TelephonesReconditionnes() {
           {[
             { i: ShieldCheck, t: `Garantie ${boutique.garantieReconditionneMois} mois` },
             { i: Gift, t: boutique.avantagesAppareil.join(" + ") },
-            { i: CalendarClock, t: `En 24 h si commande avant ${boutique.heureLimite}` },
+            { i: CalendarClock, t: "Prêt rapidement, on vous prévient" },
             { i: Store, t: "Retrait gratuit à Montpellier" },
           ].map(({ i: I, t }) => (
             <li key={t} className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-3 font-medium">
@@ -89,7 +89,7 @@ export default async function TelephonesReconditionnes() {
             <ol className="mt-6 space-y-4">
               {[
                 ["Vous choisissez", "Réservez sur WhatsApp ou par téléphone depuis la fiche de l'appareil : rien à payer avant son arrivée."],
-                ["Nous le commandons", "Commandé avant 19 h, l'appareil est disponible en 24 h."],
+                ["Nous le commandons", "On le commande pour vous et on vous prévient dès qu'il est arrivé."],
                 ["Vous le récupérez", "Retrait gratuit à la boutique GCS, 5 rue des Catalpas à Montpellier, ou livraison à domicile."],
                 ["Vous êtes couvert", `Garantie GCS de ${boutique.garantieReconditionneMois} mois sur l'appareil, en plus de la garantie légale de conformité. Pour un achat en ligne, 14 jours pour changer d'avis.`],
               ].map(([t, d], i) => (

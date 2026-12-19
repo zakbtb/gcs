@@ -44,10 +44,10 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
   const compatibles = accessoiresCompatibles(produit, catalogue.produits);
   const estTelephone = produit.categorie === "smartphones";
   const livraisonTexte = produit.surCommande
-    ? `Livraison ${prix(boutique.livraison.prix)}${boutique.livraison.gratuiteDes ? `, offerte dès ${prixCourt(boutique.livraison.gratuiteDes)} d'achat` : ""} · en 24 h si commande avant ${boutique.heureLimite}`
+    ? `Livraison ${prix(boutique.livraison.prix)}${boutique.livraison.gratuiteDes ? `, offerte dès ${prixCourt(boutique.livraison.gratuiteDes)} d'achat` : ""}`
     : boutique.livraison.gratuiteDes
-    ? `Livraison ${prix(boutique.livraison.prix)}, offerte dès ${prixCourt(boutique.livraison.gratuiteDes)} d'achat · en 24 h si commande avant ${boutique.heureLimite}`
-    : `Livraison ${prix(boutique.livraison.prix)} · en 24 h si commande avant ${boutique.heureLimite}`;
+    ? `Livraison ${prix(boutique.livraison.prix)}, offerte dès ${prixCourt(boutique.livraison.gratuiteDes)} d'achat`
+    : `Livraison ${prix(boutique.livraison.prix)}`;
 
   const ariane = [
     { nom: "Accueil", href: "/" },

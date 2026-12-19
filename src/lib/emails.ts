@@ -42,7 +42,7 @@ export async function envoyerConfirmationCommande(c: Commande) {
   const livraison =
     c.livraison.mode === "retrait"
       ? `<p><strong>Retrait en boutique</strong> : ${esc(boutique.retrait.delai)}. Adresse : ${esc(entreprise.adresse.rue)}, ${esc(entreprise.adresse.codePostal)} ${esc(entreprise.adresse.ville)}. Munissez-vous de votre numéro de commande.</p>`
-      : `<p><strong>Livraison</strong> à : ${esc(c.client.prenom)} ${esc(c.client.nom)}, ${esc(c.livraison.adresse ?? "")} ${esc(c.livraison.complement ?? "")}, ${esc(c.livraison.codePostal ?? "")} ${esc(c.livraison.ville ?? "")}.<br>Expédition sous ${esc(boutique.expeditionSous)}, ${esc(boutique.livraison.delai)}.</p>`;
+      : `<p><strong>Livraison</strong> à : ${esc(c.client.prenom)} ${esc(c.client.nom)}, ${esc(c.livraison.adresse ?? "")} ${esc(c.livraison.complement ?? "")}, ${esc(c.livraison.codePostal ?? "")} ${esc(c.livraison.ville ?? "")}.<br>${esc(boutique.livraison.delai)}.</p>`;
 
   const html = gabarit(
     `Commande ${c.id} confirmée`,
