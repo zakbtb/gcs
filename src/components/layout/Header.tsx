@@ -139,7 +139,7 @@ export function Header() {
               )}
             </Link>
             <Link href="/reparation-telephone-montpellier#simulateur" className="btn-accent btn-sm hidden sm:inline-flex">
-              Estimer ma réparation
+              Prix de ma réparation
             </Link>
             <button
               className="grid size-11 place-items-center rounded-full hover:bg-surface lg:hidden"
@@ -211,7 +211,7 @@ export function Header() {
           </nav>
           <div className="space-y-3 border-t border-line p-4">
             <StatutOuverture className="text-sm text-muted" />
-            <Link href="/reparation-telephone-montpellier#simulateur" className="btn-accent w-full">Estimer ma réparation</Link>
+            <Link href="/reparation-telephone-montpellier#simulateur" className="btn-accent w-full">Prix de ma réparation</Link>
             <Link href="/boutique" className="btn-ghost w-full">Voir la boutique</Link>
           </div>
         </div>

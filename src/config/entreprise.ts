@@ -52,6 +52,16 @@ export const entreprise = {
   googleNote: 4.8,
   googleNbAvis: 52,
 
+  /* ---------- Photos de la boutique (accueil) ----------
+     Déposez les fichiers dans public/boutique/ puis renseignez les chemins ci-dessous.
+     Tant qu'un champ est vide, la section correspondante s'adapte toute seule (pas de trou, pas d'image grise).
+     Conseils charte : lumière du jour, même comptoir, visages et IMEI floutés. */
+  photosBoutique: {
+    facade: "", // ex. "/boutique/facade.jpg" — la devanture, 5 rue des Catalpas
+    comptoir: "", // ex. "/boutique/comptoir.jpg" — vous au comptoir, téléphone ouvert
+    avantApres: "", // ex. "/boutique/avant-apres.jpg" — écran cassé / écran remplacé, même angle
+  },
+
   /* ---------- Site ---------- */
   // Adresse définitive du site (sans / final). Sert au SEO, au sitemap et aux e-mails.
   // L'adresse provisoire Hostinger (*.hostingersite.com) n'est jamais utilisée comme adresse officielle.
