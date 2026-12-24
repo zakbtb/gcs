@@ -66,7 +66,7 @@
       "marque": "Apple",
       "prix": 889.0,
       "description": "Reconditionné grade A · 256 Go · Titane Naturel",
-      "descriptionLongue": "iPhone 16 Pro Max 256 Go Titane Naturel – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 16 Pro Max 256 Go Titane Naturel – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-008.webp"
       ],
@@ -76,7 +76,7 @@
         "Grade": "A",
         "Capacité": "256 Go",
         "Couleur": "Titane Naturel",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -101,7 +101,7 @@
       "marque": "Apple",
       "prix": 879.0,
       "description": "Reconditionné grade A · 256 Go · Sauge",
-      "descriptionLongue": "iPhone 17 256 Go Sauge – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 17 256 Go Sauge – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-009.webp"
       ],
@@ -111,7 +111,7 @@
         "Grade": "A",
         "Capacité": "256 Go",
         "Couleur": "Sauge",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -136,7 +136,7 @@
       "marque": "Apple",
       "prix": 879.0,
       "description": "Reconditionné grade A · 256 Go · Noir",
-      "descriptionLongue": "iPhone 17 256 Go Noir – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 17 256 Go Noir – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-010.webp"
       ],
@@ -146,7 +146,7 @@
         "Grade": "A",
         "Capacité": "256 Go",
         "Couleur": "Noir",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -171,7 +171,7 @@
       "marque": "Apple",
       "prix": 879.0,
       "description": "Fonctionnel · 256 Go",
-      "descriptionLongue": "iPhone 16 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 16 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-011.webp"
       ],
@@ -181,7 +181,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -207,7 +207,7 @@
       "marque": "Apple",
       "prix": 869.0,
       "description": "Reconditionné grade A · 256 Go · Blanc",
-      "descriptionLongue": "iPhone 16 Pro Max 256 Go Blanc – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 16 Pro Max 256 Go Blanc – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-012.webp"
       ],
@@ -217,7 +217,7 @@
         "Grade": "A",
         "Capacité": "256 Go",
         "Couleur": "Blanc",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -242,7 +242,7 @@
       "marque": "Apple",
       "prix": 859.0,
       "description": "Reconditionné grade A · 256 Go · Lavande",
-      "descriptionLongue": "iPhone 17 256 Go Lavande – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 17 256 Go Lavande – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-013.webp"
       ],
@@ -252,7 +252,7 @@
         "Grade": "A",
         "Capacité": "256 Go",
         "Couleur": "Lavande",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -277,7 +277,7 @@
       "marque": "Apple",
       "prix": 849.0,
       "description": "Fonctionnel · 256 Go",
-      "descriptionLongue": "iPhone 16 Pro Max 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 16 Pro Max 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-014.webp"
       ],
@@ -287,7 +287,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -313,7 +313,7 @@
       "marque": "Apple",
       "prix": 849.0,
       "description": "Reconditionné grade A · 256 Go · Titane Sable",
-      "descriptionLongue": "iPhone 16 Pro Max 256 Go Titane Sable – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 16 Pro Max 256 Go Titane Sable – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-015.webp"
       ],
@@ -323,7 +323,7 @@
         "Grade": "A",
         "Capacité": "256 Go",
         "Couleur": "Titane Sable",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -348,7 +348,7 @@
       "marque": "Apple",
       "prix": 849.0,
       "description": "Fonctionnel · 256 Go",
-      "descriptionLongue": "iPhone 17 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 17 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-016.webp"
       ],
@@ -358,7 +358,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -384,7 +384,7 @@
       "marque": "Apple",
       "prix": 839.0,
       "description": "Reconditionné grade A · 256 Go · Bleu",
-      "descriptionLongue": "iPhone 17 256 Go Bleu – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 17 256 Go Bleu – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-017.webp"
       ],
@@ -394,7 +394,7 @@
         "Grade": "A",
         "Capacité": "256 Go",
         "Couleur": "Bleu",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -419,7 +419,7 @@
       "marque": "Apple",
       "prix": 769.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 16 Pro 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 16 Pro 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-018.webp"
       ],
@@ -429,7 +429,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -455,7 +455,7 @@
       "marque": "Apple",
       "prix": 769.0,
       "description": "Fonctionnel · 256 Go",
-      "descriptionLongue": "iPhone 16 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 16 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-019.webp"
       ],
@@ -465,7 +465,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -491,7 +491,7 @@
       "marque": "Apple",
       "prix": 749.0,
       "description": "Fonctionnel · 256 Go",
-      "descriptionLongue": "iPhone 15 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 15 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-020.webp"
       ],
@@ -501,7 +501,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -527,7 +527,7 @@
       "marque": "Apple",
       "prix": 719.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 16 Plus 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 16 Plus 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-021.webp"
       ],
@@ -537,7 +537,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -563,7 +563,7 @@
       "marque": "Apple",
       "prix": 649.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 16 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 16 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-022.webp"
       ],
@@ -573,7 +573,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -599,7 +599,7 @@
       "marque": "Apple",
       "prix": 649.0,
       "description": "Reconditionné grade C · 128 Go · Blanc",
-      "descriptionLongue": "iPhone 16 128 Go Blanc – Reconditionné Grade C. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 16 128 Go Blanc – Reconditionné Grade C. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-023.webp"
       ],
@@ -609,7 +609,7 @@
         "Grade": "C",
         "Capacité": "128 Go",
         "Couleur": "Blanc",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -634,7 +634,7 @@
       "marque": "Apple",
       "prix": 619.0,
       "description": "Reconditionné grade A · 128 Go · Bleu Titane",
-      "descriptionLongue": "iPhone 15 Pro 128 Go Bleu Titane – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 15 Pro 128 Go Bleu Titane – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-024.webp"
       ],
@@ -644,7 +644,7 @@
         "Grade": "A",
         "Capacité": "128 Go",
         "Couleur": "Bleu Titane",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -669,7 +669,7 @@
       "marque": "Apple",
       "prix": 619.0,
       "description": "Reconditionné grade A · 128 Go · Noir Titane",
-      "descriptionLongue": "iPhone 15 Pro 128 Go Noir Titane – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 15 Pro 128 Go Noir Titane – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-025.webp"
       ],
@@ -679,7 +679,7 @@
         "Grade": "A",
         "Capacité": "128 Go",
         "Couleur": "Noir Titane",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -704,7 +704,7 @@
       "marque": "Apple",
       "prix": 569.0,
       "description": "Fonctionnel · 256 Go",
-      "descriptionLongue": "iPhone 14 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 14 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-037.webp"
       ],
@@ -714,7 +714,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -740,7 +740,7 @@
       "marque": "Apple",
       "prix": 539.0,
       "description": "Reconditionné grade B · 128 Go · Noir",
-      "descriptionLongue": "iPhone 15 Plus 128 Go Noir – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 15 Plus 128 Go Noir – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-038.webp"
       ],
@@ -750,7 +750,7 @@
         "Grade": "B",
         "Capacité": "128 Go",
         "Couleur": "Noir",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -775,7 +775,7 @@
       "marque": "Apple",
       "prix": 529.0,
       "description": "Fonctionnel · 128 Go · version US",
-      "descriptionLongue": "iPhone 15 Plus 128 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 15 Plus 128 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-039.webp"
       ],
@@ -786,7 +786,7 @@
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
         "Version": "US",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -812,7 +812,7 @@
       "marque": "Apple",
       "prix": 509.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 15 Plus 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 15 Plus 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-046.webp"
       ],
@@ -822,7 +822,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -848,7 +848,7 @@
       "marque": "Apple",
       "prix": 459.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 13 Pro Max 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 13 Pro Max 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-049.webp"
       ],
@@ -858,7 +858,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -884,7 +884,7 @@
       "marque": "Apple",
       "prix": 459.0,
       "description": "Fonctionnel · 256 Go",
-      "descriptionLongue": "iPhone 13 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 13 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-050.webp"
       ],
@@ -894,7 +894,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -920,7 +920,7 @@
       "marque": "Apple",
       "prix": 409.0,
       "description": "Fonctionnel · 128 Go · version Chinoise",
-      "descriptionLongue": "iPhone 14 128 Go – Fonctionnel (grade A, B ou C) – version Chinoise. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version Chinoise. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 14 128 Go – Fonctionnel (grade A, B ou C) – version Chinoise. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version Chinoise. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-051.webp"
       ],
@@ -931,7 +931,7 @@
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
         "Version": "Chinoise",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -957,7 +957,7 @@
       "marque": "Apple",
       "prix": 409.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 14 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 14 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-052.webp"
       ],
@@ -967,7 +967,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -993,7 +993,7 @@
       "marque": "Apple",
       "prix": 369.0,
       "description": "Fonctionnel · 256 Go",
-      "descriptionLongue": "iPhone 13 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 13 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-053.webp"
       ],
@@ -1003,7 +1003,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1029,7 +1029,7 @@
       "marque": "Apple",
       "prix": 349.0,
       "description": "Fonctionnel · 256 Go · version US",
-      "descriptionLongue": "iPhone 13 256 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 13 256 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-055.webp"
       ],
@@ -1040,7 +1040,7 @@
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
         "Version": "US",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1066,7 +1066,7 @@
       "marque": "Apple",
       "prix": 349.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 12 Pro Max 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 12 Pro Max 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-056.webp"
       ],
@@ -1076,7 +1076,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1102,7 +1102,7 @@
       "marque": "Apple",
       "prix": 379.0,
       "description": "Fonctionnel grade C · 256 Go",
-      "descriptionLongue": "iPad Pro 10.5’’ 2017 256 Go – Fonctionnel Grade C. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPad Pro 10.5’’ 2017 256 Go – Fonctionnel Grade C. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-057.webp"
       ],
@@ -1112,7 +1112,7 @@
         "Grade": "C",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1137,7 +1137,7 @@
       "marque": "Apple",
       "prix": 329.0,
       "description": "Fonctionnel · 256 Go",
-      "descriptionLongue": "iPhone 12 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 12 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-058.webp"
       ],
@@ -1147,7 +1147,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1173,7 +1173,7 @@
       "marque": "Apple",
       "prix": 319.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 13 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 13 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-059.webp"
       ],
@@ -1183,7 +1183,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1209,7 +1209,7 @@
       "marque": "Apple",
       "prix": 289.0,
       "description": "Fonctionnel · 128 Go · version US",
-      "descriptionLongue": "iPhone 13 Mini 128 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 13 Mini 128 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-060.webp"
       ],
@@ -1220,7 +1220,7 @@
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
         "Version": "US",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1246,7 +1246,7 @@
       "marque": "Apple",
       "prix": 289.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 13 Mini 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 13 Mini 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-061.jpg"
       ],
@@ -1256,7 +1256,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1282,7 +1282,7 @@
       "marque": "Apple",
       "prix": 319.0,
       "description": "Fonctionnel grade A · 64 Go",
-      "descriptionLongue": "iPhone 12 mini 64 Go – Fonctionnel Grade A. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 12 mini 64 Go – Fonctionnel Grade A. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-062.jpg"
       ],
@@ -1292,7 +1292,7 @@
         "Grade": "A",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1317,7 +1317,7 @@
       "marque": "Apple",
       "prix": 259.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 12 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 12 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-063.jpg"
       ],
@@ -1327,7 +1327,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1353,7 +1353,7 @@
       "marque": "Apple",
       "prix": 259.0,
       "description": "Fonctionnel · 128 Go · version US",
-      "descriptionLongue": "iPhone 12 128 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 12 128 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-064.png"
       ],
@@ -1364,7 +1364,7 @@
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
         "Version": "US",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1390,7 +1390,7 @@
       "marque": "Apple",
       "prix": 249.0,
       "description": "Reconditionné grade B · 64 Go · Noir",
-      "descriptionLongue": "iPhone 11 64 Go Noir – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 64 Go Noir – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-065.jpg"
       ],
@@ -1400,7 +1400,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Noir",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1425,7 +1425,7 @@
       "marque": "Apple",
       "prix": 249.0,
       "description": "Fonctionnel · 256 Go",
-      "descriptionLongue": "iPhone 11 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 Pro 256 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-066.jpg"
       ],
@@ -1435,7 +1435,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "256 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1461,7 +1461,7 @@
       "marque": "Apple",
       "prix": 239.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone 12 Mini 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 12 Mini 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-067.jpg"
       ],
@@ -1471,7 +1471,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1497,7 +1497,7 @@
       "marque": "Apple",
       "prix": 239.0,
       "description": "Fonctionnel · 64 Go · version US",
-      "descriptionLongue": "iPhone 12 64 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 12 64 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-068.png"
       ],
@@ -1508,7 +1508,7 @@
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
         "Version": "US",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1534,7 +1534,7 @@
       "marque": "Apple",
       "prix": 229.0,
       "description": "Fonctionnel · 64 Go",
-      "descriptionLongue": "iPhone 12 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 12 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-069.jpg"
       ],
@@ -1544,7 +1544,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1570,7 +1570,7 @@
       "marque": "Apple",
       "prix": 259.0,
       "description": "Fonctionnel grade A · 128 Go",
-      "descriptionLongue": "iPhone 11 128 Go – Fonctionnel Grade A. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 128 Go – Fonctionnel Grade A. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-070.jpg"
       ],
@@ -1580,7 +1580,7 @@
         "Grade": "A",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1605,7 +1605,7 @@
       "marque": "Apple",
       "prix": 259.0,
       "description": "Fonctionnel grade C · 64 Go",
-      "descriptionLongue": "iPhone 12 Mini 64 Go – Fonctionnel Grade C. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 12 Mini 64 Go – Fonctionnel Grade C. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-071.jpg"
       ],
@@ -1615,7 +1615,7 @@
         "Grade": "C",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1640,7 +1640,7 @@
       "marque": "Apple",
       "prix": 259.0,
       "description": "Fonctionnel grade B · 128 Go",
-      "descriptionLongue": "iPhone 11 128 Go – Fonctionnel Grade B. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 128 Go – Fonctionnel Grade B. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-072.jpg"
       ],
@@ -1650,7 +1650,7 @@
         "Grade": "B",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1675,7 +1675,7 @@
       "marque": "Apple",
       "prix": 229.0,
       "description": "Fonctionnel grade B · 64 Go",
-      "descriptionLongue": "iPhone 12 mini 64 Go – Fonctionnel Grade B. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 12 mini 64 Go – Fonctionnel Grade B. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-073.jpg"
       ],
@@ -1685,7 +1685,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1710,7 +1710,7 @@
       "marque": "Apple",
       "prix": 199.0,
       "description": "Reconditionné grade B · 64 Go · Violet",
-      "descriptionLongue": "iPhone 11 64 Go Violet – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 64 Go Violet – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-074.jpg"
       ],
@@ -1720,7 +1720,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Violet",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1745,7 +1745,7 @@
       "marque": "Apple",
       "prix": 189.0,
       "description": "Reconditionné grade A · 64 Go · Vert",
-      "descriptionLongue": "iPhone 11 Pro 64 Go Vert – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 Pro 64 Go Vert – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-075.jpg"
       ],
@@ -1755,7 +1755,7 @@
         "Grade": "A",
         "Capacité": "64 Go",
         "Couleur": "Vert",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1780,7 +1780,7 @@
       "marque": "Apple",
       "prix": 189.0,
       "description": "Reconditionné grade B · 64 Go · Gris",
-      "descriptionLongue": "iPhone 11 Pro 64 Go Gris – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 Pro 64 Go Gris – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-076.jpg"
       ],
@@ -1790,7 +1790,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Gris",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1815,7 +1815,7 @@
       "marque": "Apple",
       "prix": 189.0,
       "description": "Reconditionné grade B · 64 Go · Blanc",
-      "descriptionLongue": "iPhone 11 64 Go Blanc – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 64 Go Blanc – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-077.jpg"
       ],
@@ -1825,7 +1825,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Blanc",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1850,7 +1850,7 @@
       "marque": "Apple",
       "prix": 209.0,
       "description": "Fonctionnel grade A · 64 Go",
-      "descriptionLongue": "iPhone 11 64 Go – Fonctionnel Grade A. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 64 Go – Fonctionnel Grade A. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-078.jpg"
       ],
@@ -1860,7 +1860,7 @@
         "Grade": "A",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1885,7 +1885,7 @@
       "marque": "Apple",
       "prix": 189.0,
       "description": "Reconditionné grade B · 64 Go · Rouge",
-      "descriptionLongue": "iPhone 11 64 Go Rouge – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 64 Go Rouge – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-079.jpg"
       ],
@@ -1895,7 +1895,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Rouge",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1920,7 +1920,7 @@
       "marque": "Apple",
       "prix": 179.0,
       "description": "Reconditionné grade C · 64 Go · Noir",
-      "descriptionLongue": "iPhone 11 64 Go Noir – Reconditionné Grade C. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 64 Go Noir – Reconditionné Grade C. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-080.jpg"
       ],
@@ -1930,7 +1930,7 @@
         "Grade": "C",
         "Capacité": "64 Go",
         "Couleur": "Noir",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1955,7 +1955,7 @@
       "marque": "Apple",
       "prix": 179.0,
       "description": "Reconditionné grade A · 64 Go · Blanc",
-      "descriptionLongue": "iPhone XR 64 Go Blanc – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XR 64 Go Blanc – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-081.png"
       ],
@@ -1965,7 +1965,7 @@
         "Grade": "A",
         "Capacité": "64 Go",
         "Couleur": "Blanc",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -1990,7 +1990,7 @@
       "marque": "Apple",
       "prix": 179.0,
       "description": "Reconditionné grade B · 64 Go · Noir",
-      "descriptionLongue": "iPhone XR 64 Go Noir – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XR 64 Go Noir – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-082.jpg"
       ],
@@ -2000,7 +2000,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Noir",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2025,7 +2025,7 @@
       "marque": "Apple",
       "prix": 179.0,
       "description": "Reconditionné grade C · 64 Go · Rouge",
-      "descriptionLongue": "iPhone 11 64 Go Rouge – Reconditionné Grade C. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 64 Go Rouge – Reconditionné Grade C. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-083.jpg"
       ],
@@ -2035,7 +2035,7 @@
         "Grade": "C",
         "Capacité": "64 Go",
         "Couleur": "Rouge",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2060,7 +2060,7 @@
       "marque": "Apple",
       "prix": 169.0,
       "description": "Reconditionné grade A · 128 Go · Bleu",
-      "descriptionLongue": "iPhone XR 128 Go Bleu – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XR 128 Go Bleu – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-084.jpg"
       ],
@@ -2070,7 +2070,7 @@
         "Grade": "A",
         "Capacité": "128 Go",
         "Couleur": "Bleu",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2095,7 +2095,7 @@
       "marque": "Apple",
       "prix": 169.0,
       "description": "Reconditionné grade B · 128 Go · Noir",
-      "descriptionLongue": "iPhone XR 128 Go Noir – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XR 128 Go Noir – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-085.jpg"
       ],
@@ -2105,7 +2105,7 @@
         "Grade": "B",
         "Capacité": "128 Go",
         "Couleur": "Noir",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2130,7 +2130,7 @@
       "marque": "Apple",
       "prix": 169.0,
       "description": "Fonctionnel · 64 Go · version US",
-      "descriptionLongue": "iPhone 11 64 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 64 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-086.jpg"
       ],
@@ -2141,7 +2141,7 @@
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
         "Version": "US",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2167,7 +2167,7 @@
       "marque": "Apple",
       "prix": 169.0,
       "description": "Fonctionnel · 64 Go",
-      "descriptionLongue": "iPhone XS Max 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XS Max 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-087.jpg"
       ],
@@ -2177,7 +2177,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2203,7 +2203,7 @@
       "marque": "Apple",
       "prix": 169.0,
       "description": "Reconditionné grade A · 64 Go · Noir",
-      "descriptionLongue": "iPhone XR 64 Go Noir – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XR 64 Go Noir – Reconditionné Grade A. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-088.jpg"
       ],
@@ -2213,7 +2213,7 @@
         "Grade": "A",
         "Capacité": "64 Go",
         "Couleur": "Noir",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2238,7 +2238,7 @@
       "marque": "Apple",
       "prix": 159.0,
       "description": "Reconditionné grade B · 64 Go · Gris",
-      "descriptionLongue": "iPhone XS 64 Go Gris – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XS 64 Go Gris – Reconditionné Grade B. Testé et remis en état par un professionnel. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-089.jpg"
       ],
@@ -2248,7 +2248,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Gris",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2273,7 +2273,7 @@
       "marque": "Apple",
       "prix": 179.0,
       "description": "Fonctionnel grade B · 64 Go",
-      "descriptionLongue": "iPhone 11 64 Go – Fonctionnel Grade B. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 11 64 Go – Fonctionnel Grade B. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-090.jpg"
       ],
@@ -2283,7 +2283,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2308,7 +2308,7 @@
       "marque": "Apple",
       "prix": 159.0,
       "description": "Fonctionnel · 64 Go",
-      "descriptionLongue": "iPhone SE 3e Gen 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone SE 3e Gen 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-091.jpg"
       ],
@@ -2318,7 +2318,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2344,7 +2344,7 @@
       "marque": "Apple",
       "prix": 179.0,
       "description": "Fonctionnel grade B · 64 Go",
-      "descriptionLongue": "iPhone SE 3e Gen 64 Go – Fonctionnel Grade B. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone SE 3e Gen 64 Go – Fonctionnel Grade B. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-092.jpg"
       ],
@@ -2354,7 +2354,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2379,7 +2379,7 @@
       "marque": "Apple",
       "prix": 149.0,
       "description": "Fonctionnel · 64 Go",
-      "descriptionLongue": "iPhone XR 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XR 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-093.jpg"
       ],
@@ -2389,7 +2389,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2415,7 +2415,7 @@
       "marque": "Apple",
       "prix": 159.0,
       "description": "Fonctionnel grade A · 32 Go",
-      "descriptionLongue": "iPad 5e Gen 2017 32 Go – Fonctionnel Grade A. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPad 5e Gen 2017 32 Go – Fonctionnel Grade A. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-094.jpg"
       ],
@@ -2425,7 +2425,7 @@
         "Grade": "A",
         "Capacité": "32 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2450,7 +2450,7 @@
       "marque": "Apple",
       "prix": 139.0,
       "description": "Fonctionnel · 64 Go",
-      "descriptionLongue": "iPhone XS 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XS 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-095.jpg"
       ],
@@ -2460,7 +2460,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2486,7 +2486,7 @@
       "marque": "Apple",
       "prix": 139.0,
       "description": "Fonctionnel · 128 Go",
-      "descriptionLongue": "iPhone SE 2e Gen 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone SE 2e Gen 128 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-096.jpg"
       ],
@@ -2496,7 +2496,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "128 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2522,7 +2522,7 @@
       "marque": "Apple",
       "prix": 149.0,
       "description": "Fonctionnel grade A · 64 Go",
-      "descriptionLongue": "iPhone XR 64 Go – Fonctionnel Grade A. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XR 64 Go – Fonctionnel Grade A. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-097.jpg"
       ],
@@ -2532,7 +2532,7 @@
         "Grade": "A",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2557,7 +2557,7 @@
       "marque": "Apple",
       "prix": 149.0,
       "description": "Fonctionnel grade C · 64 Go",
-      "descriptionLongue": "iPhone SE 3e Gen 64 Go – Fonctionnel Grade C. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone SE 3e Gen 64 Go – Fonctionnel Grade C. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-098.jpg"
       ],
@@ -2567,7 +2567,7 @@
         "Grade": "C",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2592,7 +2592,7 @@
       "marque": "Apple",
       "prix": 129.0,
       "description": "Fonctionnel · 64 Go",
-      "descriptionLongue": "iPhone 8 Plus 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 8 Plus 64 Go – Fonctionnel (grade A, B ou C). Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-099.jpg"
       ],
@@ -2602,7 +2602,7 @@
         "Grade": "A, B ou C (au hasard)",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2628,7 +2628,7 @@
       "marque": "Apple",
       "prix": 139.0,
       "description": "Fonctionnel grade B · 64 Go",
-      "descriptionLongue": "iPhone XR 64 Go – Fonctionnel Grade B. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone XR 64 Go – Fonctionnel Grade B. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-100.jpg"
       ],
@@ -2638,7 +2638,7 @@
         "Grade": "B",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2663,7 +2663,7 @@
       "marque": "Apple",
       "prix": 119.0,
       "description": "Fonctionnel · 64 Go · version US",
-      "descriptionLongue": "iPhone 8 64 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone 8 64 Go – Fonctionnel (grade A, B ou C) – version US. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Le grade (A, B ou C) et la couleur sont attribués selon l'arrivage : vous ne les choisissez pas, d'où ce prix. Appareil en version US. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-101.webp"
       ],
@@ -2674,7 +2674,7 @@
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
         "Version": "US",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],
@@ -2700,7 +2700,7 @@
       "marque": "Apple",
       "prix": 119.0,
       "description": "Fonctionnel grade C · 64 Go",
-      "descriptionLongue": "iPhone SE 2e Gen 64 Go – Fonctionnel Grade C. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 12 mois.",
+      "descriptionLongue": "iPhone SE 2e Gen 64 Go – Fonctionnel Grade C. Occasion testée et 100 % fonctionnelle, aspect selon le grade. Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
       "images": [
         "/images/catalogue/gcs-102.webp"
       ],
@@ -2710,7 +2710,7 @@
         "Grade": "C",
         "Capacité": "64 Go",
         "Couleur": "Au hasard",
-        "Garantie": "12 mois"
+        "Garantie": "6 mois"
       },
       "options": [],
       "variantes": [],

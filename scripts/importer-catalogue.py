@@ -19,7 +19,7 @@ RACINE = Path(__file__).resolve().parent.parent
 EXCEL = Path(sys.argv[1]) if len(sys.argv) > 1 else RACINE / "Catalogue_Utopya_GCS_dropshipping.xlsx"
 PRODUITS = RACINE / "data" / "produits.json"
 PHOTOS = RACINE / "data" / "photos-catalogue.json"
-GARANTIE_APPAREILS = "12 mois"  # doit correspondre à boutique.garantieReconditionneMois
+GARANTIE_APPAREILS = "6 mois"  # doit correspondre à boutique.garantieReconditionneMois (24/12/2026)
 DELAI = "Disponible en 24 h pour toute commande passée avant 19 h, en retrait gratuit à la boutique GCS de Montpellier ou en livraison."
 
 CATEGORIES_APPAREILS = {
