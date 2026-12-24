@@ -66,11 +66,12 @@ export async function decrementerStocks(
   lignes: { produitId: string; varianteId?: string; quantite: number }[],
 ): Promise<boolean> {
   return modifierJson<Catalogue, boolean>(FICHIER, VIDE, (cat) => {
-    for (const l of lignes) {
+    const stockees = lignes.filter((l) => !l.produitId.startsWith("offre-")); // offre avec un téléphone : pas de stock en ligne
+    for (const l of stockees) {
       const p = cat.produits.find((x) => x.id === l.produitId);
       if (!p || stockDisponible(p, l.varianteId) < l.quantite) return false;
     }
-    for (const l of lignes) {
+    for (const l of stockees) {
       const p = cat.produits.find((x) => x.id === l.produitId)!;
       if (p.surCommande) continue; // commandé chez le fournisseur : pas de stock à décompter
       if (p.variantes.length > 0) {

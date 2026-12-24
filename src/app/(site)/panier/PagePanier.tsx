@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, Lock, Minus, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
+import { AlertTriangle, Gift, Lock, Minus, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { usePanier } from "@/components/panier/PanierProvider";
 import { prix, prixCourt } from "@/lib/format";
 
@@ -11,10 +11,13 @@ type Evaluation = {
   fraisLivraison: number;
   fraisRetrait: number;
   problemes: { produitId: string; varianteId?: string; nom: string; disponible: number }[];
+  offres?: { telephoneId: string; slug: string; image?: string; modele: string; articles: { id: string; nom: string; detail: string; prix: number; prixNormal?: number }[] }[];
 };
 
+const estOffre = (id: string) => id.startsWith("offre-");
+
 export function PagePanier({ seuilGratuit }: { seuilGratuit: number | null }) {
-  const { articles, pret, changerQuantite, retirer, remplacer } = usePanier();
+  const { articles, pret, changerQuantite, retirer, remplacer, ajouter } = usePanier();
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [alerte, setAlerte] = useState("");
   const synchronise = useRef(false);
@@ -61,6 +64,14 @@ export function PagePanier({ seuilGratuit }: { seuilGratuit: number | null }) {
       ctrl.abort();
       clearTimeout(t);
     };
+  }, [articles, pret, remplacer]);
+
+  // Offre avec un téléphone : si le téléphone quitte le panier, ses articles à prix réduit partent avec lui
+  // (le serveur ne les facture de toute façon jamais sans le téléphone).
+  useEffect(() => {
+    if (!pret) return;
+    const orphelins = articles.filter((a) => estOffre(a.produitId) && !articles.some((t) => t.produitId === a.varianteId));
+    if (orphelins.length > 0) remplacer((actuels) => actuels.filter((a) => !(estOffre(a.produitId) && !actuels.some((t) => t.produitId === a.varianteId))));
   }, [articles, pret, remplacer]);
 
   if (!pret) return <div className="h-64 animate-pulse rounded-3xl bg-white" aria-hidden />;
@@ -137,6 +148,35 @@ export function PagePanier({ seuilGratuit }: { seuilGratuit: number | null }) {
             );
           })}
         </ul>
+        {evaluation?.offres?.map((o) => {
+          const restants = o.articles.filter((x) => !articles.some((a) => a.produitId === x.id && a.varianteId === o.telephoneId));
+          if (restants.length === 0) return null;
+          return (
+            <section key={o.telephoneId} className="mt-5 rounded-3xl bg-ink p-5 text-white sm:p-6" aria-label={`Offre pour votre ${o.modele}`}>
+              <p className="flex items-center gap-2 font-display text-lg font-semibold"><Gift className="size-5 text-cyan" aria-hidden /> Pour votre {o.modele}, à prix réduit</p>
+              <p className="mt-1 text-sm text-white/70">Seulement avec votre téléphone, une fois par appareil. Prix TTC.</p>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+                {restants.map((x) => (
+                  <li key={x.id} className="flex flex-col rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                    <p className="font-semibold">{x.nom}</p>
+                    <p className="mt-1 text-xs text-white/65">{x.detail}</p>
+                    <p className="mt-3 font-display text-2xl font-bold">
+                      {prix(x.prix)}
+                      {x.prixNormal ? <span className="ml-2 text-sm font-normal text-white/55 line-through">{prix(x.prixNormal)}</span> : null}
+                    </p>
+                    <button
+                      type="button"
+                      className="btn-accent btn-sm mt-3"
+                      onClick={() => ajouter({ produitId: x.id, varianteId: o.telephoneId, quantite: 1, nom: x.nom, slug: o.slug, variante: `Offre avec votre ${o.modele}`, prix: x.prix, image: o.image, stock: 1 })}
+                    >
+                      <Plus className="size-4" aria-hidden /> Ajouter
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
         <Link href="/boutique" className="mt-5 inline-block font-semibold text-brand hover:underline">← Continuer mes achats</Link>
       </div>
 

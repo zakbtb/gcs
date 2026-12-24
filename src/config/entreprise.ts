@@ -238,6 +238,30 @@ export const hydrogel = {
 };
 
 /* ============================================================================
+ *  OFFRE AVEC UN TÉLÉPHONE (panier) — prix validés par GCS le 24/12/2026
+ *  Quand un téléphone est dans le panier, le panier propose ces articles pour ce modèle,
+ *  au prix « prix » (une fois par téléphone). Sans téléphone dans le panier, l'offre disparaît.
+ *  prixNormal : prix pratiqué en boutique ; il n'est affiché barré que s'il est plus haut que le prix de l'offre.
+ *  Coques : le prix normal dépend du modèle (voir coques ci-dessous) ; null = pas de coque proposée pour ce modèle.
+ *  actif: false coupe l'offre partout.
+ * ========================================================================== */
+export const offreTelephone = {
+  actif: true,
+  titre: "Pour votre téléphone, à prix réduit",
+  articles: [
+    { id: "offre-coque", nom: "Coque", detail: "Pour votre modèle, choisie en boutique selon l'arrivage", prix: 6.9 },
+    { id: "offre-hydrogel", nom: "Film hydrogel transparent", detail: "Découpé sur mesure et posé par nos soins", prix: 11.9, prixNormal: 14.9 },
+    { id: "offre-hydrogel-anti-espion", nom: "Film hydrogel anti-espion", detail: "Écran noir vu de côté, découpé sur mesure et posé", prix: 14.9, prixNormal: 19.9 },
+  ] as { id: string; nom: string; detail: string; prix: number; prixNormal?: number }[],
+  // Prix normal des coques en boutique selon le modèle (prix du 22/12/2026). Un modèle absent = pas de coque proposée.
+  coques: [
+    { modeles: /iPhone 1[4-8]/, prix: 9.9 },
+    { modeles: /iPhone (12 Pro Max|13)/, prix: 6.9 },
+    { modeles: /iPhone (X|XS|11|12|12 mini)$/, prix: 4.9 },
+  ] as { modeles: RegExp; prix: number }[],
+};
+
+/* ============================================================================
  *  PRIX AFFICHÉS EN VITRINE (donnés par GCS, novembre 2026)
  *  Mettre null pour masquer un prix.
  * ========================================================================== */
