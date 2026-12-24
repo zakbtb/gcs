@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | GCS Montpellier",
   },
   description:
-    "GCS (Global Connect Services) à Montpellier : réparation de smartphones, consoles et PC dès 30 min, accessoires, téléphones reconditionnés, carte grise, recharge, billets et transfert d'argent. Diagnostic gratuit.",
+    "GCS (Global Connect Services) à Montpellier : réparation de smartphones, consoles et PC dès 30 min, accessoires, téléphones reconditionnés, carte grise, recharge, billets et point relais colis. Diagnostic gratuit.",
   applicationName: "GCS – Global Connect Services",
   formatDetection: { telephone: false },
   openGraph: { siteName: "GCS – Global Connect Services", locale: "fr_FR", type: "website" },

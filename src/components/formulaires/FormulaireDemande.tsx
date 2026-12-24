@@ -95,7 +95,7 @@ export function FormulaireDemande({
       <div ref={succes} tabIndex={-1} role="status" className="rounded-2xl border border-success/30 bg-success-soft p-6 text-ink outline-none">
         <CheckCircle2 className="size-8 text-success" aria-hidden />
         <p className="mt-3 font-display text-xl font-semibold">Merci, votre demande est bien envoyée !</p>
-        <p className="mt-1 text-muted">Nous vous répondons rapidement, généralement sous 24 h ouvrées. Un e-mail de confirmation vient de vous être envoyé.</p>
+        <p className="mt-1 text-muted">Nous vous répondons au plus vite. Un e-mail de confirmation vient de vous être envoyé.</p>
       </div>
     );
   }

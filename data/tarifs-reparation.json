@@ -208,8 +208,13 @@
           "nom": "iPhone 16 Pro Max",
           "annee": 2024,
           "prix": {
-            "ecran": null,
-            "batterie": 59,
+            "ecran": {
+              "Global Premium": 129
+            },
+            "batterie": {
+              "Global Premium": 69,
+              "Global Essentiel": 59
+            },
             "camera-arriere": 99,
             "camera-avant": 69,
             "lentille-camera": null,
@@ -226,8 +231,13 @@
           "nom": "iPhone 16 Pro",
           "annee": 2024,
           "prix": {
-            "ecran": null,
-            "batterie": 49,
+            "ecran": {
+              "Global Premium": 129
+            },
+            "batterie": {
+              "Global Premium": 69,
+              "Global Essentiel": 59
+            },
             "camera-arriere": 99,
             "camera-avant": 69,
             "lentille-camera": null,
@@ -245,10 +255,12 @@
           "annee": 2024,
           "prix": {
             "ecran": {
-              "Qualité compatible": 99,
-              "Qualité origine": 389
+              "Global Premium": 99
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 69,
+              "Global Essentiel": 59
+            },
             "camera-arriere": 89,
             "camera-avant": 69,
             "lentille-camera": 19,
@@ -266,10 +278,12 @@
           "annee": 2024,
           "prix": {
             "ecran": {
-              "Qualité compatible": 99,
-              "Qualité origine": 349
+              "Global Premium": 119
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 69,
+              "Global Essentiel": 59
+            },
             "camera-arriere": 79,
             "camera-avant": 59,
             "lentille-camera": 19,
@@ -308,10 +322,12 @@
           "annee": 2023,
           "prix": {
             "ecran": {
-              "Qualité compatible": 89,
-              "Qualité origine": 419
+              "Global Premium": 109
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 69,
+              "Global Essentiel": 59
+            },
             "camera-arriere": 89,
             "camera-avant": 59,
             "lentille-camera": 19,
@@ -329,10 +345,12 @@
           "annee": 2023,
           "prix": {
             "ecran": {
-              "Qualité compatible": 109,
-              "Qualité origine": 369
+              "Global Premium": 99
             },
-            "batterie": 59,
+            "batterie": {
+              "Global Premium": 69,
+              "Global Essentiel": 59
+            },
             "camera-arriere": 99,
             "camera-avant": 59,
             "lentille-camera": 19,
@@ -350,10 +368,13 @@
           "annee": 2023,
           "prix": {
             "ecran": {
-              "Qualité compatible": 89,
-              "Qualité origine": 359
+              "Global Premium": 109,
+              "Global Essentiel": 89
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 69,
+              "Global Essentiel": 59
+            },
             "camera-arriere": 69,
             "camera-avant": 69,
             "lentille-camera": null,
@@ -371,10 +392,13 @@
           "annee": 2023,
           "prix": {
             "ecran": {
-              "Qualité compatible": 89,
-              "Qualité origine": 339
+              "Global Premium": 99,
+              "Global Essentiel": 89
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 69,
+              "Global Essentiel": 59
+            },
             "camera-arriere": 69,
             "camera-avant": 59,
             "lentille-camera": null,
@@ -392,10 +416,13 @@
           "annee": 2022,
           "prix": {
             "ecran": {
-              "Qualité compatible": 69,
-              "Qualité origine": 409
+              "Global Premium": 89,
+              "Global Essentiel": 79
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 79,
             "camera-avant": 59,
             "lentille-camera": 19,
@@ -413,10 +440,12 @@
           "annee": 2022,
           "prix": {
             "ecran": {
-              "Qualité compatible": 59,
-              "Qualité origine": 369
+              "Global Premium": 89
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 99,
             "camera-avant": 69,
             "lentille-camera": 19,
@@ -434,10 +463,12 @@
           "annee": 2022,
           "prix": {
             "ecran": {
-              "Qualité compatible": 59,
-              "Qualité origine": 269
+              "Global Premium": 89
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 79,
             "camera-avant": 59,
             "lentille-camera": 19,
@@ -455,10 +486,12 @@
           "annee": 2022,
           "prix": {
             "ecran": {
-              "Qualité compatible": 59,
-              "Qualité origine": 329
+              "Global Premium": 89
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 69,
             "camera-avant": 69,
             "lentille-camera": 19,
@@ -476,10 +509,12 @@
           "annee": 2021,
           "prix": {
             "ecran": {
-              "Qualité compatible": 59,
-              "Qualité origine": 129
+              "Global Premium": 79
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 119,
             "camera-avant": 49,
             "lentille-camera": 19,
@@ -497,10 +532,12 @@
           "annee": 2021,
           "prix": {
             "ecran": {
-              "Qualité compatible": 59,
-              "Qualité origine": 129
+              "Global Premium": 79
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 119,
             "camera-avant": 49,
             "lentille-camera": 19,
@@ -518,10 +555,13 @@
           "annee": 2021,
           "prix": {
             "ecran": {
-              "Qualité compatible": 59,
-              "Qualité origine": 149
+              "Global Premium": 79,
+              "Global Essentiel": 69
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 59,
             "camera-avant": 49,
             "lentille-camera": 19,
@@ -539,10 +579,12 @@
           "annee": 2021,
           "prix": {
             "ecran": {
-              "Qualité compatible": 69,
-              "Qualité origine": 159
+              "Global Essentiel": 69
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 59,
             "camera-avant": 49,
             "lentille-camera": 19,
@@ -560,10 +602,13 @@
           "annee": 2020,
           "prix": {
             "ecran": {
-              "Qualité compatible": 69,
-              "Qualité origine": 149
+              "Global Premium": 79,
+              "Global Essentiel": 69
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 99,
             "camera-avant": 49,
             "lentille-camera": 19,
@@ -581,10 +626,13 @@
           "annee": 2020,
           "prix": {
             "ecran": {
-              "Qualité compatible": 59,
-              "Qualité origine": 89
+              "Global Premium": 79,
+              "Global Essentiel": 69
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 99,
             "camera-avant": 49,
             "lentille-camera": 19,
@@ -602,10 +650,13 @@
           "annee": 2020,
           "prix": {
             "ecran": {
-              "Qualité compatible": 59,
-              "Qualité origine": 89
+              "Global Premium": 79,
+              "Global Essentiel": 69
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 59,
             "camera-avant": 49,
             "lentille-camera": 19,
@@ -623,10 +674,12 @@
           "annee": 2020,
           "prix": {
             "ecran": {
-              "Qualité compatible": 59,
-              "Qualité origine": 99
+              "Global Essentiel": 69
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 69,
             "camera-avant": null,
             "lentille-camera": 19,
@@ -644,10 +697,12 @@
           "annee": 2019,
           "prix": {
             "ecran": {
-              "Qualité compatible": 69,
-              "Qualité origine": 109
+              "Global Essentiel": 69
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": null,
             "camera-avant": null,
             "lentille-camera": 19,
@@ -664,8 +719,14 @@
           "nom": "iPhone 11 Pro",
           "annee": 2019,
           "prix": {
-            "ecran": 89,
-            "batterie": 49,
+            "ecran": {
+              "Global Premium": 89,
+              "Global Essentiel": 79
+            },
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": null,
             "camera-avant": null,
             "lentille-camera": 19,
@@ -682,8 +743,13 @@
           "nom": "iPhone 11",
           "annee": 2019,
           "prix": {
-            "ecran": 59,
-            "batterie": 49,
+            "ecran": {
+              "Global Essentiel": 59
+            },
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": null,
             "camera-avant": null,
             "lentille-camera": 19,
@@ -701,10 +767,12 @@
           "annee": 2018,
           "prix": {
             "ecran": {
-              "Qualité compatible": 69,
-              "Qualité origine": 89
+              "Global Essentiel": 69
             },
-            "batterie": 49,
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": null,
             "camera-avant": null,
             "lentille-camera": 19,
@@ -721,8 +789,13 @@
           "nom": "iPhone XS",
           "annee": 2018,
           "prix": {
-            "ecran": 79,
-            "batterie": 49,
+            "ecran": {
+              "Global Essentiel": 79
+            },
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": null,
             "camera-avant": null,
             "lentille-camera": 19,
@@ -739,8 +812,13 @@
           "nom": "iPhone XR",
           "annee": 2018,
           "prix": {
-            "ecran": 59,
-            "batterie": 49,
+            "ecran": {
+              "Global Essentiel": 59
+            },
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": 59,
             "camera-avant": null,
             "lentille-camera": 19,
@@ -757,8 +835,13 @@
           "nom": "iPhone X",
           "annee": 2017,
           "prix": {
-            "ecran": 79,
-            "batterie": 49,
+            "ecran": {
+              "Global Essentiel": 79
+            },
+            "batterie": {
+              "Global Premium": 59,
+              "Global Essentiel": 49
+            },
             "camera-arriere": null,
             "camera-avant": null,
             "lentille-camera": 19,
@@ -1952,5 +2035,5 @@
       ]
     }
   ],
-  "_releve": "Apple : prix recalculés le 01/12/2026 (pièce Utopya TTC + forfait main-d'œuvre GCS, arrondi en 9). Android : relevé Utopya importé le 19/12/2026 par scripts/importer-tarifs-utopya.py (pièce TTC × 1.5 + forfait, arrondi en 9). null = sur devis."
+  "_releve": "Apple : grille « Nos prix » du 22/12/2026 (Kit employés) pour l'écran (Global Essentiel / Premium), la batterie (Essentiel / Premium), le connecteur, la caméra arrière, la lentille et la vitre arrière ; pièce d'origine sur devis ; autres réparations et modèles hors grille : calcul du 01/12/2026. Android : relevé Utopya importé le 19/12/2026 par scripts/importer-tarifs-utopya.py (pièce TTC × 1.5 + forfait, arrondi en 9, règle à confirmer). null = sur devis."
 }

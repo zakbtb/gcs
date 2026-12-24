@@ -78,7 +78,7 @@ export default function PageWeb() {
         </div>
         <ul className="mt-12 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
           {[
-            { i: Smartphone, t: "100 % responsive" },
+            { i: Smartphone, t: "Adapté au mobile" },
             { i: Gauge, t: "Rapide & optimisé SEO" },
             { i: ShieldCheck, t: "Conforme RGPD" },
             { i: KeyRound, t: "Vous êtes propriétaire" },

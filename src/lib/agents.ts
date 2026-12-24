@@ -15,7 +15,7 @@ const url = (chemin: string) => `${entreprise.siteUrl}${chemin}`;
 export function infosBoutique() {
   return {
     nom: "GCS – Global Connect Services",
-    activite: "Réparation de smartphones, consoles et PC ; téléphones reconditionnés ; accessoires ; protection d'écran hydrogel ; services du quotidien (carte grise, recharge, transfert d'argent, point relais).",
+    activite: "Réparation de smartphones, consoles et PC ; téléphones reconditionnés ; accessoires ; protection d'écran hydrogel ; services du quotidien (carte grise, recharge, point relais).",
     adresse: `${entreprise.adresse.rue}, ${entreprise.adresse.codePostal} ${entreprise.adresse.ville}`,
     telephone: entreprise.telephone,
     whatsapp: `https://wa.me/${boutique.whatsapp}`,
@@ -114,7 +114,7 @@ export const PAGES_CLES: [string, string, string][] = [
   ["/boutique", "Boutique", "téléphones reconditionnés, accessoires, protection hydrogel"],
   ["/boutique/protection-hydrogel", "Protection hydrogel", "film découpé sur mesure, prix et réservation"],
   ["/telephones-reconditionnes", "iPhone reconditionnés", "téléphones et tablettes garantis"],
-  ["/services", "Services", "carte grise, recharge, transfert d'argent, point relais…"],
+  ["/services", "Services", "carte grise, recharge, point relais…"],
   ["/a-propos", "À propos", "qui est GCS"],
   ["/contact", "Contact", "téléphone, WhatsApp, formulaire, plan d'accès"],
   ["/cgv", "CGV", "conditions générales de vente"],

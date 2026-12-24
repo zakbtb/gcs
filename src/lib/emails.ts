@@ -109,7 +109,7 @@ ${details ? `<table style="font-size:14px;margin:12px 0">${details}</table>` : "
     subject: `Nous avons bien reçu votre demande – GCS Montpellier`,
     html: gabarit(
       "Demande reçue",
-      `<h1 style="font-size:20px">Merci ${esc(m.nom)} !</h1><p>Nous avons bien reçu votre ${TITRES[m.type].toLowerCase()} et nous vous répondons au plus vite (généralement sous 24 h ouvrées).</p><p>Besoin d'une réponse immédiate ? Appelez-nous au ${esc(entreprise.telephone)} ou écrivez-nous sur Snapchat : <strong>${esc(entreprise.snapchat)}</strong>.</p>`,
+      `<h1 style="font-size:20px">Merci ${esc(m.nom)} !</h1><p>Nous avons bien reçu votre ${TITRES[m.type].toLowerCase()} et nous vous répondons au plus vite.</p><p>Besoin d'une réponse immédiate ? Appelez-nous au ${esc(entreprise.telephone)} ou écrivez-nous sur Snapchat : <strong>${esc(entreprise.snapchat)}</strong>.</p>`,
     ),
     text: `Merci ${m.nom}, nous avons bien reçu votre demande et vous répondons au plus vite.`,
   });

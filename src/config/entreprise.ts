@@ -40,8 +40,8 @@ export const entreprise = {
   telephone: "06 15 98 75 93",
   // Format international sans espace, utilisé pour les liens « Appeler »
   telephoneLien: "+33615987593",
-  email: "gcs.34070@gmail.com",
-  emailDonneesPersonnelles: "gcs.34070@gmail.com",
+  email: "contact@gcs34.fr",
+  emailDonneesPersonnelles: "contact@gcs34.fr",
 
   /* ---------- Réseaux sociaux ---------- */
   snapchat: "gcs34070",
@@ -105,7 +105,6 @@ export const entreprise = {
   assuranceRcPro: "",
 
   /* ---------- Services complémentaires ---------- */
-  partenaireTransfertArgent: "Ria",
   partenairePointRelais: "Mondial Relay",
   zoneDomicile: "Montpellier et communes limitrophes", // zone de réparation à domicile
 };
@@ -313,12 +312,6 @@ export const servicesProximite: ServiceProximite[] = [
     nom: "Billets de bus & train",
     texte: "Vos billets de bus et de train, imprimés ou envoyés sur votre téléphone.",
     points: ["BlaBlaCar Bus", "RegioJet", "CFF (trains suisses)"],
-  },
-  {
-    id: "transfert-argent", icone: "argent", groupe: "quotidien",
-    nom: "Transfert d'argent",
-    texte: "Envoyez et recevez de l'argent en France et à l'international, en tant qu'agent d'un établissement agréé.",
-    points: ["Envoi vers de nombreux pays", "Pièce d'identité en cours de validité obligatoire", `Réseau : ${entreprise.partenaireTransfertArgent}`],
   },
   {
     id: "point-relais", icone: "colis", groupe: "quotidien",

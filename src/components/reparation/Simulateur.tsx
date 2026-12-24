@@ -287,7 +287,7 @@ export function Simulateur({
                   ))}
                 </div>
                 <p className="mt-2 text-xs text-white/55">
-                  « Origine » : pièce d&apos;origine constructeur ou équivalente. « Compatible » : pièce neuve de qualité, non d&apos;origine. Détails dans nos conditions de réparation.
+                  {qualites.some(([q]) => q.startsWith("Global")) ? <>Global Essentiel : pièce en stock, réparé dans la demi-heure. Global Premium : pièce supérieure (écran OLED, batterie haute capacité), prête le lendemain si on la commande avant 20 h, verre trempé et coque offerts avec un écran. Pièce d&apos;origine : sur devis en boutique.</> : <>« Origine » : pièce d&apos;origine constructeur ou équivalente. « Compatible » : pièce neuve de qualité, non d&apos;origine. Détails dans nos conditions de réparation.</>}
                 </p>
               </fieldset>
             )}
