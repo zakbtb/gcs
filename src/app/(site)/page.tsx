@@ -57,7 +57,7 @@ const familles: { titre: string; nouveau?: boolean; services: ServiceProximite[]
   { titre: "Carte grise", nouveau: true, services: grouper(["carte-grise", "aide-administrative"]) },
   { titre: "Recharge & SIM", services: grouper(["recharge-mobile", "transfert-credit", "cartes-sim"]) },
   { titre: "Voyages", services: grouper(["billets-avion", "hotels", "location-voiture", "bus-train"]) },
-  { titre: "Argent & colis", services: grouper(["transfert-argent", "point-relais", "cartes-pcs"]) },
+  { titre: "Colis & cartes", services: grouper(["point-relais", "cartes-pcs"]) },
 ];
 
 export default async function Accueil() {

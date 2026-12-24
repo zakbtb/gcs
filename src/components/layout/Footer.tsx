@@ -30,7 +30,6 @@ const colonnes = [
       { href: "/services#carte-grise", nom: "Carte grise" },
       { href: "/services#recharge-mobile", nom: "Recharge mobile" },
       { href: "/services#billets-avion", nom: "Voyages & billets" },
-      { href: "/services#transfert-argent", nom: "Transfert d'argent" },
       { href: "/services#estimation", nom: "Rachat de téléphone" },
       { href: "/creation-site-web-montpellier", nom: "Création de sites web" },
     ],

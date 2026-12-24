@@ -87,7 +87,7 @@ export default function Contact() {
           </div>
           <div className="card p-6 sm:p-8">
             <h2 className="text-2xl font-semibold">Envoyer un message</h2>
-            <p className="mt-1 text-muted">Réponse sous 24 h ouvrées.</p>
+            <p className="mt-1 text-muted">On vous répond au plus vite.</p>
             <div className="mt-6">
               <FormulaireDemande
                 type="contact"

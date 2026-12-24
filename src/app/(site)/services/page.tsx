@@ -8,9 +8,9 @@ import { prixCourt } from "@/lib/format";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta({
-  titre: "Carte grise, recharge, billets, transfert d'argent",
+  titre: "Carte grise, recharge, billets, colis",
   description:
-    "GCS à Montpellier s'occupe de vos démarches : carte grise, recharge mobile, billets d'avion, bus et train, hôtels, transfert d'argent, point relais.",
+    "GCS à Montpellier s'occupe de vos démarches : carte grise, recharge mobile, billets d'avion, bus et train, hôtels, point relais.",
   chemin: "/services",
 });
 
@@ -57,7 +57,7 @@ export default function PageServices() {
         ariane={[{ nom: "Accueil", href: "/" }, { nom: "Téléphones & services" }]}
         surtitre="Téléphones & services · Montpellier"
         titre="Bien plus qu'un réparateur : votre point services du quartier"
-        texte="Téléphones reconditionnés, carte grise, recharge, billets, voyages, transfert d'argent, colis : passez nous voir, on s'occupe de vous."
+        texte="Téléphones reconditionnés, carte grise, recharge, billets, voyages, colis : passez nous voir, on s'occupe de vous."
       />
       <section className="py-16 sm:py-24">
         <div className="container-x space-y-6">
@@ -120,7 +120,7 @@ export default function PageServices() {
               finalite="estimer la valeur de rachat de votre appareil"
               champs={[
                 { nom: "modele", label: "Modèle", type: "text", requis: true, placeholder: "Ex. : iPhone 13, 128 Go" },
-                { nom: "etat", label: "État général", type: "select", requis: true, options: ["Comme neuf", "Très bon état", "Bon état", "Écran ou dos fissuré", "Ne s'allume plus"] },
+                { nom: "etat", label: "État général", type: "select", requis: true, options: ["Aucune rayure", "Très bon état", "Bon état", "Écran ou dos fissuré", "Ne s'allume plus"] },
               ]}
             />
           </div>

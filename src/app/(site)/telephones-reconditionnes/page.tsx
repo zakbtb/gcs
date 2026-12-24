@@ -18,7 +18,7 @@ export const metadata = meta({
 
 const ETATS = [
   { t: "Reconditionné", d: "Testé et remis en état par un professionnel. Le grade indique l'aspect." },
-  { t: "Fonctionnel", d: "Occasion testée et 100 % fonctionnelle. L'aspect dépend du grade (A, B ou C)." },
+  { t: "Fonctionnel", d: "Occasion testée, toutes les fonctions vérifiées. L'aspect dépend du grade (A, B ou C)." },
   { t: "Neuf", d: "Jamais utilisé, dans sa boîte d'origine." },
 ];
 const GRADES = [

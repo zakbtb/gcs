@@ -38,7 +38,7 @@ export const NAVIGATION: LienNav[] = [
     sous: [
       { href: "/services#carte-grise", nom: "Carte grise & démarches" },
       { href: "/services#billets-avion", nom: "Voyages & billets" },
-      { href: "/services#transfert-argent", nom: "Argent, colis, papiers" },
+      { href: "/services#point-relais", nom: "Colis, papiers" },
       { href: "/services#estimation", nom: "Rachat de votre téléphone" },
       { href: "/creation-site-web-montpellier", nom: "Création de sites web" },
     ],

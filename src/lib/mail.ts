@@ -3,6 +3,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import nodemailer from "nodemailer";
 import { cheminData } from "./store";
+import { entreprise } from "@/config/entreprise";
 
 export type Mail = { to: string; subject: string; html: string; text: string; replyTo?: string };
 
@@ -40,6 +41,7 @@ export async function envoyerMail(mail: Mail) {
   });
 }
 
+/** Où la boutique reçoit l'alerte « nouvelle commande » : MAIL_ADMIN si défini, sinon la boîte principale. */
 export function adresseAdmin(): string | undefined {
-  return process.env.MAIL_ADMIN || undefined;
+  return process.env.MAIL_ADMIN || entreprise.email || undefined;
 }
