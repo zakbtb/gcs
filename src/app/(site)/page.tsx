@@ -254,7 +254,7 @@ export default async function Accueil() {
               <h2 id="titre-reco" className="font-display text-3xl font-extrabold leading-[1.05] sm:text-4xl">
                 Smartphones reconditionnés{prixVitrine.reconditionnesDes != null && <><br /><span className="text-accent">dès {prixCourt(prixVitrine.reconditionnesDes)}</span></>}
               </h2>
-              <p className="mt-4 max-w-xl text-white/75">Testés et garantis {boutique.garantieReconditionneMois} mois, avec {boutique.avantagesAppareil.map((a) => a.replace(/ offerts?$/i, "")).join(" et ").toLowerCase()} offerts. On rachète aussi votre ancien téléphone, payé tout de suite.</p>
+              <p className="mt-4 max-w-xl text-white/75">Testés et garantis {boutique.garantieReconditionneMois} mois, avec {boutique.avantagesAppareil.join(" et ").toLowerCase()} {boutique.avantagesAppareil.length > 1 ? "offerts" : "offert"}. On rachète aussi votre ancien téléphone, payé tout de suite.</p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link href="/telephones-reconditionnes" className="btn-accent">Voir les téléphones <ArrowRight className="size-5" aria-hidden /></Link>
                 <Link href="/services#estimation" className="btn-ghost-dark">Faire estimer mon téléphone</Link>

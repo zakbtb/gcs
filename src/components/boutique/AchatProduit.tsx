@@ -165,7 +165,7 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false 
         {produit.appareil && (
           <div className="mt-3 rounded-2xl bg-ink px-4 py-3 text-sm text-white">
             <p className="flex items-center gap-2 font-semibold">
-              <ShieldCheck className="size-4 shrink-0 text-accent" aria-hidden /> Garantie {boutique.garantieReconditionneMois} mois
+              <ShieldCheck className="size-4 shrink-0 text-accent" aria-hidden /> Garantie GCS {produit.garantieMois ?? boutique.garantieReconditionneMois} mois
             </p>
             {produit.categorie === "smartphones" && (
               <p className="mt-1.5 flex items-center gap-2 font-semibold">
@@ -278,7 +278,7 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false 
           <li className="flex gap-3"><Truck className="size-5 shrink-0 text-brand" aria-hidden /> {livraisonTexte}</li>
           <li className="flex gap-3"><Store className="size-5 shrink-0 text-brand" aria-hidden /> Retrait gratuit en boutique à Montpellier, on vous prévient dès que c&apos;est prêt</li>
           {produit.appareil ? (
-            <li className="flex gap-3"><ShieldCheck className="size-5 shrink-0 text-brand" aria-hidden /> Garantie {boutique.garantieReconditionneMois} mois · <Link href="/conditions-reconditionnes" className="underline underline-offset-2">états et grades expliqués</Link></li>
+            <li className="flex gap-3"><ShieldCheck className="size-5 shrink-0 text-brand" aria-hidden /> Garantie GCS {produit.garantieMois ?? boutique.garantieReconditionneMois} mois · <Link href="/conditions-reconditionnes" className="underline underline-offset-2">états et grades expliqués</Link></li>
           ) : (
             <li className="flex gap-3"><Check className="size-5 shrink-0 text-brand" aria-hidden /> Garantie légale de conformité 2 ans{reservation ? "" : " · Rétractation 14 jours"}</li>
           )}

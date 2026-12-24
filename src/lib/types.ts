@@ -30,6 +30,8 @@ export type Produit = {
   misEnAvant?: boolean;
   /** Produit commandé chez le fournisseur après la vente (dropshipping) : pas de stock affiché. */
   surCommande?: boolean;
+  /** Garantie commerciale GCS de cet appareil (mois), si elle diffère de la garantie par défaut (ex. 12 quand le fournisseur garantit 1 an). */
+  garantieMois?: number;
   /** Téléphones et tablettes reconditionnés ou d'occasion. */
   appareil?: {
     reference: string;

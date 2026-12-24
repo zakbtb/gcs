@@ -117,7 +117,7 @@ export default async function Boutique() {
               <div>
                 <h2 id="t-telephones" className="text-2xl font-semibold sm:text-3xl">Téléphones & tablettes</h2>
                 <p className="mt-2 text-muted">
-                  Garantie {boutique.garantieReconditionneMois} mois · {boutique.avantagesAppareil.join(" + ").toLowerCase()} avec chaque téléphone.
+                  Garantie {boutique.garantieReconditionneMois} mois · {boutique.avantagesAppareil.join(" + ").toLowerCase()} {boutique.avantagesAppareil.length > 1 ? "offerts" : "offert"} avec chaque téléphone.
                 </p>
               </div>
               <Link href="/conditions-reconditionnes#etat" className="text-sm font-semibold text-brand underline underline-offset-4">États et grades expliqués</Link>
