@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AchatProduit } from "@/components/boutique/AchatProduit";
 import { CarteProduit } from "@/components/boutique/CarteProduit";
 import { FilAriane } from "@/components/ui/Section";
@@ -33,7 +33,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function PageProduit({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const [produit, catalogue] = await Promise.all([getProduit(slug), getCatalogue()]);
-  if (!produit || !produit.actif) notFound();
+  if (!produit) notFound();
+  // Produit retiré (indisponible chez le fournisseur) : on renvoie vers son rayon plutôt qu'une page d'erreur.
+  // Redirection temporaire : le produit peut revenir au prochain import du catalogue.
+  if (!produit.actif) redirect(produit.appareil ? "/telephones-reconditionnes" : "/boutique");
 
   const categorie = catalogue.categories.find((c) => c.id === produit.categorie);
   const similaires = catalogue.produits
