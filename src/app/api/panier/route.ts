@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { evaluerPanier, fraisLivraison } from "@/lib/commandes";
 import { getCatalogue, stockDisponible } from "@/lib/produits";
+import { estLigneOffre, evaluerLigneOffre, offresDuPanier } from "@/lib/offre-telephone";
 
 const schema = z.object({
   panier: z
@@ -17,6 +18,7 @@ export async function POST(req: Request) {
   const { produits } = await getCatalogue();
   const stocks = Object.fromEntries(
     r.data.panier.map((l) => {
+      if (estLigneOffre(l.produitId)) return [`${l.produitId}|${l.varianteId ?? ""}`, evaluerLigneOffre(l, r.data.panier, produits)?.quantiteMax ?? 0];
       const p = produits.find((x) => x.id === l.produitId);
       return [`${l.produitId}|${l.varianteId ?? ""}`, p ? stockDisponible(p, l.varianteId) : 0];
     }),
@@ -26,6 +28,7 @@ export async function POST(req: Request) {
     lignes,
     problemes,
     stocks,
+    offres: offresDuPanier(r.data.panier, produits),
     sousTotal,
     fraisLivraison: fraisLivraison("livraison", sousTotal),
     fraisRetrait: fraisLivraison("retrait", sousTotal),

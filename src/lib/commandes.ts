@@ -12,6 +12,7 @@ import {
 import { idAleatoire, jeton, lireJson, modifierJson } from "./store";
 import type { Commande, LigneCommande, LignePanier, ModeLivraison, StatutCommande } from "./types";
 import { envoyerConfirmationCommande } from "./emails";
+import { estLigneOffre, evaluerLigneOffre } from "./offre-telephone";
 
 const FICHIER = "commandes.json";
 
@@ -43,6 +44,23 @@ export async function evaluerPanier(panier: LignePanier[]) {
 
   for (const item of panier) {
     const quantite = Math.max(1, Math.min(99, Math.floor(Number(item.quantite) || 0)));
+    // Offre avec un téléphone : prix fixé ici ; sans le téléphone dans le panier, la ligne est ignorée (jamais facturée).
+    if (estLigneOffre(item.produitId)) {
+      const o = evaluerLigneOffre(item, panier, produits);
+      if (!o) continue;
+      const q = Math.min(quantite, o.quantiteMax);
+      lignes.push({
+        produitId: item.produitId,
+        varianteId: o.telephone.id,
+        nom: o.article.nom,
+        variante: `Offre avec votre ${o.telephone.appareil.modele}${o.article.prixNormal ? ` (au lieu de ${o.article.prixNormal.toFixed(2).replace(".", ",")} €)` : ""}`,
+        image: o.telephone.images[0],
+        prixUnitaire: o.article.prix,
+        quantite: q,
+        total: arrondi(o.article.prix * q),
+      });
+      continue;
+    }
     const p = produits.find((x) => x.id === item.produitId && x.actif);
     if (!p) {
       problemes.push({ produitId: item.produitId, nom: "Produit indisponible", disponible: 0 });
