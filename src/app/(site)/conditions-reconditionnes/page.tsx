@@ -50,7 +50,7 @@ export default function ConditionsReconditionnes() {
       <h3 id="garanties">3. Garanties</h3>
       <p>
         Les appareils reconditionnés bénéficient de la garantie légale de conformité de deux ans et de la garantie des vices cachés. En complément, GCS accorde
-        une garantie commerciale de <strong>{boutique.garantieReconditionneMois} mois</strong> à compter de l&apos;achat couvrant les pannes de fonctionnement, hors casse,
+        une garantie commerciale de <strong>{boutique.garantieReconditionneMois} mois</strong> (12 mois pour les appareils dont la fiche l&apos;indique) à compter de l&apos;achat couvrant les pannes de fonctionnement, hors casse,
         oxydation, usure normale de la batterie au-delà de 6 mois et intervention d&apos;un tiers. Cette garantie commerciale ne se substitue pas aux garanties légales.
       </p>
       <EncadreGarantieLegale occasion />

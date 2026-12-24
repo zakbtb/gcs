@@ -75,12 +75,12 @@ export const entreprise = {
    * plages au format "HH:MM"
    */
   horaires: [
-    { jour: 1, nom: "Lundi", plages: [["10:00", "14:00"], ["16:00", "19:00"]] },
-    { jour: 2, nom: "Mardi", plages: [["10:00", "14:00"], ["16:00", "19:00"]] },
-    { jour: 3, nom: "Mercredi", plages: [["10:00", "14:00"], ["16:00", "19:00"]] },
-    { jour: 4, nom: "Jeudi", plages: [["10:00", "14:00"], ["16:00", "19:00"]] },
-    { jour: 5, nom: "Vendredi", plages: [["10:00", "13:00"], ["16:00", "19:00"]] },
-    { jour: 6, nom: "Samedi", plages: [["10:00", "14:00"], ["16:00", "19:00"]] },
+    { jour: 1, nom: "Lundi", plages: [["10:00", "19:00"]] },
+    { jour: 2, nom: "Mardi", plages: [["10:00", "19:00"]] },
+    { jour: 3, nom: "Mercredi", plages: [["10:00", "19:00"]] },
+    { jour: 4, nom: "Jeudi", plages: [["10:00", "19:00"]] },
+    { jour: 5, nom: "Vendredi", plages: [["10:00", "13:00"], ["14:45", "19:00"]] },
+    { jour: 6, nom: "Samedi", plages: [["10:00", "19:00"]] },
     { jour: 0, nom: "Dimanche", plages: [] },
   ] as { jour: number; nom: string; plages: [string, string][] }[],
 
@@ -130,10 +130,11 @@ export const boutique = {
   heureLimite: "19 h",
   // Garantie commerciale sur les réparations (en mois). Indiquez la vôtre.
   garantieReparationMois: 6,
-  // Garantie commerciale sur les téléphones reconditionnés (en mois), en plus de la garantie légale de conformité de 2 ans.
-  garantieReconditionneMois: 12,
+  // Garantie commerciale GCS sur les téléphones vendus (en mois), en plus de la garantie légale de conformité de 2 ans (choix du 24/12/2026).
+  // 12 mois seulement sur les appareils que le fournisseur garantit 1 an : mettre "garantieMois": 12 sur la fiche du produit.
+  garantieReconditionneMois: 6,
   // Avantages GCS offerts avec chaque téléphone, tablette ou montre (liste vide pour ne rien afficher)
-  avantagesAppareil: ["Film hydrogel offert", "Transfert de données offert"],
+  avantagesAppareil: ["Câble de charge"], // choix du 24/12/2026 (le mot « offert » est ajouté par le site)
   // Paiement par carte sur le site : s'active tout seul dès que les clés Stripe sont dans les variables
   // d'environnement (le panier et la livraison payée en ligne apparaissent). Sans Stripe : réservation WhatsApp.
   paiementEnLigne: false,

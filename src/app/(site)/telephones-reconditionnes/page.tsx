@@ -39,12 +39,12 @@ export default async function TelephonesReconditionnes() {
         ariane={[{ nom: "Accueil", href: "/" }, { nom: "Téléphones reconditionnés" }]}
         surtitre="Téléphones reconditionnés"
         titre={<>iPhone reconditionnés{min ? <> dès <span className="text-cyan">{prixCourt(min)}</span></> : null}</>}
-        texte={`Des iPhone et iPad testés et garantis ${boutique.garantieReconditionneMois} mois, à prix juste, avec ${boutique.avantagesAppareil.join(" et ").toLowerCase()} offerts. Réservez sur WhatsApp ou par téléphone, puis récupérez-le en boutique à Montpellier ou faites-vous livrer.`}
+        texte={`Des iPhone et iPad testés et garantis ${boutique.garantieReconditionneMois} mois, à prix juste, avec ${boutique.avantagesAppareil.join(" et ").toLowerCase()} ${boutique.avantagesAppareil.length > 1 ? "offerts" : "offert"}. Réservez sur WhatsApp ou par téléphone, puis récupérez-le en boutique à Montpellier ou faites-vous livrer.`}
       >
         <ul className="mt-10 hidden max-w-4xl grid-cols-2 gap-3 text-sm sm:grid lg:grid-cols-4">
           {[
             { i: ShieldCheck, t: `Garantie ${boutique.garantieReconditionneMois} mois` },
-            { i: Gift, t: boutique.avantagesAppareil.join(" + ") },
+            { i: Gift, t: `${boutique.avantagesAppareil.join(" + ")} ${boutique.avantagesAppareil.length > 1 ? "offerts" : "offert"}` },
             { i: CalendarClock, t: "Prêt rapidement, on vous prévient" },
             { i: Store, t: "Retrait gratuit à Montpellier" },
           ].map(({ i: I, t }) => (
