@@ -37,7 +37,7 @@ export function BandePromos() {
 
       <ul
         ref={piste}
-        className="bande mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
+        className="bande mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))] scroll-px-4 sm:scroll-px-6 lg:scroll-px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
         aria-label="Promos"
       >
         {PROMOS.map((p, i) => (
