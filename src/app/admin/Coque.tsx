@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LayoutDashboard, Package, ShoppingCart, Inbox, LogOut, ExternalLink } from "lucide-react";
+import { LayoutDashboard, Package, Warehouse, CalendarDays, ShoppingCart, Inbox, LogOut, ExternalLink } from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
 import { deconnexion } from "./actions";
 import { stripeActif, modeTestStripe } from "@/lib/stripe";
@@ -7,8 +7,10 @@ import { smtpConfigure } from "@/lib/mail";
 
 const LIENS = [
   { href: "/admin", nom: "Tableau de bord", icon: LayoutDashboard },
+  { href: "/admin/rendez-vous", nom: "Rendez-vous", icon: CalendarDays },
   { href: "/admin/commandes", nom: "Commandes", icon: ShoppingCart },
   { href: "/admin/produits", nom: "Produits", icon: Package },
+  { href: "/admin/stock", nom: "Stock magasin", icon: Warehouse },
   { href: "/admin/messages", nom: "Messages", icon: Inbox },
 ];
 

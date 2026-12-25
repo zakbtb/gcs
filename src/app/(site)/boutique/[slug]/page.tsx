@@ -77,7 +77,9 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
             url: `${entreprise.siteUrl}/boutique/${produit.slug}`,
             priceCurrency: "EUR",
             price: produit.prix,
-            availability: stockTotal(produit) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            availability: produit.surCommande
+              ? (produit.enMagasin ?? 0) > 0 ? "https://schema.org/InStock" : "https://schema.org/BackOrder"
+              : stockTotal(produit) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
             itemCondition: !produit.appareil || produit.appareil.etat === "Neuf" ? "https://schema.org/NewCondition" : produit.appareil.etat === "Reconditionné" ? "https://schema.org/RefurbishedCondition" : "https://schema.org/UsedCondition",
             seller: { "@id": `${entreprise.siteUrl}/#entreprise` },
           },

@@ -1,4 +1,5 @@
 import "server-only";
+import { dateRdv, montantsRdv } from "./rdv-format";
 import { boutique, entreprise } from "@/config/entreprise";
 import { prix } from "./format";
 import { adresseAdmin, envoyerMail } from "./mail";
@@ -71,6 +72,49 @@ Suivi : ${lien}`;
         `<h1 style="font-size:20px">Nouvelle commande ${esc(c.id)}</h1><p>${esc(c.client.prenom)} ${esc(c.client.nom)} · ${esc(c.client.email)} · ${esc(c.client.telephone)}</p>${tableauLignes(c)}${livraison}<p><a href="${entreprise.siteUrl}/admin/commandes/${encodeURIComponent(c.id)}">Ouvrir dans l'admin</a></p>`,
       ),
       text: `Nouvelle commande ${c.id} - ${prix(c.total)}`,
+      replyTo: c.client.email,
+    });
+  }
+}
+
+/** Rendez-vous de réparation payé (en entier ou acompte) : e-mail au client et alerte à la boutique. */
+export async function envoyerConfirmationRdv(c: Commande) {
+  if (!c.rdv) return;
+  const lien = `${entreprise.siteUrl}/commande/confirmation?commande=${encodeURIComponent(c.id)}&t=${encodeURIComponent(c.token)}`;
+  const { enLigne, enBoutique } = montantsRdv(c);
+  const quand = dateRdv(c.rdv.debut);
+  const detail = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0">
+<tr><td style="padding:6px 0;color:#4b5568">Téléphone</td><td style="text-align:right">${esc(c.rdv.modele)}</td></tr>
+<tr><td style="padding:6px 0;color:#4b5568">Réparation</td><td style="text-align:right">${esc(c.rdv.reparation)}${c.rdv.qualite ? ` (${esc(c.rdv.qualite)})` : ""}</td></tr>
+<tr><td style="padding:6px 0;color:#4b5568">Rendez-vous</td><td style="text-align:right"><strong>${esc(quand)}</strong></td></tr>
+<tr><td style="padding:6px 0;color:#4b5568">Prix TTC</td><td style="text-align:right">${prix(c.total)}</td></tr>
+<tr><td style="padding:6px 0;color:#4b5568">${enBoutique > 0 ? "Acompte payé en ligne" : "Payé en ligne"}</td><td style="text-align:right">${prix(enLigne)}</td></tr>
+${enBoutique > 0 ? `<tr><td style="padding:6px 0;font-weight:bold">Reste à payer en boutique</td><td style="text-align:right;font-weight:bold">${prix(enBoutique)}</td></tr>` : ""}</table>`;
+  const adresse = `${esc(entreprise.adresse.rue)}, ${esc(entreprise.adresse.codePostal)} ${esc(entreprise.adresse.ville)}`;
+  await envoyerMail({
+    to: c.client.email,
+    subject: `Rendez-vous réparation ${quand} – GCS Montpellier`,
+    html: gabarit(
+      `Rendez-vous ${c.id}`,
+      `<h1 style="font-size:22px;margin:0 0 8px">Merci ${esc(c.client.prenom)}, votre rendez-vous est réservé !</h1>
+<p style="color:#4b5568;margin:0 0 16px">Numéro : <strong style="color:#160c33">${esc(c.id)}</strong></p>
+${detail}
+<p>On vous attend avec votre téléphone à la boutique : ${adresse}. Un empêchement ? Appelez-nous au ${esc(entreprise.telephone)} pour déplacer le rendez-vous.</p>
+<p><a href="${lien}" style="display:inline-block;background:#d8ff3e;color:#160c33;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Voir mon rendez-vous</a></p>
+<p style="font-size:13px;color:#4b5568">Garantie ${boutique.garantieReparationMois} mois pièces et main-d'œuvre.</p>`,
+    ),
+    text: `Merci ${c.client.prenom}, votre rendez-vous ${c.id} est réservé : ${c.rdv.reparation} ${c.rdv.modele}, ${quand}. Payé en ligne : ${prix(enLigne)}.${enBoutique > 0 ? ` Reste en boutique : ${prix(enBoutique)}.` : ""} Adresse : ${entreprise.adresse.rue}, ${entreprise.adresse.codePostal} ${entreprise.adresse.ville}. ${lien}`,
+  });
+  const admin = adresseAdmin();
+  if (admin) {
+    await envoyerMail({
+      to: admin,
+      subject: `📅 RDV ${quand} – ${c.rdv.reparation} ${c.rdv.modele} (${enBoutique > 0 ? `acompte ${prix(enLigne)}` : "payé"})`,
+      html: gabarit(
+        "Nouveau rendez-vous",
+        `<h1 style="font-size:20px">Nouveau rendez-vous ${esc(c.id)}</h1><p>${esc(c.client.prenom)} ${esc(c.client.nom)} · ${esc(c.client.telephone)} · ${esc(c.client.email)}</p>${detail}${c.rdv.pieceEnStock === false ? "<p><strong>⚠️ Pièce indiquée sur commande au moment de la réservation : la commander.</strong></p>" : ""}${c.note ? `<p>Note du client : ${esc(c.note)}</p>` : ""}<p><a href="${entreprise.siteUrl}/admin/rendez-vous">Ouvrir le calendrier</a></p>`,
+      ),
+      text: `Nouveau RDV ${c.id} : ${quand}, ${c.rdv.reparation} ${c.rdv.modele}`,
       replyTo: c.client.email,
     });
   }

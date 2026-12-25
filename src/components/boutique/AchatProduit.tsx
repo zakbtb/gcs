@@ -182,7 +182,9 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false 
 
         {/* Stock */}
         <p className="mt-7 flex items-center gap-2 text-sm font-semibold" aria-live="polite">
-          {produit.surCommande ? (
+          {produit.surCommande && (produit.enMagasin ?? 0) > 0 ? (
+            <><span className="size-2.5 rounded-full bg-success" aria-hidden /> <span className="text-success">Disponible en magasin{produit.enMagasin! <= 3 ? ` (plus que ${produit.enMagasin})` : ""}</span></>
+          ) : produit.surCommande ? (
             <><span className="size-2.5 rounded-full bg-brand" aria-hidden /> <span className="text-brand-strong">{boutique.delaiTexte}</span></>
           ) : stock === 0 ? (
             <><span className="size-2.5 rounded-full bg-danger" aria-hidden /> <span className="text-danger">Rupture de stock{aVariantes ? " pour cette combinaison" : ""}</span></>

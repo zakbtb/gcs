@@ -38,6 +38,12 @@ export default async function DetailCommande({ params }: { params: Promise<{ id:
                 <tr><td colSpan={2} className="py-2 text-muted">Sous-total</td><td className="py-2 text-right">{prix(c.sousTotal)}</td></tr>
                 <tr><td colSpan={2} className="py-2 text-muted">{c.livraison.mode === "retrait" ? "Retrait" : "Livraison"}</td><td className="py-2 text-right">{prix(c.fraisLivraison)}</td></tr>
                 <tr><td colSpan={2} className="py-2 font-semibold">Total TTC</td><td className="py-2 text-right text-lg font-bold">{prix(c.total)}</td></tr>
+                {c.aPayerEnLigne != null && (
+                  <>
+                    <tr><td colSpan={2} className="py-2 text-muted">Acompte payé en ligne</td><td className="py-2 text-right">{prix(c.aPayerEnLigne)}</td></tr>
+                    <tr><td colSpan={2} className="py-2 font-semibold text-accent-strong">Reste à encaisser en boutique</td><td className="py-2 text-right text-lg font-bold text-accent-strong">{prix(Math.round((c.total - c.aPayerEnLigne) * 100) / 100)}</td></tr>
+                  </>
+                )}
               </tbody>
             </table>
           </section>

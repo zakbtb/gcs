@@ -50,7 +50,7 @@ function publier(p: Produit, nomsCategories: Record<string, string>): ProduitPub
     prixTtc: p.prix,
     categorie: nomsCategories[p.categorie] ?? p.categorie,
     ...(p.appareil ? { etat: p.appareil.etat, grade: p.appareil.grade || undefined, capacite: p.appareil.capacite, couleur: p.appareil.couleur || undefined } : {}),
-    disponibilite: p.surCommande ? boutique.delaiTexte : "En boutique",
+    disponibilite: p.surCommande ? ((p.enMagasin ?? 0) > 0 ? "Disponible en magasin" : boutique.delaiTexte) : "En boutique",
     url: url(`/boutique/${p.slug}`),
     reservationWhatsApp: lienWhatsApp(messageReservation({ reference, nom: p.nom, options, prixTtc: p.prix })),
   };

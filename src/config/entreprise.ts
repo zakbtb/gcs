@@ -144,6 +144,35 @@ export const boutique = {
   delaiSurCommande: "sur commande",
   // Phrase complète affichée sur le site
   delaiTexte: "Commandé pour vous, on vous prévient dès réception",
+  // Rendez-vous de réparation réservés et payés sur le site (calendrier dans /admin/rendez-vous)
+  rendezVous: {
+    // Temps bloqué dans le calendrier par réparation (minutes), iPhone. Ordre donné par la direction le 25/12/2026
+    // (écran 20 < batterie = caméra < connecteur = haut-parleur = écouteur < boutons ; lentille et vitre 20), durées proposées par Claude.
+    durees: {
+      ecran: 20, "lentille-camera": 20, "vitre-arriere": 20, batterie: 30, "camera-arriere": 30, "camera-avant": 30,
+      "connecteur-charge": 40, "haut-parleur": 40, "ecouteur-interne": 40, boutons: 50, desoxydation: 10,
+    } as Record<string, number>,
+    // Android (toutes les marques sauf Apple), direction le 25/12/2026 : vitre 10-15 min, batterie 15-20, écran 25-30,
+    // connecteur et haut-parleur 20-25. Caméras, lentille, boutons : pas encore donnés (20 en attendant).
+    dureesAndroid: {
+      "vitre-arriere": 10, batterie: 20, ecran: 30, "connecteur-charge": 20, "haut-parleur": 20, "ecouteur-interne": 20,
+      "camera-arriere": 20, "camera-avant": 20, "lentille-camera": 20, boutons: 20, desoxydation: 10,
+    } as Record<string, number>,
+    pasMinutes: 10, // heures de début proposées toutes les 10 minutes
+    dureeDepotMinutes: 10, // réparations de plus de 3 h sans durée ci-dessus : on bloque seulement le temps du dépôt
+    parCreneau: 1, // réparations en même temps (DÉCIDÉ 25/12/2026 : 1 pour l'instant)
+    // Acompte en ligne : couvre la pièce sans montrer son prix d'achat = prix affiché moins le forfait de main-d'œuvre,
+    // arrondi à la dizaine au-dessus (forfaits du 22/12/2026). DÉCIDÉ par la direction le 25/12/2026.
+    acompte: {
+      forfaits: { ecran: 40, batterie: 40, "camera-arriere": 40, "camera-avant": 50, "connecteur-charge": 50, "lentille-camera": 20, "vitre-arriere": 50 } as Record<string, number>,
+      forfaitEcranDepuisIphone15: 50,
+      arrondi: 10,
+      pourcentageSinon: 50, // réparations sans forfait connu : moitié du prix, arrondie
+    },
+    joursAffiches: 14, // jours proposés au client
+    delaiMinimumMinutes: 60, // on ne peut pas réserver un créneau qui commence dans moins d'une heure
+    reserveMinutes: 20, // un créneau est gardé 20 min pendant le paiement, puis libéré s'il n'est pas payé
+  },
 };
 
 /* ============================================================================
