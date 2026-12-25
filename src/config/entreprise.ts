@@ -144,6 +144,24 @@ export const boutique = {
   delaiSurCommande: "sur commande",
   // Phrase complète affichée sur le site
   delaiTexte: "Commandé pour vous, on vous prévient dès réception",
+  // Rendez-vous de réparation réservés et payés sur le site (calendrier dans /admin/rendez-vous)
+  rendezVous: {
+    // La durée bloquée dépend de la réparation (la plus longue de sa « durée » dans les tarifs) ; heures de début toutes les pasMinutes
+    pasMinutes: 15,
+    dureeDepotMinutes: 30, // réparations de plus de 3 h (désoxydation…) : on bloque seulement le temps du dépôt
+    parCreneau: 1, // réparations en même temps (DÉCIDÉ 25/12/2026 : 1 pour l'instant)
+    // Acompte en ligne : couvre la pièce sans montrer son prix d'achat = prix affiché moins le forfait de main-d'œuvre,
+    // arrondi à la dizaine au-dessus (forfaits du 22/12/2026). DÉCIDÉ par la direction le 25/12/2026.
+    acompte: {
+      forfaits: { ecran: 40, batterie: 40, "camera-arriere": 40, "camera-avant": 50, "connecteur-charge": 50, "lentille-camera": 20, "vitre-arriere": 50 } as Record<string, number>,
+      forfaitEcranDepuisIphone15: 50,
+      arrondi: 10,
+      pourcentageSinon: 50, // réparations sans forfait connu : moitié du prix, arrondie
+    },
+    joursAffiches: 14, // jours proposés au client
+    delaiMinimumMinutes: 60, // on ne peut pas réserver un créneau qui commence dans moins d'une heure
+    reserveMinutes: 20, // un créneau est gardé 20 min pendant le paiement, puis libéré s'il n'est pas payé
+  },
 };
 
 /* ============================================================================

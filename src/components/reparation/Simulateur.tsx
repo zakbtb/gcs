@@ -56,12 +56,15 @@ export function Simulateur({
   compact = false,
   garantieMois,
   piecesEnStock = null,
+  reservationEnLigne = false,
 }: {
   tarifs: Tarifs;
   compact?: boolean;
   garantieMois: number;
   /** « idModèle|idRéparation » → qualités en stock ; null tant qu'aucun stock n'est importé */
   piecesEnStock?: Record<string, string[]> | null;
+  /** Paiement en ligne actif : les boutons mènent à la réservation avec choix de l'heure et paiement */
+  reservationEnLigne?: boolean;
 }) {
   const marques = tarifs.marques;
   const [marqueId, setMarqueId] = useState(marques[0]?.id ?? "");
@@ -117,15 +120,21 @@ export function Simulateur({
   // Version compacte : la qualité n'est pas choisie, on regarde si une qualité au moins est en stock
   const unePieceEnStock = qualitesEnStock ? qualitesEnStock.length > 0 : undefined;
 
+  const lienReservation = modele && rep
+    ? `/rendez-vous?modele=${encodeURIComponent(modele.id)}&reparation=${encodeURIComponent(repId)}${qualiteChoisie ? `&qualite=${encodeURIComponent(qualiteChoisie)}` : ""}`
+    : "/rendez-vous";
   const demanderRdv = () => {
     if (!modele || !rep) return;
+    if (reservationEnLigne) {
+      window.location.href = lienReservation;
+      return;
+    }
     const detail: DemandeRdv = { modele: modele.nom, reparation: rep.nom, qualite: qualiteChoisie, prix: prixFinal, enStock: pieceEnStock };
     window.dispatchEvent(new CustomEvent<DemandeRdv>("gcs:rdv", { detail }));
     document.getElementById("rendez-vous")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const lienRdv =
-    modele && rep
+  const lienRdv = reservationEnLigne && modele && rep ? lienReservation : modele && rep
       ? `/reparation-telephone-montpellier?modele=${encodeURIComponent(modele.nom)}&reparation=${encodeURIComponent(rep.nom)}${qualiteChoisie ? `&qualite=${encodeURIComponent(qualiteChoisie)}` : ""}${unePieceEnStock ? "&stock=1" : ""}#rendez-vous`
       : "/reparation-telephone-montpellier#simulateur";
 

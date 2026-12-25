@@ -9,7 +9,8 @@ import { boutique, entreprise } from "@/config/entreprise";
 import { confirmerPaiement, getCommandeClient, LIBELLES_STATUT } from "@/lib/commandes";
 import { getStripe, stripeActif } from "@/lib/stripe";
 import { meta } from "@/lib/seo";
-import { dateFr } from "@/lib/format";
+import { dateFr, prix } from "@/lib/format";
+import { dateRdv, montantsRdv } from "@/lib/rdv-format";
 
 export const dynamic = "force-dynamic";
 export const metadata = meta({ titre: "Commande confirmée", description: "Confirmation de commande.", chemin: "/commande/confirmation", indexer: false });
@@ -36,7 +37,7 @@ export default async function Confirmation({ searchParams }: { searchParams: Pro
   const payee = c.statut !== "en_attente_paiement" && c.statut !== "annulee";
   return (
     <section className="container-x py-10 sm:py-14">
-      {payee && <ViderPanier />}
+      {payee && !c.rdv && <ViderPanier />}
       <Etapes actuelle={4} />
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start">
         <div className="space-y-6">
@@ -47,7 +48,7 @@ export default async function Confirmation({ searchParams }: { searchParams: Pro
               <CheckCircle2 className="size-12 text-success" aria-hidden />
             )}
             <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">
-              {enCours ? "Paiement en cours de validation" : `Merci ${c.client.prenom}, votre commande est confirmée !`}
+              {enCours ? "Paiement en cours de validation" : c.rdv ? `Merci ${c.client.prenom}, votre rendez-vous est réservé !` : `Merci ${c.client.prenom}, votre commande est confirmée !`}
             </h1>
             <p className="mt-3 text-lg text-muted">
               Numéro de commande : <strong className="font-display text-2xl text-ink" data-testid="numero-commande">{c.id}</strong>
@@ -63,7 +64,13 @@ export default async function Confirmation({ searchParams }: { searchParams: Pro
               {c.livraison.mode === "retrait" ? <Store className="size-5 text-brand" aria-hidden /> : <Truck className="size-5 text-brand" aria-hidden />}
               Et maintenant ?
             </h2>
-            {c.livraison.mode === "retrait" ? (
+            {c.rdv ? (
+              <p className="mt-3 text-muted">
+                On vous attend le <strong className="text-ink">{dateRdv(c.rdv.debut)}</strong> à la boutique : <strong className="text-ink"><Val v={entreprise.adresse.rue} />, {entreprise.adresse.codePostal} {entreprise.adresse.ville}</strong>, avec votre téléphone.
+                {montantsRdv(c).enBoutique > 0 && <> Reste à payer sur place : <strong className="text-ink">{prix(montantsRdv(c).enBoutique)}</strong>.</>}
+                {" "}Un empêchement ? Appelez-nous pour déplacer le rendez-vous.
+              </p>
+            ) : c.livraison.mode === "retrait" ? (
               <p className="mt-3 text-muted">
                 Nous préparons votre commande ({boutique.retrait.delai.toLowerCase()}). Retrait à la boutique : <strong className="text-ink"><Val v={entreprise.adresse.rue} />, {entreprise.adresse.codePostal} {entreprise.adresse.ville}</strong>, sur présentation de votre numéro de commande.
               </p>
