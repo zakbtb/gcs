@@ -35,3 +35,12 @@ export function demoAutorise(): boolean {
   if (stripeActif()) return false;
   return process.env.NODE_ENV !== "production" || process.env.PAIEMENT_DEMO === "1";
 }
+
+/**
+ * Les boutons « Réserver » du site mènent à la réservation payée seulement quand un vrai client peut payer :
+ * Stripe en production (clés sk_live_). En mode test, /rendez-vous reste accessible pour l'essayer,
+ * mais le simulateur garde le formulaire de demande de rendez-vous.
+ */
+export function reservationPayanteOuverte(): boolean {
+  return (stripeActif() && !modeTestStripe()) || demoAutorise();
+}

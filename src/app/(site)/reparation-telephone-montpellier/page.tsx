@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { boutique, entreprise } from "@/config/entreprise";
 import { getTarifs } from "@/lib/tarifs";
 import { getPiecesEnStock } from "@/lib/stock-magasin";
-import { demoAutorise, stripeActif } from "@/lib/stripe";
+import { reservationPayanteOuverte } from "@/lib/stripe";
 import { arianeJsonLd, faqJsonLd, meta } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -65,7 +65,7 @@ export default async function PageReparation() {
       >
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <Link href="#simulateur" className="btn-accent">Calculer le prix de ma réparation</Link>
-          <Link href={stripeActif() || demoAutorise() ? "/rendez-vous" : "#rendez-vous"} className="btn-ghost-dark">Prendre rendez-vous</Link>
+          <Link href={reservationPayanteOuverte() ? "/rendez-vous" : "#rendez-vous"} className="btn-ghost-dark">Prendre rendez-vous</Link>
         </div>
         <ul className="mt-12 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
           {[
@@ -85,7 +85,7 @@ export default async function PageReparation() {
         <div className="container-x">
           <EnTeteSection id="t-sim" surtitre="Simulateur de prix" titre="Combien coûte ma réparation ?" texte="Sélectionnez votre modèle et la pièce à remplacer : le prix TTC s'affiche instantanément." />
           <div className="mt-12">
-            <Simulateur tarifs={tarifs} garantieMois={boutique.garantieReparationMois} piecesEnStock={await getPiecesEnStock(tarifs)} reservationEnLigne={stripeActif() || demoAutorise()} />
+            <Simulateur tarifs={tarifs} garantieMois={boutique.garantieReparationMois} piecesEnStock={await getPiecesEnStock(tarifs)} reservationEnLigne={reservationPayanteOuverte()} />
           </div>
         </div>
       </section>
