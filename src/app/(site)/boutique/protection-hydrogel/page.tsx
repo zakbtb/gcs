@@ -2,10 +2,13 @@ import { ShieldCheck, Clock, Scissors, EyeOff } from "lucide-react";
 import { HeroPage } from "@/components/ui/Section";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ChoixHydrogel } from "@/components/hydrogel/ChoixHydrogel";
+import { venteProduitsOuverte } from "@/lib/stripe";
 import { entreprise, hydrogel } from "@/config/entreprise";
 import { meta } from "@/lib/seo";
 import { prixCourt } from "@/lib/format";
 import donnees from "../../../../../data/hydrogel-modeles.json";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = meta({
   titre: `Protection hydrogel posée dès ${prixCourt(hydrogel.types[0].prix)}`,
@@ -53,7 +56,7 @@ export default function ProtectionHydrogel() {
       </HeroPage>
       <section className="py-10 sm:py-14">
         <div className="container-x">
-          <ChoixHydrogel marques={donnees.marques} />
+          <ChoixHydrogel marques={donnees.marques} venteEnLigne={venteProduitsOuverte()} />
         </div>
       </section>
     </>

@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, MessageCircle, Search } from "lucide-react";
+import Link from "next/link";
+import { Check, MessageCircle, Search, ShoppingBag } from "lucide-react";
+import { usePanier } from "@/components/panier/PanierProvider";
 import { hydrogel } from "@/config/entreprise";
 import { prix } from "@/lib/format";
 import { lienWhatsApp, messageReservation } from "@/lib/whatsapp";
@@ -9,8 +11,10 @@ import { lienWhatsApp, messageReservation } from "@/lib/whatsapp";
 type Marque = { id: string; nom: string; modeles: string[] };
 const sansAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-/** Sélecteur en 3 étapes : marque, modèle, type de film. Réservation sur WhatsApp. */
-export function ChoixHydrogel({ marques }: { marques: Marque[] }) {
+/** Sélecteur en 3 étapes : marque, modèle, type de film. Ajout au panier (ou réservation WhatsApp si la vente en ligne est fermée). */
+export function ChoixHydrogel({ marques, venteEnLigne = false }: { marques: Marque[]; venteEnLigne?: boolean }) {
+  const { ajouter } = usePanier();
+  const [ajoute, setAjoute] = useState(false);
   const [marqueId, setMarqueId] = useState("");
   const [modele, setModele] = useState("");
   const [recherche, setRecherche] = useState("");
@@ -138,7 +142,32 @@ export function ChoixHydrogel({ marques }: { marques: Marque[] }) {
           {hydrogel.afficherPrixBarre && <span className="text-lg text-white/60 line-through">{prix(type.prixBarre)}</span>}
           <span className="text-sm text-white/70">TTC, pose comprise</span>
         </p>
-        {pret ? (
+        {venteEnLigne ? (
+          <>
+            <button type="button" disabled={!pret} className={`btn-accent mt-5 w-full ${pret ? "" : "opacity-50"}`}
+              onClick={() => {
+                if (!pret || !marque) return;
+                ajouter({
+                  produitId: `hydrogel-${type.id}`,
+                  varianteId: `${marque.nom} · ${modeleFinal}`.slice(0, 100),
+                  quantite: 1,
+                  nom: `Protection d'écran hydrogel ${type.nom.toLowerCase()}`,
+                  slug: "protection-hydrogel",
+                  variante: `${marque.nom} · ${modeleFinal}`,
+                  prix: type.prix,
+                  stock: 10,
+                });
+                setAjoute(true);
+              }}>
+              <ShoppingBag className="size-5" aria-hidden /> Ajouter au panier
+            </button>
+            {ajoute && <Link href="/panier" className="btn-ghost mt-2 w-full text-ink">Voir le panier</Link>}
+            <p className="mt-3 text-xs text-white/70">{pret ? "Payée en ligne, posée en boutique en quelques minutes : retrait en boutique uniquement." : "Choisissez la marque et le modèle pour commander."}</p>
+            <a href={lienWhatsApp("Bonjour GCS, j'ai une question sur la protection hydrogel :")} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-white underline-offset-2 hover:underline">
+              <MessageCircle className="size-4" aria-hidden /> Une question ? WhatsApp
+            </a>
+          </>
+        ) : pret ? (
           <a href={lienWhatsApp(message)} target="_blank" rel="noopener noreferrer" className="btn-accent mt-5 w-full">
             <MessageCircle className="size-5" aria-hidden /> Réserver
           </a>
@@ -147,7 +176,7 @@ export function ChoixHydrogel({ marques }: { marques: Marque[] }) {
             <MessageCircle className="size-5" aria-hidden /> Réserver
           </button>
         )}
-        <p className="mt-3 text-xs text-white/70">{pret ? "La réservation s'envoie sur WhatsApp. Pose en boutique, en quelques minutes." : "Choisissez la marque et le modèle pour réserver."}</p>
+        {!venteEnLigne && <p className="mt-3 text-xs text-white/70">{pret ? "La réservation s'envoie sur WhatsApp. Pose en boutique, en quelques minutes." : "Choisissez la marque et le modèle pour réserver."}</p>}
       </aside>
     </div>
   );

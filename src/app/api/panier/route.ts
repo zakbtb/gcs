@@ -3,6 +3,7 @@ import { z } from "zod";
 import { evaluerPanier, fraisLivraison } from "@/lib/commandes";
 import { getCatalogue, stockDisponible } from "@/lib/produits";
 import { estLigneOffre, evaluerLigneOffre, offresDuPanier } from "@/lib/offre-telephone";
+import { estLigneHydrogel, evaluerLigneHydrogel, STOCK_HYDROGEL } from "@/lib/hydrogel-panier";
 
 const schema = z.object({
   panier: z
@@ -19,6 +20,7 @@ export async function POST(req: Request) {
   const stocks = Object.fromEntries(
     r.data.panier.map((l) => {
       if (estLigneOffre(l.produitId)) return [`${l.produitId}|${l.varianteId ?? ""}`, evaluerLigneOffre(l, r.data.panier, produits)?.quantiteMax ?? 0];
+      if (estLigneHydrogel(l.produitId)) return [`${l.produitId}|${l.varianteId ?? ""}`, evaluerLigneHydrogel(l) ? STOCK_HYDROGEL : 0];
       const p = produits.find((x) => x.id === l.produitId);
       return [`${l.produitId}|${l.varianteId ?? ""}`, p ? stockDisponible(p, l.varianteId) : 0];
     }),

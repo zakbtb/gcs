@@ -260,9 +260,9 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false 
             </p>
           </div>
         )}
-        {produit.surCommande && !reservation && (
-          <a href={lienReservation} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-2 w-full">
-            <MessageCircle className="size-5" aria-hidden /> Ou réserver sur WhatsApp
+        {!reservation && (
+          <a href={lienWhatsApp(`Bonjour GCS, j'ai une question sur : ${produit.nom}`)} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-brand underline-offset-2 hover:underline">
+            <MessageCircle className="size-4" aria-hidden /> Une question ? Écrivez-nous sur WhatsApp
           </a>
         )}
         {maxAjout <= 0 && stock > 0 && <p className="mt-2 text-sm text-muted">Vous avez déjà tout le stock disponible dans votre panier.</p>}

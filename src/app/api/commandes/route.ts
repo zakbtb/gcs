@@ -46,6 +46,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, erreur: "Merci de vérifier les champs indiqués.", champs }, { status: 422 });
   }
   const d = r.data;
+  if (d.livraison.mode === "livraison" && d.panier.some((l) => l.produitId.startsWith("hydrogel-"))) {
+    return NextResponse.json({ ok: false, erreur: "La protection hydrogel est découpée et posée en boutique : choisissez le retrait en boutique, ou retirez-la du panier." }, { status: 422 });
+  }
   const livraison =
     d.livraison.mode === "retrait"
       ? { mode: "retrait" as const }
