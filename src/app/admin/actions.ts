@@ -7,7 +7,8 @@ import {
   adminConfigure, exigerAdmin, fermerSession, ouvrirSession, tropDeTentatives, verifierMotDePasse,
 } from "@/lib/admin-auth";
 import { enregistrerProduit, getCatalogue, supprimerProduit } from "@/lib/produits";
-import { changerStatut, LIBELLES_STATUT } from "@/lib/commandes";
+import { changerStatut, LIBELLES_STATUT, noterHistorique } from "@/lib/commandes";
+import { envoyerAvisStatut } from "@/lib/emails";
 import { marquerLu, supprimerMessage } from "@/lib/messages";
 import type { OptionProduit, Produit, StatutCommande, Variante } from "@/lib/types";
 
@@ -134,7 +135,15 @@ export async function majStatutCommande(fd: FormData) {
   const id = String(fd.get("id"));
   const statut = String(fd.get("statut")) as StatutCommande;
   if (!(statut in LIBELLES_STATUT)) return;
-  await changerStatut(id, statut, String(fd.get("note") ?? "").trim() || undefined);
+  const numeroSuivi = String(fd.get("suivi") ?? "").replace(/\s+/g, "").slice(0, 40) || undefined;
+  const c = await changerStatut(id, statut, String(fd.get("note") ?? "").trim() || undefined, statut === "expediee" ? numeroSuivi : undefined);
+  if (c && fd.get("prevenir") === "1") {
+    try {
+      if (await envoyerAvisStatut(c)) await noterHistorique(c.id, "e-mail envoyé au client");
+    } catch (e) {
+      console.error("[admin] e-mail de statut non envoyé", e);
+    }
+  }
   revalidatePath(`/admin/commandes/${id}`);
 }
 

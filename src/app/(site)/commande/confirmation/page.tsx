@@ -68,9 +68,16 @@ export default async function Confirmation({ searchParams }: { searchParams: Pro
                 Nous préparons votre commande ({boutique.retrait.delai.toLowerCase()}). Retrait à la boutique : <strong className="text-ink"><Val v={entreprise.adresse.rue} />, {entreprise.adresse.codePostal} {entreprise.adresse.ville}</strong>, sur présentation de votre numéro de commande.
               </p>
             ) : (
-              <p className="mt-3 text-muted">
-                Votre colis part après confirmation. Vous recevrez le suivi par e-mail.
-              </p>
+              c.suivi ? (
+                <p className="mt-3 text-muted">
+                  Votre colis est parti chez {c.suivi.transporteur}. Numéro de suivi : <strong className="text-ink">{c.suivi.numero}</strong>.{" "}
+                  <a className="font-medium text-brand" href={boutique.livraison.suiviUrl} target="_blank" rel="noopener noreferrer">Suivre mon colis</a>
+                </p>
+              ) : (
+                <p className="mt-3 text-muted">
+                  Votre colis part après confirmation. Vous recevrez le suivi par e-mail.
+                </p>
+              )
             )}
             <p className="mt-4 text-sm text-muted">
               Une question ? Contactez-nous en rappelant votre numéro de commande : <a className="font-medium text-brand" href={`tel:${entreprise.telephoneLien}`}><Val v={entreprise.telephone} /></a> ou Snapchat {entreprise.snapchat}.

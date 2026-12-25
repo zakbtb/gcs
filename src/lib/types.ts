@@ -108,6 +108,8 @@ export type Commande = {
     payeLe?: string;
     erreur?: string;
   };
+  /** Envoi transporteur, renseigné dans l'admin au passage en « Expédiée ». */
+  suivi?: { transporteur: string; numero: string; expedieLe: string };
   stockDecremente?: boolean;
   emailEnvoye?: boolean;
   historique: { date: string; statut: StatutCommande; note?: string }[];

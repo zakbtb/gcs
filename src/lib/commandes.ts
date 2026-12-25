@@ -157,10 +157,20 @@ export async function majCommande(id: string, modif: (c: Commande) => void) {
   });
 }
 
-export async function changerStatut(id: string, statut: StatutCommande, note?: string) {
+export async function changerStatut(id: string, statut: StatutCommande, note?: string, numeroSuivi?: string) {
   return majCommande(id, (c) => {
+    const maintenant = new Date().toISOString();
     c.statut = statut;
-    c.historique.push({ date: new Date().toISOString(), statut, note });
+    if (numeroSuivi) c.suivi = { transporteur: boutique.livraison.transporteur, numero: numeroSuivi, expedieLe: maintenant };
+    c.historique.push({ date: maintenant, statut, note: [numeroSuivi && `Suivi ${boutique.livraison.transporteur} : ${numeroSuivi}`, note].filter(Boolean).join(" · ") || undefined });
+  });
+}
+
+/** Ajoute une précision à la dernière ligne de l'historique. */
+export async function noterHistorique(id: string, texte: string) {
+  return majCommande(id, (c) => {
+    const h = c.historique.at(-1);
+    if (h) h.note = h.note ? `${h.note} · ${texte}` : texte;
   });
 }
 
