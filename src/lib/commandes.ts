@@ -13,6 +13,7 @@ import { idAleatoire, jeton, lireJson, modifierJson } from "./store";
 import type { Commande, LigneCommande, LignePanier, ModeLivraison, StatutCommande } from "./types";
 import { envoyerConfirmationCommande, envoyerConfirmationRdv } from "./emails";
 import { estLigneOffre, evaluerLigneOffre } from "./offre-telephone";
+import { estLigneHydrogel, evaluerLigneHydrogel, STOCK_HYDROGEL } from "./hydrogel-panier";
 
 const FICHIER = "commandes.json";
 
@@ -60,6 +61,22 @@ export async function evaluerPanier(panier: LignePanier[]) {
         prixUnitaire: o.article.prix,
         quantite: q,
         total: arrondi(o.article.prix * q),
+      });
+      continue;
+    }
+    // Protection hydrogel sur mesure : prix de la config, posée en boutique
+    if (estLigneHydrogel(item.produitId)) {
+      const h = evaluerLigneHydrogel(item);
+      if (!h) continue;
+      const q = Math.min(quantite, STOCK_HYDROGEL);
+      lignes.push({
+        produitId: item.produitId,
+        varianteId: h.modele,
+        nom: `Protection d'écran hydrogel ${h.type.nom.toLowerCase()}`,
+        variante: `${h.modele} · découpée sur mesure et posée en boutique`,
+        prixUnitaire: h.type.prix,
+        quantite: q,
+        total: arrondi(h.type.prix * q),
       });
       continue;
     }

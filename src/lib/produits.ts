@@ -70,7 +70,7 @@ export async function decrementerStocks(
 ): Promise<boolean> {
   const magasin = new Map((await getCatalogue()).produits.filter((p) => (p.enMagasin ?? 0) > 0).map((p) => [p.id, p]));
   const ok = await modifierJson<Catalogue, boolean>(FICHIER, VIDE, (cat) => {
-    const stockees = lignes.filter((l) => !l.produitId.startsWith("offre-")); // offre avec un téléphone : pas de stock en ligne
+    const stockees = lignes.filter((l) => !l.produitId.startsWith("offre-") && !l.produitId.startsWith("hydrogel-")); // offre avec un téléphone et hydrogel sur mesure : pas de stock en ligne
     for (const l of stockees) {
       const p = cat.produits.find((x) => x.id === l.produitId);
       if (!p || stockDisponible(p, l.varianteId) < l.quantite) return false;
