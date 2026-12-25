@@ -96,7 +96,8 @@ export function montantAcompte(total: number, reparationId: string, modeleNom: s
 /** Prix d'une réparation, recalculé côté serveur depuis la grille (jamais celui envoyé par le navigateur). */
 export async function prixReparation(modeleId: string, reparationId: string, qualite?: string) {
   const tarifs = await getTarifs();
-  const modele = tarifs.marques.flatMap((m) => m.modeles).find((m) => m.id === modeleId);
+  const marque = tarifs.marques.find((mq) => mq.modeles.some((m) => m.id === modeleId));
+  const modele = marque?.modeles.find((m) => m.id === modeleId);
   const rep = tarifs.reparations[reparationId];
   const p = modele?.prix[reparationId];
   if (!modele || !rep || p == null) return undefined;
@@ -105,7 +106,13 @@ export async function prixReparation(modeleId: string, reparationId: string, qua
   const prix = typeof p === "number" ? p : p[q!];
   const pieces = await getPiecesEnStock(tarifs);
   const pieceEnStock = pieces ? (pieces[`${modele.id}|${reparationId}`] ?? []).includes(q ?? "") : undefined;
-  return { modele, rep, qualite: q, prix, pieceEnStock, duree: cfg.durees[reparationId] ?? dureeMinutes(rep.duree, cfg.dureeDepotMinutes) };
+  return { modele, rep, qualite: q, prix, pieceEnStock, duree: dureeRdv(marque!.id, reparationId, rep.duree) };
+}
+
+/** Temps bloqué : grille iPhone ou Android de la direction, sinon la « durée » affichée dans les tarifs. */
+export function dureeRdv(marqueId: string, reparationId: string, dureeAffichee: string) {
+  const grille = marqueId === "apple" ? cfg.durees : cfg.dureesAndroid;
+  return grille[reparationId] ?? dureeMinutes(dureeAffichee, cfg.dureeDepotMinutes);
 }
 
 export type DonneesRdv = {

@@ -152,6 +152,12 @@ export const boutique = {
       ecran: 20, "lentille-camera": 20, "vitre-arriere": 20, batterie: 30, "camera-arriere": 30, "camera-avant": 30,
       "connecteur-charge": 40, "haut-parleur": 40, "ecouteur-interne": 40, boutons: 50, desoxydation: 10,
     } as Record<string, number>,
+    // Android (toutes les marques sauf Apple), direction le 25/12/2026 : vitre 10-15 min, batterie 15-20, écran 25-30,
+    // connecteur et haut-parleur 20-25. Caméras, lentille, boutons : pas encore donnés (20 en attendant).
+    dureesAndroid: {
+      "vitre-arriere": 10, batterie: 20, ecran: 30, "connecteur-charge": 20, "haut-parleur": 20, "ecouteur-interne": 20,
+      "camera-arriere": 20, "camera-avant": 20, "lentille-camera": 20, boutons: 20, desoxydation: 10,
+    } as Record<string, number>,
     pasMinutes: 10, // heures de début proposées toutes les 10 minutes
     dureeDepotMinutes: 10, // réparations de plus de 3 h sans durée ci-dessus : on bloque seulement le temps du dépôt
     parCreneau: 1, // réparations en même temps (DÉCIDÉ 25/12/2026 : 1 pour l'instant)

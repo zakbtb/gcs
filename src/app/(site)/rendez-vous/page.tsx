@@ -3,8 +3,7 @@ import { ShieldCheck, Store, CalendarCheck } from "lucide-react";
 import { boutique, entreprise } from "@/config/entreprise";
 import { getTarifs } from "@/lib/tarifs";
 import { getPiecesEnStock } from "@/lib/stock-magasin";
-import { getPlanning, montantAcompte } from "@/lib/rdv";
-import { dureeMinutes } from "@/lib/rdv-format";
+import { dureeRdv, getPlanning, montantAcompte } from "@/lib/rdv";
 import { demoAutorise, stripeActif } from "@/lib/stripe";
 import { meta } from "@/lib/seo";
 import { Reservation, type ChoixReparation } from "./Reservation";
@@ -32,7 +31,7 @@ export default async function RendezVous({ searchParams }: { searchParams: Promi
         const qualites: [string, number][] = typeof p === "number" ? [["", p]] : Object.entries(p);
         for (const [q, prix] of qualites) {
           choix.push({
-            marque: marque.nom, modeleId: m.id, modele: m.nom, reparationId: repId, reparation: rep.nom, duree: boutique.rendezVous.durees[repId] ?? dureeMinutes(rep.duree, boutique.rendezVous.dureeDepotMinutes), qualite: q, prix,
+            marque: marque.nom, modeleId: m.id, modele: m.nom, reparationId: repId, reparation: rep.nom, duree: dureeRdv(marque.id, repId, rep.duree), qualite: q, prix,
             acompte: montantAcompte(prix, repId, m.nom),
             ...(pieces ? { enStock: (pieces[`${m.id}|${repId}`] ?? []).includes(q) } : {}),
           });
