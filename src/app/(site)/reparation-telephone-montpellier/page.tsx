@@ -11,6 +11,7 @@ import { Accordeon } from "@/components/ui/Accordeon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { boutique, entreprise } from "@/config/entreprise";
 import { getTarifs } from "@/lib/tarifs";
+import { getPiecesEnStock } from "@/lib/stock-magasin";
 import { arianeJsonLd, faqJsonLd, meta } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -83,7 +84,7 @@ export default async function PageReparation() {
         <div className="container-x">
           <EnTeteSection id="t-sim" surtitre="Simulateur de prix" titre="Combien coûte ma réparation ?" texte="Sélectionnez votre modèle et la pièce à remplacer : le prix TTC s'affiche instantanément." />
           <div className="mt-12">
-            <Simulateur tarifs={tarifs} garantieMois={boutique.garantieReparationMois} />
+            <Simulateur tarifs={tarifs} garantieMois={boutique.garantieReparationMois} piecesEnStock={await getPiecesEnStock(tarifs)} />
           </div>
         </div>
       </section>

@@ -27,6 +27,9 @@ function stock(p: Produit) {
   return p.variantes.length ? p.variantes.reduce((s, v) => s + v.stock, 0) : p.stock ?? 0;
 }
 
+/** En boutique tout de suite : en stock Tilko pour un produit sur commande, en stock tout court sinon. */
+const enBoutique = (p: Produit) => (p.surCommande ? (p.enMagasin ?? 0) > 0 : stock(p) > 0);
+
 /** Catalogue avec recherche, filtres (catégorie, prix, compatibilité, dispo) et tri. Les filtres sont dans l'URL (partageables). */
 export function Catalogue({ produits, categories, prefixe = "", texteRecherche = "Rechercher : coque iPhone 15, chargeur…" }: { produits: Produit[]; categories: Categorie[]; prefixe?: string; texteRecherche?: string }) {
   const router = useRouter();
@@ -41,6 +44,7 @@ export function Catalogue({ produits, categories, prefixe = "", texteRecherche =
   const marque = sp.get(prefixe + "marque") ?? "";
   const dispo = sp.get(prefixe + "dispo") === "1";
   const surCommande = produits.every((p) => p.surCommande);
+  const filtreDispo = !surCommande || produits.some(enBoutique);
   const tri = (sp.get(prefixe + "tri") as Tri) || "pertinence";
 
   const maj = (cle: string, valeur: string) => {
@@ -69,7 +73,7 @@ export function Catalogue({ produits, categories, prefixe = "", texteRecherche =
     let liste = produits.filter((p) => {
       if (cat && p.categorie !== cat) return false;
       if (tranche && (p.prix < tranche.min || p.prix >= tranche.max)) return false;
-      if (dispo && stock(p) === 0) return false;
+      if (dispo && !enBoutique(p)) return false;
       if (marque && p.marque !== marque) return false;
       if (compat) {
         const modeles = p.options.find((o) => o.nom === "Modèle")?.valeurs ?? [];
@@ -84,7 +88,7 @@ export function Catalogue({ produits, categories, prefixe = "", texteRecherche =
     if (tri === "prix-asc") liste = [...liste].sort((a, b) => a.prix - b.prix);
     else if (tri === "prix-desc") liste = [...liste].sort((a, b) => b.prix - a.prix);
     else if (tri === "nom") liste = [...liste].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
-    else liste = [...liste].sort((a, b) => Number(stock(b) > 0) - Number(stock(a) > 0) || Number(Boolean(b.misEnAvant)) - Number(Boolean(a.misEnAvant)));
+    else liste = [...liste].sort((a, b) => Number(enBoutique(b)) - Number(enBoutique(a)) || Number(Boolean(b.misEnAvant)) - Number(Boolean(a.misEnAvant)));
     return liste;
   }, [produits, categories, q, cat, prixF, compat, marque, dispo, tri]);
 
@@ -134,9 +138,9 @@ export function Catalogue({ produits, categories, prefixe = "", texteRecherche =
           </select>
         </div>
       )}
-      {!surCommande && <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 hover:bg-surface">
+      {filtreDispo && <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 hover:bg-surface">
         <input type="checkbox" className="size-5 accent-brand" checked={dispo} onChange={(e) => maj("dispo", e.target.checked ? "1" : "")} />
-        <span className="text-[0.95rem] font-medium">En stock uniquement</span>
+        <span className="text-[0.95rem] font-medium">Disponible en magasin</span>
       </label>}
       {nbFiltres > 0 && (
         <button type="button" onClick={effacer} className="btn-ghost btn-sm w-full">

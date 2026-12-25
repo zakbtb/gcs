@@ -14,6 +14,7 @@ import { StatutOuverture } from "@/components/ui/StatutOuverture";
 import { Val } from "@/components/ui/Val";
 import { boutique, entreprise, prixVitrine, servicesProximite, type ServiceProximite } from "@/config/entreprise";
 import { getTarifs } from "@/lib/tarifs";
+import { getPiecesEnStock } from "@/lib/stock-magasin";
 import { getCatalogue } from "@/lib/produits";
 import { AccessoiresEnBoutique } from "@/components/boutique/AccessoiresEnBoutique";
 import { faqJsonLd, meta } from "@/lib/seo";
@@ -104,7 +105,7 @@ export default async function Accueil() {
             </a>
           </div>
           <div data-cascade id="simulateur" className="min-w-0">
-            <Simulateur tarifs={tarifs} compact garantieMois={boutique.garantieReparationMois} />
+            <Simulateur tarifs={tarifs} compact garantieMois={boutique.garantieReparationMois} piecesEnStock={await getPiecesEnStock(tarifs)} />
             <p className="mt-3 text-center text-sm text-white/70 lg:text-left">Autre marque ou autre panne ? <Link href="/reparation-telephone-montpellier#simulateur" className="font-semibold text-white underline underline-offset-4">Tous les tarifs</Link></p>
           </div>
         </Apparition>

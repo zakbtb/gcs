@@ -14,7 +14,22 @@ const ICONES: Record<string, React.ComponentType<{ className?: string }>> = {
   layers: Layers, "volume-2": Volume2, ear: Ear, "toggle-right": ToggleRight, droplets: Droplets, cpu: Cpu,
 };
 
-export type DemandeRdv = { modele: string; reparation: string; qualite?: string; prix?: number | null };
+export type DemandeRdv = { modele: string; reparation: string; qualite?: string; prix?: number | null; enStock?: boolean };
+
+/** Disponibilité de la pièce d'après le stock Tilko importé dans /admin/stock. */
+function EtatPiece({ enStock, sombre = false, autres = [] }: { enStock?: boolean; sombre?: boolean; autres?: string[] }) {
+  if (enStock === undefined) return null;
+  return enStock ? (
+    <p className={`flex items-center gap-2 text-sm font-semibold ${sombre ? "text-cyan" : "text-success"}`}>
+      <span className={`size-2.5 shrink-0 rounded-full ${sombre ? "bg-cyan" : "bg-success"}`} aria-hidden /> Pièce en stock : réparable le jour même
+    </p>
+  ) : (
+    <p className={`flex items-center gap-2 text-sm font-semibold ${sombre ? "text-white/80" : "text-brand-strong"}`}>
+      <span className={`mt-1.5 size-2.5 shrink-0 self-start rounded-full ${sombre ? "bg-white/60" : "bg-brand"}`} aria-hidden /> <span>Pièce sur commande : on vous prévient dès qu&apos;elle arrive
+      {autres.length > 0 && <span className="block font-normal">En stock, réparable le jour même : {autres.join(", ")}</span>}</span>
+    </p>
+  );
+}
 
 /** Prix minimum affichable d'une réparation (pour « dès … ») */
 function prixMin(p: PrixReparation | undefined): number | null | undefined {
@@ -40,10 +55,13 @@ export function Simulateur({
   tarifs,
   compact = false,
   garantieMois,
+  piecesEnStock = null,
 }: {
   tarifs: Tarifs;
   compact?: boolean;
   garantieMois: number;
+  /** « idModèle|idRéparation » → qualités en stock ; null tant qu'aucun stock n'est importé */
+  piecesEnStock?: Record<string, string[]> | null;
 }) {
   const marques = tarifs.marques;
   const [marqueId, setMarqueId] = useState(marques[0]?.id ?? "");
@@ -94,17 +112,21 @@ export function Simulateur({
   const prixFinal: number | null | undefined =
     prixBrut === undefined ? undefined : prixBrut === null ? null : typeof prixBrut === "number" ? prixBrut : prixBrut[qualiteChoisie!];
   const rep = repId ? tarifs.reparations[repId] : undefined;
+  const qualitesEnStock = piecesEnStock && modele && rep ? piecesEnStock[`${modele.id}|${repId}`] ?? [] : undefined;
+  const pieceEnStock = qualitesEnStock ? qualitesEnStock.includes(qualiteChoisie ?? "") : undefined;
+  // Version compacte : la qualité n'est pas choisie, on regarde si une qualité au moins est en stock
+  const unePieceEnStock = qualitesEnStock ? qualitesEnStock.length > 0 : undefined;
 
   const demanderRdv = () => {
     if (!modele || !rep) return;
-    const detail: DemandeRdv = { modele: modele.nom, reparation: rep.nom, qualite: qualiteChoisie, prix: prixFinal };
+    const detail: DemandeRdv = { modele: modele.nom, reparation: rep.nom, qualite: qualiteChoisie, prix: prixFinal, enStock: pieceEnStock };
     window.dispatchEvent(new CustomEvent<DemandeRdv>("gcs:rdv", { detail }));
     document.getElementById("rendez-vous")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const lienRdv =
     modele && rep
-      ? `/reparation-telephone-montpellier?modele=${encodeURIComponent(modele.nom)}&reparation=${encodeURIComponent(rep.nom)}${qualiteChoisie ? `&qualite=${encodeURIComponent(qualiteChoisie)}` : ""}#rendez-vous`
+      ? `/reparation-telephone-montpellier?modele=${encodeURIComponent(modele.nom)}&reparation=${encodeURIComponent(rep.nom)}${qualiteChoisie ? `&qualite=${encodeURIComponent(qualiteChoisie)}` : ""}${unePieceEnStock ? "&stock=1" : ""}#rendez-vous`
       : "/reparation-telephone-montpellier#simulateur";
 
   /* ---------- Version compacte (page d'accueil) ---------- */
@@ -140,6 +162,7 @@ export function Simulateur({
             <p className="font-display text-3xl font-bold">
               {prixFinal === undefined ? "— €" : prixFinal === null ? "Sur devis" : qualites.length > 1 ? `dès ${prixCourt(Math.min(...qualites.map((q) => q[1])))}` : prixCourt(prixFinal)}
             </p>
+            <div className="mt-1"><EtatPiece enStock={unePieceEnStock} /></div>
           </div>
           <Link href={lienRdv} className="btn-accent">
             {modele && rep ? "Réserver" : "Voir tous les tarifs"}
@@ -281,6 +304,7 @@ export function Simulateur({
                       <span className="flex items-center gap-2">
                         <input type="radio" name="qualite" value={q} checked={qualiteChoisie === q} onChange={() => setQualite(q)} className="accent-cyan" />
                         {q}
+                        {qualitesEnStock?.includes(q) && <span className="rounded-full bg-cyan px-2 py-0.5 text-[0.7rem] font-bold text-ink">en stock</span>}
                       </span>
                       <span className="font-semibold">{prixCourt(p)}</span>
                     </label>
@@ -298,6 +322,7 @@ export function Simulateur({
                 {prixFinal === undefined ? "— €" : prixFinal === null ? "Sur devis" : prixCourt(prixFinal)}
               </p>
               {prixFinal === null && <p className="mt-1 text-sm text-white/70">Diagnostic gratuit en boutique, devis immédiat sans engagement.</p>}
+              <div className="mt-3"><EtatPiece enStock={pieceEnStock} sombre autres={qualitesEnStock?.filter((q) => q && q !== qualiteChoisie)} /></div>
             </div>
             {rep && (
               <ul className="mt-5 space-y-2 text-sm text-white/80">
@@ -309,7 +334,7 @@ export function Simulateur({
           </div>
           <div className="space-y-2 bg-white/5 p-4">
             <button type="button" onClick={demanderRdv} disabled={!modele || !rep} className="btn-accent w-full">
-              <CalendarCheck className="size-5" aria-hidden /> Réserver cette réparation
+              <CalendarCheck className="size-5" aria-hidden /> {pieceEnStock ? "Réserver pour aujourd'hui" : "Réserver cette réparation"}
             </button>
             <p className="text-center text-xs text-white/55">Sans rendez-vous aussi, aux horaires d&apos;ouverture.</p>
           </div>

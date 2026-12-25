@@ -50,7 +50,9 @@ export function CarteProduit({ produit, nomCategorie }: { produit: Produit; nomC
             {produit.prixBarre && <span className="ml-2 text-sm text-subtle line-through">{prix(produit.prixBarre)}</span>}
           </p>
           {nbCouleurs > 1 && <p className="text-xs text-muted">{nbCouleurs} coloris</p>}
-          {produit.surCommande && <p className="text-right text-xs text-muted">Sur commande</p>}
+          {produit.surCommande && ((produit.enMagasin ?? 0) > 0
+            ? <p className="text-right text-xs font-semibold text-success">Disponible en magasin</p>
+            : <p className="text-right text-xs text-muted">Sur commande</p>)}
         </div>
       </div>
     </article>
