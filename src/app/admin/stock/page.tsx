@@ -1,6 +1,6 @@
 import { exigerAdmin } from "@/lib/admin-auth";
 import { getCatalogue } from "@/lib/produits";
-import { getStockMagasin, rapprocher, reconnaitrePieces } from "@/lib/stock-magasin";
+import { getStockMagasin, pieceEcartee, rapprocher, reconnaitrePieces } from "@/lib/stock-magasin";
 import { getTarifs } from "@/lib/tarifs";
 import { dateFr } from "@/lib/format";
 import { lierStockTilko } from "../actions";
@@ -15,7 +15,8 @@ export default async function StockMagasin() {
   const liens = rapprocher(produits, stock);
   const pieces = reconnaitrePieces(stock.lignes, tarifs);
   const nomsRep = Object.fromEntries(Object.entries(tarifs.reparations).map(([id, r]) => [id, r.nom]));
-  const clesReliees = new Set([...liens.values(), ...pieces.map((p) => p.ligne)].map((l) => l.cle));
+  const ecartees = stock.lignes.map((l) => ({ ligne: l, raison: pieceEcartee(l) })).filter((e) => e.raison && e.ligne.quantite > 0);
+  const clesReliees = new Set([...liens.values(), ...pieces.map((p) => p.ligne), ...ecartees.map((e) => e.ligne)].map((l) => l.cle));
   const relies = produits.filter((p) => liens.has(p.id)).sort((a, b) => (b.enMagasin ?? 0) - (a.enMagasin ?? 0));
   const nonRelies = stock.lignes.filter((l) => !clesReliees.has(l.cle) && l.quantite > 0);
   const choixProduits = [...produits].sort((a, b) => Number(b.actif) - Number(a.actif) || a.nom.localeCompare(b.nom, "fr"));
@@ -61,7 +62,7 @@ export default async function StockMagasin() {
         <h2 className="text-lg font-semibold">Pièces de réparation reconnues ({pieces.filter((p) => p.ligne.quantite > 0).length} en stock)</h2>
         <p className="mt-1 text-sm text-muted">
           Lues dans le nom de la pièce (type, modèle, qualité). Sur le simulateur de prix, une réparation dont la pièce est en stock affiche « Pièce en stock : réparable le jour même »
-          et propose un rendez-vous aujourd&apos;hui ; les autres affichent « Pièce sur commande ». Sans mot de qualité (LTPS, Soft OLED, origine…), une pièce compte comme Essentiel.
+          et propose un rendez-vous aujourd&apos;hui ; les autres affichent « Pièce sur commande ». Sans mot de qualité, une pièce compte comme Essentiel (LCD, LTPS, batterie standard) ; Soft OLED et haute capacité comptent comme Premium. Hard OLED, SPARK, pièces « à tester » et pièces récupérées ne comptent jamais.
         </p>
         {pieces.length > 0 && (
           <div className="mt-4 max-h-[28rem] overflow-auto">
@@ -71,7 +72,7 @@ export default async function StockMagasin() {
               </thead>
               <tbody className="divide-y divide-line">
                 {[...pieces].sort((a, b) => b.ligne.quantite - a.ligne.quantite || a.modele.localeCompare(b.modele, "fr", { numeric: true })).map((p) => (
-                  <tr key={p.ligne.cle} className={p.ligne.quantite > 0 ? "" : "text-muted"}>
+                  <tr key={`${p.ligne.cle}|${p.modeleId}`} className={p.ligne.quantite > 0 ? "" : "text-muted"}>
                     <td className="p-3">{p.ligne.libelle}</td>
                     <td className="p-3">{p.modele}</td>
                     <td className="p-3">{nomsRep[p.reparation] ?? p.reparation}</td>
@@ -84,6 +85,18 @@ export default async function StockMagasin() {
           </div>
         )}
       </section>
+
+      {ecartees.length > 0 && (
+        <section className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-line">
+          <h2 className="text-lg font-semibold">Pièces en stock qui ne comptent pas pour « réparable le jour même » ({ecartees.length})</h2>
+          <p className="mt-1 text-sm text-muted">Pour qu&apos;une pièce compte, corrigez son nom dans Tilko (qualité écrite, « à tester » retiré une fois testée), puis refaites l&apos;import.</p>
+          <ul className="mt-3 divide-y divide-line text-sm">
+            {ecartees.map((e) => (
+              <li key={e.ligne.cle} className="flex flex-wrap justify-between gap-2 py-2"><span><strong>{e.ligne.libelle}</strong> · {e.ligne.quantite} en stock</span><span className="text-muted">{e.raison}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-line">
         <h2 className="text-lg font-semibold">Produits du site reliés à Tilko ({relies.length})</h2>
