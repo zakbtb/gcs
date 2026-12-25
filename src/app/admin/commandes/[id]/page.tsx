@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { exigerAdmin } from "@/lib/admin-auth";
 import { getCommande, LIBELLES_STATUT } from "@/lib/commandes";
 import { dateFr, prix } from "@/lib/format";
+import { boutique } from "@/config/entreprise";
 import { Coque } from "../../Coque";
 import { BadgeStatut } from "../../BadgeStatut";
 import { majStatutCommande } from "../../actions";
@@ -59,17 +60,27 @@ export default async function DetailCommande({ params }: { params: Promise<{ id:
         <div className="space-y-6">
           <section className="rounded-2xl bg-white p-5 ring-1 ring-line">
             <h2 className="font-semibold">Changer le statut</h2>
-            <form action={majStatutCommande} className="mt-3 space-y-3">
+            <form key={c.majLe} action={majStatutCommande} className="mt-3 space-y-3">
               <input type="hidden" name="id" value={c.id} />
               <label htmlFor="statut" className="sr-only">Statut</label>
               <select id="statut" name="statut" defaultValue={c.statut} className="field">
                 {Object.entries(LIBELLES_STATUT).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
+              {c.livraison.mode === "livraison" && (
+                <>
+                  <label htmlFor="suivi" className="block text-sm font-medium">N° de suivi {boutique.livraison.transporteur} <span className="font-normal text-muted">(si « Expédiée »)</span></label>
+                  <input id="suivi" name="suivi" defaultValue={c.suivi?.numero} placeholder="Numéro de l'étiquette" className="field" autoComplete="off" />
+                </>
+              )}
               <label htmlFor="note" className="sr-only">Note interne</label>
-              <input id="note" name="note" placeholder="Note (ex. n° de suivi Colis Privé)" className="field" />
+              <input id="note" name="note" placeholder="Note interne (facultatif)" className="field" />
+              <label className="flex items-start gap-2 text-sm">
+                <input type="checkbox" name="prevenir" value="1" defaultChecked className="mt-1" />
+                <span>Prévenir le client par e-mail (si « Expédiée » ou « Prête à retirer »)</span>
+              </label>
               <button className="btn-dark w-full">Enregistrer</button>
             </form>
-            <p className="mt-3 text-xs text-muted">Pensez à prévenir le client (e-mail/SMS) quand la commande est expédiée ou prête à retirer.</p>
+            {c.suivi && <p className="mt-3 text-sm">Suivi {c.suivi.transporteur} : <strong>{c.suivi.numero}</strong> <span className="text-muted">({dateFr(c.suivi.expedieLe, true)})</span></p>}
           </section>
           <section className="rounded-2xl bg-white p-5 text-sm ring-1 ring-line">
             <h2 className="font-semibold">Client</h2>

@@ -110,6 +110,8 @@ export type Commande = {
     payeLe?: string;
     erreur?: string;
   };
+  /** Envoi transporteur, renseigné dans l'admin au passage en « Expédiée ». */
+  suivi?: { transporteur: string; numero: string; expedieLe: string };
   /** Rendez-vous de réparation (commande sans article) */
   rdv?: {
     debut: string; // heure de Paris, « AAAA-MM-JJTHH:MM »

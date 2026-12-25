@@ -34,7 +34,7 @@ function tableauLignes(c: Commande) {
     .join("");
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0">${lignes}
 <tr><td colspan="2" style="padding:8px 0;color:#4b5568">Sous-total</td><td style="text-align:right">${prix(c.sousTotal)}</td></tr>
-<tr><td colspan="2" style="padding:8px 0;color:#4b5568">${c.livraison.mode === "retrait" ? "Retrait en boutique" : "Livraison"}</td><td style="text-align:right">${c.fraisLivraison === 0 ? "Offerte" : prix(c.fraisLivraison)}</td></tr>
+<tr><td colspan="2" style="padding:8px 0;color:#4b5568">${c.livraison.mode === "retrait" ? "Retrait en boutique" : "Livraison"}</td><td style="text-align:right">${c.fraisLivraison === 0 ? "Gratuit" : prix(c.fraisLivraison)}</td></tr>
 <tr><td colspan="2" style="padding:8px 0;font-weight:bold;font-size:16px">Total TTC</td><td style="text-align:right;font-weight:bold;font-size:16px">${prix(c.total)}</td></tr></table>`;
 }
 
@@ -56,7 +56,7 @@ ${livraison}
   );
   const text = `Merci ${c.client.prenom}, votre commande ${c.id} est confirmée.
 ${c.lignes.map((l) => `- ${l.nom}${l.variante ? ` (${l.variante})` : ""} x${l.quantite} : ${prix(l.total)}`).join("\n")}
-Livraison : ${c.fraisLivraison === 0 ? "offerte" : prix(c.fraisLivraison)}
+${c.livraison.mode === "retrait" ? "Retrait en boutique" : "Livraison"} : ${c.fraisLivraison === 0 ? "gratuit" : prix(c.fraisLivraison)}
 Total TTC : ${prix(c.total)}
 Suivi : ${lien}`;
 
@@ -75,6 +75,35 @@ Suivi : ${lien}`;
       replyTo: c.client.email,
     });
   }
+}
+
+/** Prévient le client quand sa commande part chez le transporteur ou est prête en boutique. */
+export async function envoyerAvisStatut(c: Commande) {
+  const lien = `${entreprise.siteUrl}/commande/confirmation?commande=${encodeURIComponent(c.id)}&t=${encodeURIComponent(c.token)}`;
+  const adresse = `${entreprise.adresse.rue}, ${entreprise.adresse.codePostal} ${entreprise.adresse.ville}`;
+  let sujet: string, titre: string, corps: string, texte: string;
+  if (c.statut === "expediee") {
+    const s = c.suivi;
+    sujet = `Votre commande ${c.id} est expédiée – GCS Montpellier`;
+    titre = "Commande expédiée";
+    corps = `<h1 style="font-size:22px;margin:0 0 8px">${esc(c.client.prenom)}, votre commande est en route</h1>
+<p>Votre commande <strong>${esc(c.id)}</strong> a été remise à ${esc(s?.transporteur ?? boutique.livraison.transporteur)}.</p>
+${s ? `<p style="background:#f7f5ff;padding:16px;border-radius:12px">Numéro de suivi : <strong style="font-size:18px">${esc(s.numero)}</strong><br><span style="font-size:13px;color:#4b5568">Saisissez-le sur le site du transporteur pour suivre votre colis.</span></p>
+<p><a href="${boutique.livraison.suiviUrl}" style="display:inline-block;background:#d8ff3e;color:#160c33;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Suivre mon colis</a></p>` : ""}
+<p>Livraison à : ${esc([c.livraison.adresse, c.livraison.complement].filter(Boolean).join(" "))}, ${esc(c.livraison.codePostal ?? "")} ${esc(c.livraison.ville ?? "")}.</p>
+<p style="font-size:13px;color:#4b5568">Vérifiez l'état du colis à la réception et signalez-nous tout problème. <a href="${lien}" style="color:#5b2ee6">Voir ma commande</a></p>`;
+    texte = `Votre commande ${c.id} est expédiée.${s ? `\nNuméro de suivi ${s.transporteur} : ${s.numero}\nSuivi : ${boutique.livraison.suiviUrl}` : ""}\nCommande : ${lien}`;
+  } else if (c.statut === "prete_retrait") {
+    sujet = `Votre commande ${c.id} vous attend en boutique – GCS Montpellier`;
+    titre = "Commande prête";
+    corps = `<h1 style="font-size:22px;margin:0 0 8px">${esc(c.client.prenom)}, votre commande est prête</h1>
+<p>Vous pouvez venir retirer la commande <strong>${esc(c.id)}</strong> à la boutique : <strong>${esc(adresse)}</strong>, aux horaires d'ouverture.</p>
+<p>Présentez votre numéro de commande (et une pièce d'identité si on vous la demande).</p>
+<p><a href="${lien}" style="display:inline-block;background:#d8ff3e;color:#160c33;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Voir ma commande</a></p>`;
+    texte = `Votre commande ${c.id} est prête. Retrait : ${adresse}, aux horaires d'ouverture. Commande : ${lien}`;
+  } else return false;
+  await envoyerMail({ to: c.client.email, subject: sujet, html: gabarit(titre, corps), text: texte });
+  return true;
 }
 
 /** Rendez-vous de réparation payé (en entier ou acompte) : e-mail au client et alerte à la boutique. */

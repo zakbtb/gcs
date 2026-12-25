@@ -116,6 +116,9 @@ export const boutique = {
   devise: "EUR",
   livraison: {
     nom: "Livraison à domicile (Colis Privé, suivi)",
+    transporteur: "Colis Privé",
+    // Page officielle où le client saisit son numéro de suivi (pas de lien direct par numéro publié par Colis Privé)
+    suiviUrl: "https://www.colisprive.fr",
     delai: "Expédiée après confirmation, suivi envoyé par e-mail",
     prix: 4.9, // € TTC
     gratuiteDes: null as number | null, // € TTC : livraison offerte à partir de ce montant (null = pas d'offre, choix du 19/12/2026)
