@@ -1,5 +1,6 @@
 import "server-only";
 import Stripe from "stripe";
+import { boutique } from "@/config/entreprise";
 
 /**
  * Paiement :
@@ -43,4 +44,13 @@ export function demoAutorise(): boolean {
  */
 export function reservationPayanteOuverte(): boolean {
   return (stripeActif() && !modeTestStripe()) || demoAutorise();
+}
+
+/**
+ * Panier payé en ligne pour les téléphones et accessoires : en mode test Stripe (pour l'essayer),
+ * en production seulement si boutique.venteProduitsEnLigne vaut true. Sinon : réservation WhatsApp.
+ */
+export function venteProduitsOuverte(): boolean {
+  if (demoAutorise()) return true;
+  return stripeActif() && (modeTestStripe() || boutique.venteProduitsEnLigne);
 }

@@ -138,9 +138,11 @@ export const boutique = {
   garantieReconditionneMois: 6,
   // Avantages GCS offerts avec chaque téléphone, tablette ou montre (liste vide pour ne rien afficher)
   avantagesAppareil: ["Câble de charge"], // choix du 24/12/2026 (le mot « offert » est ajouté par le site)
-  // Paiement par carte sur le site : s'active tout seul dès que les clés Stripe sont dans les variables
-  // d'environnement (le panier et la livraison payée en ligne apparaissent). Sans Stripe : réservation WhatsApp.
-  paiementEnLigne: false,
+  // Vente en ligne des téléphones et accessoires (panier payé par carte). Choix de la direction le 25/12/2026 :
+  // avec les clés Stripe réelles, seuls les réparations et rendez-vous se paient en ligne ; téléphones et accessoires
+  // restent en réservation WhatsApp tant que ce réglage vaut false (à passer à true quand le catalogue est à jour).
+  // En mode test Stripe (clés sk_test_), le panier reste ouvert pour pouvoir l'essayer.
+  venteProduitsEnLigne: false,
   // Numéro WhatsApp (format international sans +) pour les réservations
   whatsapp: "33615987593",
   // Délai des produits commandés sur demande (commande passée avant heureLimite)

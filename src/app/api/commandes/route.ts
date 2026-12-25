@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { creerCommande } from "@/lib/commandes";
-import { demoAutorise, stripeActif } from "@/lib/stripe";
+import { stripeActif, venteProduitsOuverte } from "@/lib/stripe";
 
 const tel = z.string().trim().min(8, "Indiquez un numéro de téléphone valide").max(30).regex(/^[+0-9 ().-]+$/, "Numéro de téléphone invalide");
 
@@ -36,8 +36,8 @@ const schema = z
   });
 
 export async function POST(req: Request) {
-  if (!stripeActif() && !demoAutorise()) {
-    return NextResponse.json({ ok: false, erreur: "Le paiement en ligne n'est pas encore activé. Contactez-nous pour commander." }, { status: 503 });
+  if (!venteProduitsOuverte()) {
+    return NextResponse.json({ ok: false, erreur: "La commande en ligne des téléphones et accessoires n'est pas encore ouverte. Réservez sur WhatsApp ou appelez-nous." }, { status: 503 });
   }
   const r = schema.safeParse(await req.json().catch(() => null));
   if (!r.success) {
