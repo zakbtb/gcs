@@ -24,8 +24,8 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false 
   const [imageIdx, setImageIdx] = useState(0);
   const [ajoute, setAjoute] = useState(false);
   const [mode, setMode] = useState<"retrait" | "livraison">("retrait");
-  // Produits commandés sur demande : réservation sur WhatsApp tant que le paiement en ligne n'est pas activé
-  const reservation = Boolean(produit.surCommande) && !paiementEnLigne;
+  // Réservation sur WhatsApp tant que la vente en ligne des produits n'est pas ouverte (voir venteProduitsOuverte)
+  const reservation = !paiementEnLigne;
 
   const variante = aVariantes
     ? produit.variantes.find((v) => Object.entries(v.options).every(([k, val]) => choix[k] === val))

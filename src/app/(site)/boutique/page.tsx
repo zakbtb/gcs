@@ -9,7 +9,7 @@ import { BanniereHydrogel } from "@/components/hydrogel/BanniereHydrogel";
 import { boutique, hydrogel } from "@/config/entreprise";
 import { getCatalogue } from "@/lib/produits";
 import { meta } from "@/lib/seo";
-import { stripeActif } from "@/lib/stripe";
+import { venteProduitsOuverte } from "@/lib/stripe";
 import { prix, prixCourt } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +23,7 @@ export const metadata = meta({
 export default async function Boutique() {
   const { produits, categories } = await getCatalogue();
   const actifs = produits.filter((p) => p.actif);
-  const paiement = boutique.paiementEnLigne || stripeActif();
+  const paiement = venteProduitsOuverte();
   const appareils = actifs.filter((p) => p.appareil);
   const accessoires = actifs.filter((p) => !p.appareil);
   const catsAppareils = categories.filter((c) => appareils.some((p) => p.categorie === c.id));
