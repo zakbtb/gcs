@@ -10,7 +10,7 @@ import type { Produit } from "./types";
  */
 const FICHIER = "stock-magasin.json";
 
-export type LigneStock = { cle: string; libelle: string; reference?: string; ean?: string; quantite: number };
+export type LigneStock = { cle: string; libelle: string; reference?: string; ean?: string; categorie?: string; quantite: number };
 export type StockMagasin = {
   majLe?: string;
   fichier?: string;
@@ -103,6 +103,7 @@ const COLONNES = {
   reference: ["reference", "ref", "sku", "code article", "code produit", "code", "id"],
   ean: ["ean", "ean13", "gtin", "code barre", "code barres", "codebarre", "upc"],
   libelle: ["nom", "designation", "libelle", "produit", "article", "intitule", "description", "nom du produit"],
+  categorie: ["categorie", "famille", "rayon", "type"],
   quantite: ["quantite", "stock", "qte", "qty", "quantite en stock", "stock actuel", "stock disponible", "en stock", "disponible"],
 };
 
@@ -128,6 +129,7 @@ export function lignesDepuisTableau(tableau: string[][]): { lignes: LigneStock[]
   const iEan = trouverColonne(entetes, COLONNES.ean);
   const iNom = trouverColonne(entetes, COLONNES.libelle);
   const iQte = trouverColonne(entetes, COLONNES.quantite);
+  const iCat = trouverColonne(entetes, COLONNES.categorie);
   const vues = `Colonnes trouvées : ${entetes.filter(Boolean).join(", ")}.`;
   if (iQte < 0) return { lignes: [], erreur: `Aucune colonne de quantité (« Stock », « Quantité »…). ${vues}` };
   if (iNom < 0 && iRef < 0) return { lignes: [], erreur: `Aucune colonne de nom ou de référence. ${vues}` };
@@ -138,6 +140,7 @@ export function lignesDepuisTableau(tableau: string[][]): { lignes: LigneStock[]
     const libelle = (l[iNom] ?? "").trim();
     const reference = iRef >= 0 ? (l[iRef] ?? "").trim() : "";
     const ean = iEan >= 0 ? (l[iEan] ?? "").trim() : "";
+    const categorie = iCat >= 0 ? (l[iCat] ?? "").trim() : "";
     if (!libelle && !reference) continue;
     const q = Number(String(l[iQte] ?? "").replace(/\s/g, "").replace(",", "."));
     const quantite = Number.isFinite(q) ? Math.floor(q) : 0;
@@ -149,7 +152,7 @@ export function lignesDepuisTableau(tableau: string[][]): { lignes: LigneStock[]
     }
     cles.add(cle);
     if (!cle) cle = `ligne ${lignes.length + 1}`;
-    lignes.push({ cle, libelle: libelle || reference, ...(reference ? { reference } : {}), ...(ean ? { ean } : {}), quantite });
+    lignes.push({ cle, libelle: libelle || reference, ...(reference ? { reference } : {}), ...(ean ? { ean } : {}), ...(categorie ? { categorie } : {}), quantite });
   }
   if (!lignes.length) return { lignes, erreur: `Aucun article lu dans le fichier. ${vues}` };
   return { lignes, colonnes: [iRef, iEan, iNom, iQte].filter((i) => i >= 0).map((i) => entetes[i]).join(", ") };
@@ -250,10 +253,38 @@ const TYPES_PIECE: [string, RegExp][] = [
   ["ecran", /\b(ecran|lcd|oled|display)\b/],
 ];
 
+/**
+ * Raison pour laquelle une ligne Tilko ne compte pas comme pièce prête à poser (null si elle compte).
+ * Seules les colonnes nom, catégorie, référence et quantité sont gardées : jamais les prix d'achat de l'export.
+ */
+export function pieceEcartee(ligne: LigneStock): string | null {
+  if (pasUnePiece(ligne)) return null;
+  const n = ` ${normaliser(ligne.libelle)} `;
+  const cat = normaliser(ligne.categorie ?? "");
+  if (/\b(recuperee?s?|demontee?s?)\b/.test(cat) || /\b(demontee?|recuperee?)\b/.test(n)) return "pièce récupérée sur un téléphone";
+  if (/\ba (tester|identifier|verifier)\b/.test(n)) return "à tester ou à identifier";
+  if (/\b(hard oled|spark)\b/.test(n)) return "qualité non proposée (Hard OLED ou SPARK)";
+  if (/\becran\b/.test(n) && /\bbolt\b/.test(n) && !/\b(soft oled|ltps|incell|lcd)\b/.test(n)) return "qualité d'écran non écrite dans le nom";
+  return null;
+}
+
+/** Article qui n'est pas une pièce de réparation (outillage, consommable, accessoire, téléphone). */
+function pasUnePiece(ligne: LigneStock) {
+  const cat = normaliser(ligne.categorie ?? "");
+  return /\b(outillage|consommables?|divers|coques?|cables?|protections?|occasion|accessoires?)\b/.test(cat) || /\b(adhesif|colle|tournevis|spatule|joint)\b/.test(normaliser(ligne.libelle));
+}
+
+/** Un nom qui couvre deux modèles (« iPhone 12/12 Pro », « 12-12 Pro ») : on le lit pour chacun. */
+function variantesModele(n: string): string[] {
+  const m = / iphone (\w+) \1 (pro max|pro|plus|max|mini) /.exec(n);
+  if (!m) return [n];
+  return [n.replace(m[0], ` iphone ${m[1]} `), n.replace(m[0], ` iphone ${m[1]} ${m[2]} `)];
+}
+
 /** Qualité de la pièce, lue dans son nom. Sans précision, une pièce en stock est la qualité standard (Essentiel). */
 function qualitePiece(n: string): "essentiel" | "premium" | "origine" {
   if (/\b(origine|original|oem|service pack)\b/.test(n)) return "origine";
-  if (/\b(soft oled|premium|haute capacite)\b/.test(n)) return "premium";
+  if (/\b(soft oled|oled|premium|haute capacite)\b/.test(n) && !/\bhard oled\b/.test(n)) return "premium";
   return "essentiel";
 }
 const CLES_QUALITE: Record<string, string[]> = {
@@ -273,15 +304,20 @@ export function reconnaitrePieces(lignes: LigneStock[], tarifs: TarifsPourPieces
     .sort((a, b) => b.n.length - a.n.length);
   const resultat: PieceReconnue[] = [];
   for (const ligne of lignes) {
-    const n = ` ${normaliser(ligne.libelle).replace(/\bsamsung /g, "")} `;
-    const type = TYPES_PIECE.find(([, re]) => re.test(n))?.[0];
+    if (pasUnePiece(ligne) || pieceEcartee(ligne)) continue;
+    const nom = ` ${normaliser(ligne.libelle).replace(/\bsamsung /g, "")} `;
+    const type = TYPES_PIECE.find(([, re]) => re.test(nom))?.[0];
     if (!type) continue;
-    const modele = modeles.find((m) => n.includes(` ${m.n} `));
-    if (!modele || modele.prix[type] === undefined) continue;
-    const prix = modele.prix[type];
-    const q = qualitePiece(n);
-    const qualites = prix && typeof prix === "object" ? Object.keys(prix).filter((k) => CLES_QUALITE[q].includes(normaliser(k))) : [""];
-    resultat.push({ ligne, modele: modele.nom, modeleId: modele.id, reparation: type, qualites });
+    const q = qualitePiece(nom);
+    const vus = new Set<string>();
+    for (const n of variantesModele(nom)) {
+      const modele = modeles.find((m) => n.includes(` ${m.n} `));
+      if (!modele || vus.has(modele.id) || modele.prix[type] === undefined) continue;
+      vus.add(modele.id);
+      const prix = modele.prix[type];
+      const qualites = prix && typeof prix === "object" ? Object.keys(prix).filter((k) => CLES_QUALITE[q].includes(normaliser(k))) : [""];
+      resultat.push({ ligne, modele: modele.nom, modeleId: modele.id, reparation: type, qualites });
+    }
   }
   return resultat;
 }
