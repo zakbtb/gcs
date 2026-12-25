@@ -44,6 +44,11 @@ export default function CGV() {
         Les photographies sont aussi fidèles que possible mais n&apos;ont pas de valeur contractuelle. Les offres sont valables dans la limite des stocks disponibles,
         indiqués en temps réel. En cas d&apos;indisponibilité après commande, le Client est informé et remboursé sans délai.
       </p>
+      <p>
+        Certains produits, signalés « commandé pour vous » ou « sur commande » sur leur fiche, ne sont pas en stock à la boutique : le Vendeur les commande auprès de son
+        fournisseur après le paiement. Le délai indiqué sur la fiche est alors indicatif. Si le fournisseur ne peut pas livrer le produit, le Client en est informé
+        et intégralement remboursé, au plus tard 14 jours après cette information, par le même moyen de paiement.
+      </p>
 
       <h2 id="prix">3. Prix</h2>
       <p>
