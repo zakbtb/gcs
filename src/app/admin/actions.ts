@@ -9,6 +9,7 @@ import {
 import { enregistrerProduit, getCatalogue, supprimerProduit } from "@/lib/produits";
 import { changerStatut, LIBELLES_STATUT } from "@/lib/commandes";
 import { marquerLu, supprimerMessage } from "@/lib/messages";
+import { changerJourFerme } from "@/lib/rdv";
 import { enregistrerImport, lierProduit, lignesDepuisTableau, lireCsv, lireXlsx } from "@/lib/stock-magasin";
 import type { OptionProduit, Produit, StatutCommande, Variante } from "@/lib/types";
 
@@ -185,4 +186,14 @@ export async function lierStockTilko(fd: FormData) {
   // "auto" = laisser le site trouver ; "" = ce produit n'est pas en magasin ; sinon la ligne Tilko choisie
   await lierProduit(produitId, cle === "auto" || cle == null ? null : String(cle));
   revalidatePath("/", "layout");
+}
+
+/* ---------------- Rendez-vous : jours fermés ---------------- */
+export async function basculerJourFerme(fd: FormData) {
+  await exigerAdmin();
+  const date = String(fd.get("date") ?? "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+  await changerJourFerme(date, fd.get("ferme") === "1");
+  revalidatePath("/admin/rendez-vous");
+  revalidatePath("/rendez-vous");
 }

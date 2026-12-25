@@ -146,9 +146,14 @@ export const boutique = {
   delaiTexte: "Commandé pour vous, on vous prévient dès réception",
   // Rendez-vous de réparation réservés et payés sur le site (calendrier dans /admin/rendez-vous)
   rendezVous: {
-    // La durée bloquée dépend de la réparation (la plus longue de sa « durée » dans les tarifs) ; heures de début toutes les pasMinutes
-    pasMinutes: 15,
-    dureeDepotMinutes: 30, // réparations de plus de 3 h (désoxydation…) : on bloque seulement le temps du dépôt
+    // Temps bloqué dans le calendrier par réparation (minutes). Proposé le 25/12/2026, à valider par la direction
+    // (« je change un écran en 20 minutes »). Une réparation absente : sa « durée » des tarifs.
+    durees: {
+      ecran: 20, batterie: 15, "connecteur-charge": 20, "camera-arriere": 15, "camera-avant": 20, "lentille-camera": 10,
+      "vitre-arriere": 45, "haut-parleur": 15, "ecouteur-interne": 20, boutons: 30, desoxydation: 15,
+    } as Record<string, number>,
+    pasMinutes: 15, // heures de début proposées toutes les 15 minutes
+    dureeDepotMinutes: 15, // réparations de plus de 3 h sans durée ci-dessus : on bloque seulement le temps du dépôt
     parCreneau: 1, // réparations en même temps (DÉCIDÉ 25/12/2026 : 1 pour l'instant)
     // Acompte en ligne : couvre la pièce sans montrer son prix d'achat = prix affiché moins le forfait de main-d'œuvre,
     // arrondi à la dizaine au-dessus (forfaits du 22/12/2026). DÉCIDÉ par la direction le 25/12/2026.

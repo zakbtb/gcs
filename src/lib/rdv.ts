@@ -43,11 +43,24 @@ function occupe(c: Commande) {
   return true;
 }
 
+/** Jours où la boutique ne prend pas de rendez-vous (fériés, congés), réglés dans /admin/rendez-vous. */
+const FICHIER_FERMES = "jours-fermes.json";
+export async function getJoursFermes(): Promise<string[]> {
+  return (await lireJson<string[]>(FICHIER_FERMES, [])).sort();
+}
+export async function changerJourFerme(date: string, ferme: boolean) {
+  await modifierJson<string[]>(FICHIER_FERMES, [], (liste) => {
+    const i = liste.indexOf(date);
+    if (ferme && i < 0) liste.push(date);
+    if (!ferme && i >= 0) liste.splice(i, 1);
+  });
+}
+
 export type Planning = { jours: JourPlanning[]; occupations: Occupation[] };
 
 /** Jours ouverts des prochaines semaines et heures déjà prises, pour calculer les créneaux libres d'une réparation. */
 export async function getPlanning(): Promise<Planning> {
-  const commandes = await lireJson<Commande[]>(FICHIER, []);
+  const [commandes, fermes] = await Promise.all([lireJson<Commande[]>(FICHIER, []), getJoursFermes()]);
   const occupations: Occupation[] = commandes.filter(occupe).map((c) => {
     const [date, h] = c.rdv!.debut.split("T");
     const debut = minutes(h);
@@ -58,7 +71,7 @@ export async function getPlanning(): Promise<Planning> {
   for (let i = 0; i < cfg.joursAffiches; i++) {
     const date = ajouterJours(aujourdhui, i);
     const plages = (entreprise.horaires.find((x) => x.jour === jourSemaine(date))?.plages ?? []).map(([a, b]) => [minutes(a), minutes(b)] as [number, number]);
-    if (!plages.length) continue;
+    if (!plages.length || fermes.includes(date)) continue;
     const libelle = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
     jours.push({ date, libelle: i === 0 ? `Aujourd'hui, ${libelle}` : i === 1 ? `Demain, ${libelle}` : libelle, plages, debutMin: i === 0 ? maintenant + cfg.delaiMinimumMinutes : 0 });
   }
@@ -92,7 +105,7 @@ export async function prixReparation(modeleId: string, reparationId: string, qua
   const prix = typeof p === "number" ? p : p[q!];
   const pieces = await getPiecesEnStock(tarifs);
   const pieceEnStock = pieces ? (pieces[`${modele.id}|${reparationId}`] ?? []).includes(q ?? "") : undefined;
-  return { modele, rep, qualite: q, prix, pieceEnStock, duree: dureeMinutes(rep.duree, cfg.dureeDepotMinutes) };
+  return { modele, rep, qualite: q, prix, pieceEnStock, duree: cfg.durees[reparationId] ?? dureeMinutes(rep.duree, cfg.dureeDepotMinutes) };
 }
 
 export type DonneesRdv = {

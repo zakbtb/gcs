@@ -6,6 +6,8 @@ import { prix } from "@/lib/format";
 import { montantsRdv } from "@/lib/rdv-format";
 import { entreprise } from "@/config/entreprise";
 import { Coque } from "../Coque";
+import { getJoursFermes } from "@/lib/rdv";
+import { basculerJourFerme } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +25,11 @@ const finRdv = (debut: string, duree = 30) => {
   return `${Math.floor(t / 60)}h${String(t % 60).padStart(2, "0")}`;
 };
 
+/** Paiement commencé il y a moins de 20 minutes (créneau encore gardé). */
+function paiementRecent(iso: string) {
+  return Date.now() - Date.parse(iso) < 20 * 60_000;
+}
+
 /** Calendrier des rendez-vous de réparation réservés sur le site, semaine par semaine. */
 export default async function RendezVous({ searchParams }: { searchParams: Promise<{ semaine?: string }> }) {
   await exigerAdmin();
@@ -36,7 +43,8 @@ export default async function RendezVous({ searchParams }: { searchParams: Promi
   const rdvs = (await getCommandes())
     .filter((c) => c.rdv && c.statut !== "en_attente_paiement" && c.statut !== "paiement_refuse")
     .sort((a, b) => a.rdv!.debut.localeCompare(b.rdv!.debut));
-  const enAttente = (await getCommandes()).filter((c) => c.rdv && c.statut === "en_attente_paiement" && Date.now() - Date.parse(c.creeLe) < 20 * 60_000);
+  const fermes = await getJoursFermes();
+  const enAttente = (await getCommandes()).filter((c) => c.rdv && c.statut === "en_attente_paiement" && paiementRecent(c.creeLe));
 
   return (
     <Coque
@@ -59,7 +67,17 @@ export default async function RendezVous({ searchParams }: { searchParams: Promi
           const duJour = rdvs.filter((c) => c.rdv!.debut.startsWith(d));
           return (
             <section key={d} className={`rounded-2xl bg-white p-4 ring-1 ${d === auj ? "ring-2 ring-brand" : "ring-line"}`}>
-              <h2 className="font-semibold first-letter:uppercase">{d === auj ? "Aujourd'hui · " : ""}{libelleJour(d)}</h2>
+              <div className="flex items-start justify-between gap-2">
+                <h2 className="font-semibold first-letter:uppercase">{d === auj ? "Aujourd'hui · " : ""}{libelleJour(d)}</h2>
+                <form action={basculerJourFerme}>
+                  <input type="hidden" name="date" value={d} />
+                  <input type="hidden" name="ferme" value={fermes.includes(d) ? "0" : "1"} />
+                  <button className={`rounded-full px-2.5 py-1 text-xs font-semibold ${fermes.includes(d) ? "bg-danger-soft text-danger" : "bg-surface text-muted hover:text-ink"}`}>
+                    {fermes.includes(d) ? "Fermé : rouvrir" : "Fermer ce jour"}
+                  </button>
+                </form>
+              </div>
+              {fermes.includes(d) && <p className="mt-1 text-xs text-danger">Aucune réservation en ligne ce jour-là.</p>}
               {duJour.length === 0 ? (
                 <p className="mt-3 text-sm text-muted">Aucun rendez-vous.</p>
               ) : (

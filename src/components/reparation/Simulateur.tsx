@@ -126,7 +126,7 @@ export function Simulateur({
   const demanderRdv = () => {
     if (!modele || !rep) return;
     if (reservationEnLigne) {
-      window.location.href = lienReservation;
+      window.location.assign(lienReservation);
       return;
     }
     const detail: DemandeRdv = { modele: modele.nom, reparation: rep.nom, qualite: qualiteChoisie, prix: prixFinal, enStock: pieceEnStock };

@@ -32,7 +32,7 @@ export default async function RendezVous({ searchParams }: { searchParams: Promi
         const qualites: [string, number][] = typeof p === "number" ? [["", p]] : Object.entries(p);
         for (const [q, prix] of qualites) {
           choix.push({
-            marque: marque.nom, modeleId: m.id, modele: m.nom, reparationId: repId, reparation: rep.nom, duree: dureeMinutes(rep.duree, boutique.rendezVous.dureeDepotMinutes), qualite: q, prix,
+            marque: marque.nom, modeleId: m.id, modele: m.nom, reparationId: repId, reparation: rep.nom, duree: boutique.rendezVous.durees[repId] ?? dureeMinutes(rep.duree, boutique.rendezVous.dureeDepotMinutes), qualite: q, prix,
             acompte: montantAcompte(prix, repId, m.nom),
             ...(pieces ? { enStock: (pieces[`${m.id}|${repId}`] ?? []).includes(q) } : {}),
           });
