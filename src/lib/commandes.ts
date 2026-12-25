@@ -11,7 +11,7 @@ import {
 } from "./produits";
 import { idAleatoire, jeton, lireJson, modifierJson } from "./store";
 import type { Commande, LigneCommande, LignePanier, ModeLivraison, StatutCommande } from "./types";
-import { envoyerConfirmationCommande } from "./emails";
+import { envoyerConfirmationCommande, envoyerConfirmationRdv } from "./emails";
 import { estLigneOffre, evaluerLigneOffre } from "./offre-telephone";
 
 const FICHIER = "commandes.json";
@@ -44,6 +44,8 @@ export async function evaluerPanier(panier: LignePanier[]) {
 
   for (const item of panier) {
     const quantite = Math.max(1, Math.min(99, Math.floor(Number(item.quantite) || 0)));
+    // Rendez-vous de réparation : pas un article du panier, prix fixé à la réservation
+    if (item.produitId.startsWith("rdv-")) continue;
     // Offre avec un téléphone : prix fixé ici ; sans le téléphone dans le panier, la ligne est ignorée (jamais facturée).
     if (estLigneOffre(item.produitId)) {
       const o = evaluerLigneOffre(item, panier, produits);
@@ -193,7 +195,7 @@ export async function confirmerPaiement(id: string, reference: string) {
   });
   if (!c || !aTraiter) return c;
 
-  const ok = await decrementerStocks(c.lignes);
+  const ok = c.rdv ? true : await decrementerStocks(c.lignes); // rendez-vous : aucun article à décompter
   if (!ok) {
     await majCommande(id, (x) => {
       x.historique.push({
@@ -204,7 +206,7 @@ export async function confirmerPaiement(id: string, reference: string) {
     });
   }
   try {
-    await envoyerConfirmationCommande(c);
+    await (c.rdv ? envoyerConfirmationRdv(c) : envoyerConfirmationCommande(c));
     await majCommande(id, (x) => {
       x.emailEnvoye = true;
     });

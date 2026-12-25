@@ -1,12 +1,15 @@
 import "server-only";
 import { lireJson, modifierJson } from "./store";
+import { appliquerStockMagasin, retirerDuMagasin } from "./stock-magasin";
 import type { Catalogue, Produit, Variante } from "./types";
 
 const FICHIER = "produits.json";
 const VIDE: Catalogue = { categories: [], produits: [] };
 
+/** Catalogue avec, pour chaque produit trouvé dans l'export Tilko, sa quantité en magasin. */
 export async function getCatalogue(): Promise<Catalogue> {
-  return lireJson<Catalogue>(FICHIER, VIDE);
+  const cat = await lireJson<Catalogue>(FICHIER, VIDE);
+  return { ...cat, produits: await appliquerStockMagasin(cat.produits) };
 }
 
 export async function getProduitsActifs(): Promise<Produit[]> {
@@ -65,7 +68,8 @@ export async function supprimerProduit(id: string) {
 export async function decrementerStocks(
   lignes: { produitId: string; varianteId?: string; quantite: number }[],
 ): Promise<boolean> {
-  return modifierJson<Catalogue, boolean>(FICHIER, VIDE, (cat) => {
+  const magasin = new Map((await getCatalogue()).produits.filter((p) => (p.enMagasin ?? 0) > 0).map((p) => [p.id, p]));
+  const ok = await modifierJson<Catalogue, boolean>(FICHIER, VIDE, (cat) => {
     const stockees = lignes.filter((l) => !l.produitId.startsWith("offre-")); // offre avec un téléphone : pas de stock en ligne
     for (const l of stockees) {
       const p = cat.produits.find((x) => x.id === l.produitId);
@@ -83,4 +87,10 @@ export async function decrementerStocks(
     }
     return true;
   });
+  if (ok) {
+    await retirerDuMagasin(
+      lignes.filter((l) => magasin.has(l.produitId)).map((l) => ({ produit: magasin.get(l.produitId)!, quantite: l.quantite })),
+    );
+  }
+  return ok;
 }

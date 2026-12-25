@@ -10,6 +10,8 @@ import { enregistrerProduit, getCatalogue, supprimerProduit } from "@/lib/produi
 import { changerStatut, LIBELLES_STATUT, noterHistorique } from "@/lib/commandes";
 import { envoyerAvisStatut } from "@/lib/emails";
 import { marquerLu, supprimerMessage } from "@/lib/messages";
+import { changerJourFerme } from "@/lib/rdv";
+import { enregistrerImport, lierProduit, lignesDepuisTableau, lireCsv, lireXlsx } from "@/lib/stock-magasin";
 import type { OptionProduit, Produit, StatutCommande, Variante } from "@/lib/types";
 
 /* ---------------- Connexion ---------------- */
@@ -158,4 +160,49 @@ export async function effacerMessage(fd: FormData) {
   await exigerAdmin();
   await supprimerMessage(String(fd.get("id")));
   revalidatePath("/admin/messages");
+}
+
+/* ---------------- Stock magasin (export Tilko) ---------------- */
+export async function importerStockTilko(_: unknown, fd: FormData): Promise<{ erreur?: string; ok?: string }> {
+  await exigerAdmin();
+  const fichier = fd.get("fichier");
+  if (!(fichier instanceof File) || fichier.size === 0) return { erreur: "Choisissez le fichier exporté depuis Tilko." };
+  if (fichier.size > 10 * 1024 * 1024) return { erreur: "Fichier trop lourd (10 Mo maximum)." };
+  const octets = Buffer.from(await fichier.arrayBuffer());
+  let tableau: string[][];
+  try {
+    const excel = octets.subarray(0, 2).toString("latin1") === "PK";
+    if (!excel && /\.xls$/i.test(fichier.name)) return { erreur: "Ancien format Excel (.xls) : enregistrez-le en .xlsx ou en CSV, puis réessayez." };
+    tableau = excel ? lireXlsx(octets) : lireCsv(octets.toString("utf8"));
+  } catch (e) {
+    return { erreur: (e as Error).message || "Fichier illisible." };
+  }
+  const { lignes, erreur, colonnes } = lignesDepuisTableau(tableau);
+  if (erreur) return { erreur };
+  await enregistrerImport(lignes, fichier.name);
+  revalidatePath("/", "layout");
+  const enStock = lignes.filter((l) => l.quantite > 0).length;
+  return { ok: `${lignes.length} articles lus (${enStock} en stock). Colonnes utilisées : ${colonnes}.` };
+}
+
+export async function lierStockTilko(fd: FormData) {
+  await exigerAdmin();
+  let produitId = String(fd.get("produitId") ?? "");
+  const nom = String(fd.get("produitNom") ?? "").trim();
+  if (!produitId && nom) produitId = (await getCatalogue()).produits.find((p) => p.nom === nom)?.id ?? "";
+  const cle = fd.get("cle");
+  if (!produitId) return;
+  // "auto" = laisser le site trouver ; "" = ce produit n'est pas en magasin ; sinon la ligne Tilko choisie
+  await lierProduit(produitId, cle === "auto" || cle == null ? null : String(cle));
+  revalidatePath("/", "layout");
+}
+
+/* ---------------- Rendez-vous : jours fermés ---------------- */
+export async function basculerJourFerme(fd: FormData) {
+  await exigerAdmin();
+  const date = String(fd.get("date") ?? "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+  await changerJourFerme(date, fd.get("ferme") === "1");
+  revalidatePath("/admin/rendez-vous");
+  revalidatePath("/rendez-vous");
 }

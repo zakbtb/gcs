@@ -30,6 +30,8 @@ export type Produit = {
   misEnAvant?: boolean;
   /** Produit commandé chez le fournisseur après la vente (dropshipping) : pas de stock affiché. */
   surCommande?: boolean;
+  /** Quantité en boutique d'après le dernier export Tilko (calculée à la lecture, jamais enregistrée dans produits.json). */
+  enMagasin?: number;
   /** Garantie commerciale GCS de cet appareil (mois), si elle diffère de la garantie par défaut (ex. 12 quand le fournisseur garantit 1 an). */
   garantieMois?: number;
   /** Téléphones et tablettes reconditionnés ou d'occasion. */
@@ -110,6 +112,20 @@ export type Commande = {
   };
   /** Envoi transporteur, renseigné dans l'admin au passage en « Expédiée ». */
   suivi?: { transporteur: string; numero: string; expedieLe: string };
+  /** Rendez-vous de réparation (commande sans article) */
+  rdv?: {
+    debut: string; // heure de Paris, « AAAA-MM-JJTHH:MM »
+    dureeMinutes?: number; // temps bloqué dans le calendrier
+    modele: string;
+    modeleId: string;
+    reparation: string;
+    reparationId: string;
+    qualite?: string;
+    pieceEnStock?: boolean;
+    mode: "total" | "acompte";
+  };
+  /** Montant payé en ligne s'il diffère du total (acompte) ; le reste se paie en boutique. */
+  aPayerEnLigne?: number;
   stockDecremente?: boolean;
   emailEnvoye?: boolean;
   historique: { date: string; statut: StatutCommande; note?: string }[];

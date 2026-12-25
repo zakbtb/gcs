@@ -9,6 +9,7 @@ import { getCommandeClient } from "@/lib/commandes";
 import { demoAutorise, modeTestStripe, stripeActif } from "@/lib/stripe";
 import { meta } from "@/lib/seo";
 import { prix } from "@/lib/format";
+import { dateRdv, montantsRdv } from "@/lib/rdv-format";
 
 export const dynamic = "force-dynamic";
 export const metadata = meta({ titre: "Paiement sécurisé", description: "Paiement de votre commande.", chemin: "/commande/paiement", indexer: false });
@@ -21,13 +22,15 @@ export default async function Paiement({ searchParams }: { searchParams: Promise
   if (c.statut !== "en_attente_paiement") redirect(`/commande/confirmation?${lien}`);
 
   const stripe = stripeActif();
+  const { enLigne, enBoutique } = montantsRdv(c);
   return (
     <section className="container-x py-10 sm:py-14">
       <Etapes actuelle={3} />
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start">
         <div className="rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8">
           <h1 className="flex items-center gap-3 text-2xl font-semibold sm:text-3xl"><Lock className="size-6 text-success" aria-hidden /> Paiement sécurisé</h1>
-          <p className="mt-2 text-muted">Commande <strong className="text-ink">{c.id}</strong> · Montant à régler : <strong className="text-ink">{prix(c.total)}</strong></p>
+          <p className="mt-2 text-muted">{c.rdv ? "Rendez-vous" : "Commande"} <strong className="text-ink">{c.id}</strong> · {c.aPayerEnLigne != null ? "Acompte à régler" : "Montant à régler"} : <strong className="text-ink">{prix(enLigne)}</strong></p>
+          {c.rdv && <p className="mt-1 text-sm text-muted">Réparation le <strong className="text-ink">{dateRdv(c.rdv.debut)}</strong>{enBoutique > 0 && <> · reste {prix(enBoutique)} à payer à la boutique</>}.</p>}
           {c.paiement.erreur && (
             <p role="alert" className="mt-4 rounded-2xl border border-danger/30 bg-danger-soft p-4 text-sm font-medium text-danger">
               Tentative précédente refusée : {c.paiement.erreur} Vous pouvez réessayer avec une autre carte.
@@ -44,13 +47,13 @@ export default async function Paiement({ searchParams }: { searchParams: Promise
                 <PaiementStripe
                   commande={c.id}
                   token={c.token}
-                  total={c.total}
+                  total={enLigne}
                   email={c.client.email}
                   cle={process.env.STRIPE_PUBLISHABLE_KEY!}
                 />
               </>
             ) : demoAutorise() ? (
-              <PaiementDemo commande={c.id} token={c.token} total={c.total} />
+              <PaiementDemo commande={c.id} token={c.token} total={enLigne} />
             ) : (
               <p className="rounded-2xl bg-danger-soft p-4 text-danger">Le paiement en ligne n&apos;est pas encore activé. <Link href="/contact" className="underline">Contactez-nous</Link>.</p>
             )}

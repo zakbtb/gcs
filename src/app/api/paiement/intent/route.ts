@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   if (problemes.length > 0) return NextResponse.json({ ok: false, erreur: "rupture", problemes }, { status: 409 });
 
   const stripe = getStripe();
-  const montant = centimes(c.total);
+  const montant = centimes(c.aPayerEnLigne ?? c.total); // acompte d'un rendez-vous, sinon le total
   try {
     if (c.paiement.reference?.startsWith("pi_")) {
       const pi = await stripe.paymentIntents.retrieve(c.paiement.reference);
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
         currency: "eur",
         automatic_payment_methods: { enabled: true },
         receipt_email: c.client.email,
-        description: `Commande ${c.id} – GCS Montpellier`,
+        description: c.rdv ? `${c.aPayerEnLigne != null ? "Acompte" : "Réparation"} ${c.id} – GCS Montpellier` : `Commande ${c.id} – GCS Montpellier`,
         metadata: { commande: c.id },
       },
       { idempotencyKey: `pi-${c.id}-${montant}` },

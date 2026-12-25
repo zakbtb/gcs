@@ -11,6 +11,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Export du stock Tilko déposé dans /admin/stock (CSV ou Excel) : jusqu'à 10 Mo
+  experimental: { serverActions: { bodySizeLimit: "11mb" } },
   // Embarque les fichiers data/*.json (produits, tarifs) avec les fonctions serveur sur Vercel
   outputFileTracingIncludes: { "/**": ["./data/*.json"] },
   // Page cachée de l'équipe : générateur de posts + charte GCS (non indexée par Google)
