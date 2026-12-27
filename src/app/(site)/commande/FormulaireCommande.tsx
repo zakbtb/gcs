@@ -27,7 +27,24 @@ export function FormulaireCommande({ livraison, retrait, adresseBoutique }: Prop
     if (pret && articles.length === 0) router.replace("/panier");
   }, [pret, articles.length, router]);
 
-  const sousTotal = Math.round(articles.reduce((s, a) => s + a.prix * a.quantite, 0) * 100) / 100;
+  // Remises calculées par le serveur (offre coques) : le total affiché est celui qui sera payé
+  const [remises, setRemises] = useState<{ produitId: string; nom: string; total: number }[]>([]);
+  useEffect(() => {
+    if (!pret || articles.length === 0) return;
+    const ctrl = new AbortController();
+    fetch("/api/panier", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ panier: articles.map(({ produitId, varianteId, quantite }) => ({ produitId, varianteId, quantite })) }),
+      signal: ctrl.signal,
+    })
+      .then((r) => r.json())
+      .then((j) => j.ok && setRemises((j.lignes as { produitId: string; nom: string; total: number }[]).filter((l) => l.produitId.startsWith("remise-"))))
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, [articles, pret]);
+  const totalRemises = remises.reduce((s, r) => s + r.total, 0);
+  const sousTotal = Math.round((articles.reduce((s, a) => s + a.prix * a.quantite, 0) + totalRemises) * 100) / 100;
   const frais = mode === "retrait" ? 0 : livraison.gratuiteDes != null && sousTotal >= livraison.gratuiteDes ? 0 : livraison.prix;
   const total = Math.round((sousTotal + frais) * 100) / 100;
 
@@ -193,6 +210,9 @@ export function FormulaireCommande({ livraison, retrait, adresseBoutique }: Prop
           ))}
         </ul>
         <dl className="mt-5 space-y-2 border-t border-line pt-4 text-[0.95rem]">
+          {remises.map((r) => (
+            <div key={r.produitId} className="flex justify-between gap-4 text-success"><dt>{r.nom}</dt><dd>−{prix(-r.total)}</dd></div>
+          ))}
           <div className="flex justify-between"><dt className="text-muted">Sous-total</dt><dd>{prix(sousTotal)}</dd></div>
           <div className="flex justify-between"><dt className="text-muted">{mode === "retrait" ? "Retrait en boutique" : "Livraison"}</dt><dd>{frais === 0 ? "Gratuit" : prix(frais)}</dd></div>
           <div className="flex justify-between border-t border-line pt-3 text-lg font-semibold"><dt>Total TTC</dt><dd className="font-display text-2xl font-bold">{prix(total)}</dd></div>

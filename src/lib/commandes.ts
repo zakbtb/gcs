@@ -1,5 +1,5 @@
 import "server-only";
-import { boutique } from "@/config/entreprise";
+import { boutique, offreCoques } from "@/config/entreprise";
 import { arrondi } from "./format";
 import {
   decrementerStocks,
@@ -10,7 +10,7 @@ import {
   stockDisponible,
 } from "./produits";
 import { idAleatoire, jeton, lireJson, modifierJson } from "./store";
-import type { Commande, LigneCommande, LignePanier, ModeLivraison, StatutCommande } from "./types";
+import type { Commande, LigneCommande, LignePanier, ModeLivraison, Produit, StatutCommande } from "./types";
 import { envoyerConfirmationCommande, envoyerConfirmationRdv } from "./emails";
 import { estLigneOffre, evaluerLigneOffre } from "./offre-telephone";
 import { estLigneHydrogel, evaluerLigneHydrogel, STOCK_HYDROGEL } from "./hydrogel-panier";
@@ -47,6 +47,8 @@ export async function evaluerPanier(panier: LignePanier[]) {
     const quantite = Math.max(1, Math.min(99, Math.floor(Number(item.quantite) || 0)));
     // Rendez-vous de réparation : pas un article du panier, prix fixé à la réservation
     if (item.produitId.startsWith("rdv-")) continue;
+    // Remise calculée plus bas (offre coques) : jamais reprise du navigateur
+    if (item.produitId.startsWith("remise-")) continue;
     // Offre avec un téléphone : prix fixé ici ; sans le téléphone dans le panier, la ligne est ignorée (jamais facturée).
     if (estLigneOffre(item.produitId)) {
       const o = evaluerLigneOffre(item, panier, produits);
@@ -106,6 +108,8 @@ export async function evaluerPanier(panier: LignePanier[]) {
       total: arrondi(pu * quantite),
     });
   }
+  const remise = remiseCoques(lignes, produits);
+  if (remise) lignes.push(remise);
   const sousTotal = arrondi(lignes.reduce((s, l) => s + l.total, 0));
   return { lignes, problemes, sousTotal };
 }
@@ -239,4 +243,24 @@ export async function signalerPaiementRefuse(id: string, erreur: string) {
     c.paiement.erreur = erreur;
     c.historique.push({ date: new Date().toISOString(), statut: "en_attente_paiement", note: `Paiement refusé : ${erreur}` });
   });
+}
+
+/** Offre « 2 coques pour 14,90 € » : les coques éligibles sont groupées par 2 (les plus chères ensemble, au mieux pour le client). */
+export function remiseCoques(lignes: LigneCommande[], produits: Produit[]): LigneCommande | null {
+  if (!offreCoques.actif) return null;
+  const prixUnites: number[] = [];
+  for (const l of lignes) {
+    const p = produits.find((x) => x.id === l.produitId);
+    if (!p || p.categorie !== "coques" || !p.compatibilite.some((m) => offreCoques.modeles.test(m))) continue;
+    for (let i = 0; i < l.quantite; i++) prixUnites.push(l.prixUnitaire);
+  }
+  prixUnites.sort((a, b) => b - a);
+  let remise = 0;
+  for (let i = 0; i + offreCoques.taille <= prixUnites.length; i += offreCoques.taille) {
+    const lot = prixUnites.slice(i, i + offreCoques.taille).reduce((s, x) => s + x, 0);
+    remise += Math.max(0, lot - offreCoques.prixLot);
+  }
+  remise = arrondi(remise);
+  if (remise <= 0) return null;
+  return { produitId: "remise-coques", nom: offreCoques.libelle, prixUnitaire: -remise, quantite: 1, total: -remise };
 }

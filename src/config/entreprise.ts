@@ -294,6 +294,16 @@ export const offreTelephone = {
   ] as { modeles: RegExp; prix: number }[],
 };
 
+// Offre « 2 coques pour 14,90 € » sur les coques iPhone 14 à 18 (prix du 22/12/2026, décidé par la direction).
+// Calculée côté serveur dans le panier et au paiement (ligne « remise-coques »).
+export const offreCoques = {
+  actif: true,
+  modeles: /iPhone 1[4-8]/,
+  taille: 2,
+  prixLot: 14.9,
+  libelle: "Offre 2 coques iPhone 14 à 18 pour 14,90 €",
+};
+
 /* ============================================================================
  *  PRIX AFFICHÉS EN VITRINE (donnés par GCS, novembre 2026)
  *  Mettre null pour masquer un prix.

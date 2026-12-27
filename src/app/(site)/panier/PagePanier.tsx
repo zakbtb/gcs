@@ -8,6 +8,7 @@ import { prix, prixCourt } from "@/lib/format";
 
 type Evaluation = {
   sousTotal: number;
+  lignes?: { produitId: string; nom: string; total: number }[];
   fraisLivraison: number;
   fraisRetrait: number;
   problemes: { produitId: string; varianteId?: string; nom: string; disponible: number }[];
@@ -183,6 +184,9 @@ export function PagePanier({ seuilGratuit }: { seuilGratuit: number | null }) {
       <aside className="rounded-3xl bg-white p-6 ring-1 ring-line lg:sticky lg:top-24" aria-label="Récapitulatif">
         <h2 className="text-xl font-semibold">Récapitulatif</h2>
         <dl className="mt-5 space-y-3 text-[0.95rem]">
+          {evaluation?.lignes?.filter((l) => l.produitId.startsWith("remise-")).map((l) => (
+            <div key={l.produitId} className="flex justify-between gap-4 text-success"><dt className="flex items-center gap-1.5"><Gift className="size-4 shrink-0" aria-hidden />{l.nom}</dt><dd className="font-semibold">−{prix(-l.total)}</dd></div>
+          ))}
           <div className="flex justify-between"><dt className="text-muted">Sous-total</dt><dd className="font-semibold">{prix(sousTotal)}</dd></div>
           <div className="flex justify-between gap-4">
             <dt className="text-muted">Livraison à domicile</dt>
