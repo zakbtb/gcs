@@ -15,8 +15,8 @@ import { prix, prixCourt } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata = meta({
-  titre: "iPhone reconditionnés, accessoires et hydrogel",
-  description: `iPhone et iPad reconditionnés garantis ${boutique.garantieReconditionneMois} mois, chargeurs, câbles, écouteurs et film hydrogel dès ${prixCourt(hydrogel.types[0].prix)}. Retrait gratuit à Montpellier ou livraison.`,
+  titre: "Téléphones d'occasion, accessoires et hydrogel",
+  description: `Téléphones d'occasion garantis ${boutique.garantieReconditionneMois} mois, chargeurs, câbles, écouteurs et film hydrogel dès ${prixCourt(hydrogel.types[0].prix)}. Retrait gratuit à Montpellier ou livraison.`,
   chemin: "/boutique",
 });
 
@@ -38,7 +38,7 @@ export default async function Boutique() {
   const nomCat = Object.fromEntries(categories.map((c) => [c.id, c.nom]));
   const rayons = [
     { href: "#hydrogel", nom: "Protection hydrogel", nb: 0 },
-    ...(appareils.length > 0 ? [{ href: "/telephones-reconditionnes", nom: "Téléphones & tablettes", nb: appareils.length }] : []),
+    ...(appareils.length > 0 ? [{ href: "/telephones-reconditionnes", nom: "Téléphones", nb: appareils.length }] : []),
     ...catsAccessoires.map((c) => ({
       href: `/boutique?acc-categorie=${c.id}#accessoires`,
       nom: c.nom,
@@ -115,7 +115,7 @@ export default async function Boutique() {
           <div className="container-x">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 id="t-telephones" className="text-2xl font-semibold sm:text-3xl">Téléphones & tablettes</h2>
+                <h2 id="t-telephones" className="text-2xl font-semibold sm:text-3xl">Téléphones d&apos;occasion</h2>
                 <p className="mt-2 text-muted">
                   Garantie {boutique.garantieReconditionneMois} mois · {boutique.avantagesAppareil.join(" + ").toLowerCase()} {boutique.avantagesAppareil.length > 1 ? "offerts" : "offert"} avec chaque téléphone.
                 </p>
@@ -131,7 +131,7 @@ export default async function Boutique() {
             </ul>
             <div className="mt-8 flex justify-center">
               <Link href="/telephones-reconditionnes" className="btn-dark">
-                Voir les {appareils.length} téléphones et tablettes <ArrowRight className="size-5" aria-hidden />
+                Voir les {appareils.length} téléphones <ArrowRight className="size-5" aria-hidden />
               </Link>
             </div>
           </div>

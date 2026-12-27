@@ -25,9 +25,9 @@ import { horairesSemaine, plagesTexte } from "@/lib/horaires";
 export const dynamic = "force-dynamic";
 
 export const metadata = meta({
-  titre: "Réparation de téléphone et iPhone reconditionnés",
+  titre: "Réparation de téléphone et téléphones d'occasion",
   description:
-    "GCS à Montpellier : réparation de smartphones, consoles et PC dès 30 min, diagnostic gratuit, accessoires, iPhone reconditionnés et services du quotidien.",
+    "GCS à Montpellier : réparation de smartphones, consoles et PC dès 30 min, diagnostic gratuit, accessoires, téléphones d'occasion et services du quotidien.",
   chemin: "/",
 });
 

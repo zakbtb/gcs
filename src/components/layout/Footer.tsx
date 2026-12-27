@@ -19,7 +19,7 @@ const colonnes = [
     titre: "Boutique",
     liens: [
       { href: "/boutique", nom: "Toute la boutique" },
-      { href: "/telephones-reconditionnes", nom: "iPhone reconditionnés" },
+      { href: "/telephones-reconditionnes", nom: "Téléphones d'occasion" },
       { href: "/boutique/protection-hydrogel", nom: "Protection hydrogel" },
       { href: "/boutique#accessoires", nom: "Accessoires" },
     ],

@@ -6,19 +6,21 @@ import { CatalogueAppareils } from "@/components/boutique/CatalogueAppareils";
 import { getCatalogue } from "@/lib/produits";
 import { meta } from "@/lib/seo";
 import { prixCourt } from "@/lib/format";
+import { famillesPresentes } from "@/lib/familles-telephones";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = meta({
-  titre: `iPhone reconditionnés garantis ${boutique.garantieReconditionneMois} mois`,
+  titre: `Téléphones d'occasion garantis ${boutique.garantieReconditionneMois} mois`,
   description:
-    `iPhone et iPad reconditionnés testés et garantis ${boutique.garantieReconditionneMois} mois. Retrait gratuit à la boutique GCS de Montpellier ou livraison.`,
+    `iPhone, Samsung et Google Pixel d'occasion, testés et garantis ${boutique.garantieReconditionneMois} mois. Retrait gratuit à la boutique GCS de Montpellier ou livraison.`,
   chemin: "/telephones-reconditionnes",
 });
 
 const ETATS = [
   { t: "Reconditionné", d: "Testé et remis en état par un professionnel. Le grade indique l'aspect." },
   { t: "Fonctionnel", d: "Occasion testée, toutes les fonctions vérifiées. L'aspect dépend du grade (A, B ou C)." },
+  { t: "Occasion", d: "Testé par l'atelier GCS avant la vente. La couleur et l'aspect dépendent de l'arrivage : vous voyez le téléphone avant de payer." },
   { t: "Neuf", d: "Jamais utilisé, dans sa boîte d'origine." },
 ];
 const GRADES = [
@@ -32,14 +34,15 @@ export default async function TelephonesReconditionnes() {
   const { produits, categories } = await getCatalogue();
   const appareils = produits.filter((p) => p.actif && p.appareil);
   const cats = categories.filter((c) => appareils.some((p) => p.categorie === c.id));
+  const marques = famillesPresentes(appareils).map((f) => f.nom).join(", ").replace(/, ([^,]*)$/, " et $1");
   const min = appareils.length ? Math.min(...appareils.map((p) => p.prix)) : 0;
   return (
     <>
       <HeroPage
-        ariane={[{ nom: "Accueil", href: "/" }, { nom: "Téléphones reconditionnés" }]}
-        surtitre="Téléphones reconditionnés"
-        titre={<>iPhone reconditionnés{min ? <> dès <span className="text-cyan">{prixCourt(min)}</span></> : null}</>}
-        texte={`Des iPhone et iPad testés et garantis ${boutique.garantieReconditionneMois} mois, à prix juste, avec ${boutique.avantagesAppareil.join(" et ").toLowerCase()} ${boutique.avantagesAppareil.length > 1 ? "offerts" : "offert"}. Réservez sur WhatsApp ou par téléphone, puis récupérez-le en boutique à Montpellier ou faites-vous livrer.`}
+        ariane={[{ nom: "Accueil", href: "/" }, { nom: "Téléphones d'occasion" }]}
+        surtitre="Téléphones d'occasion"
+        titre={<>Téléphones d&apos;occasion{min ? <> dès <span className="text-cyan">{prixCourt(min)}</span></> : null}</>}
+        texte={`${marques ? `${marques} testés` : "Des téléphones testés"} et garantis ${boutique.garantieReconditionneMois} mois, à prix juste, avec ${boutique.avantagesAppareil.join(" et ").toLowerCase()} ${boutique.avantagesAppareil.length > 1 ? "offerts" : "offert"}. Réservez sur WhatsApp ou par téléphone, puis récupérez-le en boutique à Montpellier ou faites-vous livrer.`}
       >
         <ul className="mt-10 hidden max-w-4xl grid-cols-2 gap-3 text-sm sm:grid lg:grid-cols-4">
           {[

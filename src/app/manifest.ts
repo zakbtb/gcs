@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${entreprise.nomCommercial} – ${entreprise.nomComplet}`,
     short_name: entreprise.nomCommercial,
-    description: "Réparation de téléphones, accessoires et iPhone reconditionnés à Montpellier.",
+    description: "Réparation de téléphones, accessoires et téléphones d'occasion à Montpellier.",
     start_url: "/",
     display: "standalone",
     lang: "fr",
