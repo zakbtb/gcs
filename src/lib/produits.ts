@@ -94,3 +94,11 @@ export async function decrementerStocks(
   }
   return ok;
 }
+
+/** Retire une fiche du site (actif: false), sans la supprimer : réversible dans l'admin. */
+export async function desactiverProduit(id: string) {
+  await modifierJson<Catalogue>(FICHIER, VIDE, (cat) => {
+    const p = cat.produits.find((x) => x.id === id);
+    if (p) p.actif = false;
+  });
+}

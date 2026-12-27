@@ -26,7 +26,8 @@ export const LIBELLES_STATUT: Record<StatutCommande, string> = {
   livree: "Livrée / retirée",
   annulee: "Annulée",
   paiement_refuse: "Paiement refusé",
-  reservee: "Réservé, à payer en boutique",
+  reservee: "Réservé, non payé",
+  lien_envoye: "Lien de paiement envoyé",
 };
 
 export function fraisLivraison(mode: ModeLivraison, sousTotal: number): number {
@@ -120,7 +121,7 @@ export type DonneesCommande = {
   livraison: Commande["livraison"];
   note?: string;
   panier: LignePanier[];
-  fournisseur: "stripe" | "demo";
+  fournisseur: "stripe" | "demo" | "boutique";
 };
 
 export async function creerCommande(d: DonneesCommande) {
@@ -131,12 +132,13 @@ export async function creerCommande(d: DonneesCommande) {
   const frais = fraisLivraison(d.livraison.mode, sousTotal);
   const maintenant = new Date();
   const ymd = maintenant.toISOString().slice(2, 10).replace(/-/g, "");
+  const statutInitial = d.fournisseur === "boutique" ? ("reservee" as const) : ("en_attente_paiement" as const); // réservation d'articles sans paiement
   const commande: Commande = {
     id: `GCS-${ymd}-${idAleatoire(4)}`,
     token: jeton(),
     creeLe: maintenant.toISOString(),
     majLe: maintenant.toISOString(),
-    statut: "en_attente_paiement",
+    statut: statutInitial,
     client: d.client,
     livraison: d.livraison,
     note: d.note,
@@ -145,7 +147,7 @@ export async function creerCommande(d: DonneesCommande) {
     fraisLivraison: frais,
     total: arrondi(sousTotal + frais),
     paiement: { fournisseur: d.fournisseur },
-    historique: [{ date: maintenant.toISOString(), statut: "en_attente_paiement" }],
+    historique: [{ date: maintenant.toISOString(), statut: statutInitial }],
   };
   await modifierJson<Commande[]>(FICHIER, [], (liste) => {
     liste.push(commande);

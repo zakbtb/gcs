@@ -146,6 +146,10 @@ export const boutique = {
   // « Paiement en ligne : bientôt disponible » sur les produits, et rendez-vous réservés sans payer (réglés en boutique).
   // Passer à false pour tout remettre comme avant.
   paiementEnLigneSuspendu: true,
+  // Pendant ce temps, les articles se RÉSERVENT (direction, 27/12/2026) : plusieurs clients peuvent réserver le même article ;
+  // la direction envoie un lien de paiement chacun son tour, le premier qui paie l'a, les autres reçoivent un mail d'excuse.
+  // Délai laissé à un client pour payer avant de passer au suivant (heures), affiché dans l'admin.
+  delaiPaiementReservationHeures: 24,
   // Numéro WhatsApp (format international sans +) pour les réservations
   whatsapp: "33615987593",
   // Délai des produits commandés sur demande (commande passée avant heureLimite)

@@ -9,7 +9,7 @@ import { getCatalogue, getProduit, stockTotal } from "@/lib/produits";
 import { arianeJsonLd, meta } from "@/lib/seo";
 import { prix, prixCourt } from "@/lib/format";
 import { accessoiresCompatibles } from "@/lib/compatibles";
-import { paiementSuspendu, venteProduitsOuverte } from "@/lib/stripe";
+import { panierOuvert, paiementSuspendu, venteProduitsOuverte } from "@/lib/stripe";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 
@@ -94,7 +94,7 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
       </div>
 
       <section className="container-x pb-16">
-        <AchatProduit produit={produit} livraisonTexte={livraisonTexte} paiementEnLigne={venteProduitsOuverte()} paiementBientot={paiementSuspendu()} />
+        <AchatProduit produit={produit} livraisonTexte={livraisonTexte} paiementEnLigne={panierOuvert()} paiementBientot={paiementSuspendu()} />
       </section>
 
       <section className="bg-white py-16" aria-labelledby="t-details">

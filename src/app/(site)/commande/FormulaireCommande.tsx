@@ -11,9 +11,11 @@ type Props = {
   livraison: { nom: string; delai: string; prix: number; gratuiteDes: number | null };
   retrait: { nom: string; delai: string };
   adresseBoutique: string;
+  /** Paiement en ligne suspendu : la commande devient une réservation sans paiement. */
+  reservation?: boolean;
 };
 
-export function FormulaireCommande({ livraison, retrait, adresseBoutique }: Props) {
+export function FormulaireCommande({ livraison, retrait, adresseBoutique, reservation = false }: Props) {
   const { articles, pret } = usePanier();
   const router = useRouter();
   const base = useId();
@@ -84,6 +86,10 @@ export function FormulaireCommande({ livraison, retrait, adresseBoutique }: Prop
         }),
       });
       const json = await res.json();
+      if (json.ok && json.reservation) {
+        router.push(`/commande/confirmation?commande=${encodeURIComponent(json.id)}&t=${encodeURIComponent(json.token)}`);
+        return;
+      }
       if (json.ok) {
         router.push(`/commande/paiement?commande=${encodeURIComponent(json.id)}&t=${encodeURIComponent(json.token)}`);
         return;
@@ -231,9 +237,15 @@ export function FormulaireCommande({ livraison, retrait, adresseBoutique }: Prop
 
         <button type="submit" disabled={envoi} className="btn-accent mt-5 w-full">
           {envoi ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Lock className="size-4" aria-hidden />}
-          {envoi ? "Validation…" : "Continuer vers le paiement"}
+          {envoi ? "Validation…" : reservation ? "Réserver mes articles" : "Continuer vers le paiement"}
         </button>
-        <p className="mt-3 text-center text-xs text-muted">Commande avec obligation de paiement à l&apos;étape suivante.</p>
+        {reservation ? (
+          <p className="mt-3 rounded-2xl bg-surface p-3 text-center text-xs text-muted">
+            Aucun paiement maintenant : nous vérifions l&apos;article puis vous envoyons un lien de paiement sécurisé{mode === "retrait" ? ", ou vous payez sur place au retrait" : ""}. Le premier client qui paie obtient l&apos;article.
+          </p>
+        ) : (
+          <p className="mt-3 text-center text-xs text-muted">Commande avec obligation de paiement à l&apos;étape suivante.</p>
+        )}
         <p className="mt-4 text-xs leading-relaxed text-muted">
           Vos données sont traitées par Pronet Services Plus (GCS) pour gérer votre commande, la livraison et le service après-vente
           (base légale : exécution du contrat), et conservées pendant la durée légale (10 ans pour les pièces comptables). Vous disposez

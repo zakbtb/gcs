@@ -11,6 +11,7 @@ const COULEURS: Record<StatutCommande, string> = {
   annulee: "bg-line text-muted",
   paiement_refuse: "bg-danger-soft text-danger",
   reservee: "bg-yellow-100 text-yellow-900",
+  lien_envoye: "bg-accent-soft text-accent-strong",
 };
 
 export function BadgeStatut({ statut }: { statut: StatutCommande }) {

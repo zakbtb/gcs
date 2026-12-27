@@ -61,3 +61,8 @@ export function venteProduitsOuverte(): boolean {
 export function paiementSuspendu(): boolean {
   return Boolean(boutique.paiementEnLigneSuspendu);
 }
+
+/** Panier ouvert : vente en ligne, ou réservation d'articles pendant que le paiement est suspendu. */
+export function panierOuvert(): boolean {
+  return venteProduitsOuverte() || paiementSuspendu();
+}

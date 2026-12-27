@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, MessageCircle, Search, ShoppingBag } from "lucide-react";
 import { usePanier } from "@/components/panier/PanierProvider";
-import { PaiementBientot } from "@/components/boutique/PaiementBientot";
 import { hydrogel } from "@/config/entreprise";
 import { prix } from "@/lib/format";
 import { lienWhatsApp, messageReservation } from "@/lib/whatsapp";
@@ -143,9 +142,7 @@ export function ChoixHydrogel({ marques, venteEnLigne = false, paiementBientot =
           {hydrogel.afficherPrixBarre && <span className="text-lg text-white/60 line-through">{prix(type.prixBarre)}</span>}
           <span className="text-sm text-white/70">TTC, pose comprise</span>
         </p>
-        {paiementBientot ? (
-          <PaiementBientot sombre />
-        ) : venteEnLigne ? (
+        {venteEnLigne ? (
           <>
             <button type="button" disabled={!pret} className={`btn-accent mt-5 w-full ${pret ? "" : "opacity-50"}`}
               onClick={() => {
@@ -162,10 +159,10 @@ export function ChoixHydrogel({ marques, venteEnLigne = false, paiementBientot =
                 });
                 setAjoute(true);
               }}>
-              <ShoppingBag className="size-5" aria-hidden /> Ajouter au panier
+              <ShoppingBag className="size-5" aria-hidden /> {paiementBientot ? "Réserver" : "Ajouter au panier"}
             </button>
             {ajoute && <Link href="/panier" className="btn-ghost mt-2 w-full text-ink">Voir le panier</Link>}
-            <p className="mt-3 text-xs text-white/70">{pret ? "Payée en ligne, posée en boutique en quelques minutes : retrait en boutique uniquement." : "Choisissez la marque et le modèle pour commander."}</p>
+            <p className="mt-3 text-xs text-white/70">{!pret ? "Choisissez la marque et le modèle pour commander." : paiementBientot ? "Réservez sans payer : vous payez à la boutique, pose en quelques minutes. Paiement en ligne bientôt disponible." : "Payée en ligne, posée en boutique en quelques minutes : retrait en boutique uniquement."}</p>
             <a href={lienWhatsApp("Bonjour GCS, j'ai une question sur la protection hydrogel :")} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-white underline-offset-2 hover:underline">
               <MessageCircle className="size-4" aria-hidden /> Une question ? WhatsApp
             </a>

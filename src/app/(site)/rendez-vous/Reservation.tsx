@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { Loader2, Lock } from "lucide-react";
+import { CalendarCheck, Loader2, Lock } from "lucide-react";
 import { prixCourt } from "@/lib/format";
 import { heuresPossibles, type JourPlanning, type Occupation } from "@/lib/rdv-format";
 
@@ -13,7 +13,7 @@ export type ChoixReparation = {
 };
 
 const Etape = ({ n, titre, children }: { n: number; titre: string; children: React.ReactNode }) => (
-  <fieldset className="rounded-3xl bg-white p-5 ring-1 ring-line sm:p-7">
+  <fieldset className="min-w-0 rounded-3xl bg-white p-5 ring-1 ring-line sm:p-7">
     <legend className="sr-only">{titre}</legend>
     <p className="flex items-center gap-3 font-display text-lg font-semibold" aria-hidden>
       <span className="grid size-8 place-items-center rounded-full bg-ink text-sm text-white">{n}</span> {titre}
@@ -172,7 +172,7 @@ export function Reservation({ choix, planning, pas, capacite, initial, sansPaiem
         </Etape>
 
         <Etape n={2} titre="Le jour et l'heure">
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="radiogroup" aria-label="Jour">
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 pt-1" role="radiogroup" aria-label="Jour">
             {creneaux.map((j) => {
               const libres = j.creneaux.filter((c) => c.libre).length;
               return (
@@ -210,7 +210,7 @@ export function Reservation({ choix, planning, pas, capacite, initial, sansPaiem
         </Etape>
       </div>
 
-      <aside className="space-y-4 lg:sticky lg:top-24" aria-label="Paiement">
+      <aside className="space-y-4 lg:sticky lg:top-24" aria-label="Récapitulatif">
         <div className="overflow-hidden rounded-3xl bg-ink text-white shadow-pop">
           <div className="p-6">
             <p className="text-sm text-white/60">Votre rendez-vous</p>
@@ -259,7 +259,7 @@ export function Reservation({ choix, planning, pas, capacite, initial, sansPaiem
             {erreurs.cgv && <p className="text-xs font-semibold text-cyan">{erreurs.cgv}</p>}
             <p ref={resume} tabIndex={-1} role="alert" className={erreur ? "rounded-xl bg-white/10 p-3 text-sm font-medium" : "sr-only"}>{erreur}</p>
             <button className="btn-accent w-full" disabled={envoi}>
-              {envoi ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Lock className="size-5" aria-hidden />}
+              {envoi ? <Loader2 className="size-5 animate-spin" aria-hidden /> : sansPaiement ? <CalendarCheck className="size-5" aria-hidden /> : <Lock className="size-5" aria-hidden />}
               {sansPaiement ? "Réserver mon créneau" : choisi ? `Réserver et payer ${prixCourt(acompteUtile && mode === "acompte" ? acompteFinal : prixFinal)}` : "Réserver"}
             </button>
             <p className="text-center text-xs text-white/55">{sansPaiement ? "Aucun paiement maintenant." : "Paiement sécurisé."} Un empêchement ? Appelez-nous pour déplacer le rendez-vous.</p>

@@ -7,6 +7,7 @@ import { boutique } from "@/config/entreprise";
 import { Coque } from "../../Coque";
 import { BadgeStatut } from "../../BadgeStatut";
 import { majStatutCommande } from "../../actions";
+import { PanneauReservation } from "./PanneauReservation";
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +59,7 @@ export default async function DetailCommande({ params }: { params: Promise<{ id:
           </section>
         </div>
         <div className="space-y-6">
+          <PanneauReservation c={c} />
           <section className="rounded-2xl bg-white p-5 ring-1 ring-line">
             <h2 className="font-semibold">Changer le statut</h2>
             <form key={c.majLe} action={majStatutCommande} className="mt-3 space-y-3">
@@ -86,10 +88,11 @@ export default async function DetailCommande({ params }: { params: Promise<{ id:
             <h2 className="font-semibold">Client</h2>
             <p className="mt-2">{c.client.prenom} {c.client.nom}<br /><a className="text-brand" href={`mailto:${c.client.email}`}>{c.client.email}</a><br /><a className="text-brand" href={`tel:${c.client.telephone}`}>{c.client.telephone}</a></p>
             <h2 className="mt-4 font-semibold">{c.livraison.mode === "retrait" ? "Retrait en boutique" : "Adresse de livraison"}</h2>
+            {c.livraison.mode === "livraison" && <Link href={`/admin/commandes/${encodeURIComponent(c.id)}/etiquette`} className="btn-ghost btn-sm mt-2" target="_blank">🏷️ Étiquette d&apos;adresse</Link>}
             {c.livraison.mode === "livraison" && <p className="mt-2">{c.livraison.adresse}{c.livraison.complement && <><br />{c.livraison.complement}</>}<br />{c.livraison.codePostal} {c.livraison.ville}</p>}
             {c.note && <><h2 className="mt-4 font-semibold">Remarque du client</h2><p className="mt-2 whitespace-pre-wrap">{c.note}</p></>}
             <h2 className="mt-4 font-semibold">Paiement</h2>
-            <p className="mt-2">{c.paiement.fournisseur === "stripe" ? "Stripe" : c.paiement.fournisseur === "boutique" ? "À payer en boutique" : "Démo"}{c.paiement.reference && <><br /><code className="text-xs">{c.paiement.reference}</code></>}{c.paiement.payeLe && <><br />Payé le {dateFr(c.paiement.payeLe, true)}</>}</p>
+            <p className="mt-2">{c.paiement.fournisseur === "stripe" ? "Stripe" : c.paiement.fournisseur === "boutique" ? (c.rdv ? "À payer en boutique" : c.paiement.payeLe ? "Lien de paiement / boutique" : "Réservation, pas encore payée") : "Démo"}{c.paiement.reference && <><br /><code className="text-xs">{c.paiement.reference}</code></>}{c.paiement.payeLe && <><br />Payé le {dateFr(c.paiement.payeLe, true)}</>}</p>
             <p className="mt-1 text-xs text-muted">E-mail de confirmation : {c.emailEnvoye ? "envoyé" : "non envoyé"}</p>
           </section>
         </div>

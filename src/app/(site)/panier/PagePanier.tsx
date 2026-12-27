@@ -17,7 +17,7 @@ type Evaluation = {
 
 const estOffre = (id: string) => id.startsWith("offre-");
 
-export function PagePanier({ seuilGratuit }: { seuilGratuit: number | null }) {
+export function PagePanier({ seuilGratuit, reservation = false }: { seuilGratuit: number | null; reservation?: boolean }) {
   const { articles, pret, changerQuantite, retirer, remplacer, ajouter } = usePanier();
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [alerte, setAlerte] = useState("");
@@ -209,9 +209,9 @@ export function PagePanier({ seuilGratuit }: { seuilGratuit: number | null }) {
           aria-disabled={Boolean(evaluation?.problemes.length)}
           className={`btn-accent mt-6 w-full ${evaluation?.problemes.length ? "pointer-events-none opacity-50" : ""}`}
         >
-          <Lock className="size-4" aria-hidden /> Passer la commande
+          <Lock className="size-4" aria-hidden /> {reservation ? "Réserver mes articles" : "Passer la commande"}
         </Link>
-        <p className="mt-3 text-center text-xs text-muted">Paiement sécurisé par carte · Prix TTC{seuilGratuit ? ` · Livraison offerte dès ${prixCourt(seuilGratuit)}` : ""}</p>
+        <p className="mt-3 text-center text-xs text-muted">{reservation ? "Aucun paiement maintenant · paiement en ligne bientôt disponible · " : "Paiement sécurisé par carte · "}Prix TTC{seuilGratuit ? ` · Livraison offerte dès ${prixCourt(seuilGratuit)}` : ""}</p>
       </aside>
     </div>
   );

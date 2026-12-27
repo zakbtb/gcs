@@ -12,14 +12,16 @@ export const dynamic = "force-dynamic";
 export default async function Tableau() {
   await exigerAdmin();
   const [commandes, { produits }, messages] = await Promise.all([getCommandes(), getCatalogue(), getMessages()]);
-  const payees = commandes.filter((c) => !["en_attente_paiement", "annulee", "paiement_refuse"].includes(c.statut));
+  const payees = commandes.filter((c) => !["en_attente_paiement", "annulee", "paiement_refuse", "reservee", "lien_envoye"].includes(c.statut) && !(c.paiement.fournisseur === "boutique" && !c.paiement.payeLe));
   const aTraiter = commandes.filter((c) => ["payee", "en_preparation"].includes(c.statut));
+  const reservations = commandes.filter((c) => !c.rdv && ["reservee", "lien_envoye"].includes(c.statut));
   const ca = payees.reduce((s, c) => s + c.total, 0);
   const ruptures = produits.filter((p) => p.actif && stockTotal(p) === 0);
   const faibles = produits.filter((p) => p.actif && stockTotal(p) > 0 && stockTotal(p) <= 3);
   const nonLus = messages.filter((m) => !m.lu);
 
   const stats = [
+    ...(reservations.length ? [{ t: "Réservations d'articles à traiter", v: reservations.length, href: `/admin/commandes/${reservations.at(-1)!.id}` }] : []),
     { t: "Commandes à traiter", v: aTraiter.length, href: "/admin/commandes" },
     { t: "Chiffre d'affaires (commandes payées)", v: prix(ca), href: "/admin/commandes" },
     { t: "Messages non lus", v: nonLus.length, href: "/admin/messages" },

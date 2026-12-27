@@ -70,7 +70,8 @@ export type StatutCommande =
   | "livree"
   | "annulee"
   | "paiement_refuse"
-  | "reservee";
+  | "reservee"
+  | "lien_envoye";
 
 export type LigneCommande = {
   produitId: string;
@@ -112,6 +113,9 @@ export type Commande = {
     reference?: string;
     payeLe?: string;
     erreur?: string;
+    /** Réservation d'article : lien de paiement envoyé par la direction (SumUp ou autre) */
+    lien?: string;
+    lienEnvoyeLe?: string;
   };
   /** Envoi transporteur, renseigné dans l'admin au passage en « Expédiée ». */
   suivi?: { transporteur: string; numero: string; expedieLe: string };

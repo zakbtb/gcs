@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { creerCommande } from "@/lib/commandes";
-import { stripeActif, venteProduitsOuverte } from "@/lib/stripe";
+import { envoyerReservationArticle } from "@/lib/emails";
+import { paiementSuspendu, stripeActif, venteProduitsOuverte } from "@/lib/stripe";
 
 const tel = z.string().trim().min(8, "Indiquez un numéro de téléphone valide").max(30).regex(/^[+0-9 ().-]+$/, "Numéro de téléphone invalide");
 
@@ -36,7 +37,8 @@ const schema = z
   });
 
 export async function POST(req: Request) {
-  if (!venteProduitsOuverte()) {
+  const reservation = paiementSuspendu(); // paiement en ligne suspendu : l'article se réserve, la direction envoie un lien de paiement
+  if (!reservation && !venteProduitsOuverte()) {
     return NextResponse.json({ ok: false, erreur: "La commande en ligne des téléphones et accessoires n'est pas encore ouverte. Réservez sur WhatsApp ou appelez-nous." }, { status: 503 });
   }
   const r = schema.safeParse(await req.json().catch(() => null));
@@ -59,10 +61,17 @@ export async function POST(req: Request) {
     livraison,
     note: d.note || undefined,
     panier: d.panier,
-    fournisseur: stripeActif() ? "stripe" : "demo",
+    fournisseur: reservation ? "boutique" : stripeActif() ? "stripe" : "demo",
   });
   if (!res.ok) {
     return NextResponse.json({ ok: false, erreur: res.erreur, problemes: res.problemes }, { status: 409 });
   }
-  return NextResponse.json({ ok: true, id: res.commande.id, token: res.commande.token });
+  if (reservation) {
+    try {
+      await envoyerReservationArticle(res.commande);
+    } catch (e) {
+      console.error("[reservation] e-mail non envoyé", e);
+    }
+  }
+  return NextResponse.json({ ok: true, id: res.commande.id, token: res.commande.token, reservation });
 }
