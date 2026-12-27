@@ -6769,6 +6769,158 @@
         "reference": "GCS-A144"
       },
       "actif": true
+    },
+    {
+      "id": "galaxy-a14-64-go-occasion",
+      "slug": "galaxy-a14-64-go-occasion",
+      "nom": "Galaxy A14 64 Go – Occasion",
+      "categorie": "smartphones",
+      "marque": "Samsung",
+      "prix": 149.0,
+      "description": "Occasion testée · 64 Go · couleur selon arrivage",
+      "descriptionLongue": "Galaxy A14 64 Go – Occasion. Occasion testée par l'atelier GCS. La couleur et l’aspect dépendent de l'arrivage : vous voyez l'appareil en boutique avant de payer. À récupérer gratuitement à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
+      "images": [
+        "/images/appareils-generique.svg"
+      ],
+      "compatibilite": [],
+      "caracteristiques": {
+        "État": "Occasion testée",
+        "Grade": "Selon arrivage",
+        "Capacité": "64 Go",
+        "Couleur": "Selon arrivage",
+        "Garantie": "6 mois"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 99,
+      "surCommande": true,
+      "appareil": {
+        "reference": "717710",
+        "ean": "3667075343370",
+        "modele": "Galaxy A14",
+        "capacite": "64 Go",
+        "couleur": "Selon arrivage",
+        "etat": "Occasion",
+        "grade": "Selon arrivage",
+        "version": "",
+        "infoClient": "Couleur selon arrivage"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "iphone-11-64-go-occasion-grade-c",
+      "slug": "iphone-11-64-go-occasion-grade-c",
+      "nom": "iPhone 11 64 Go – Occasion Grade C",
+      "categorie": "smartphones",
+      "marque": "Apple",
+      "prix": 179.0,
+      "description": "Occasion testée · 64 Go · couleur selon arrivage",
+      "descriptionLongue": "iPhone 11 64 Go – Occasion Grade C. Occasion testée par l'atelier GCS. La couleur dépend de l'arrivage : vous voyez l'appareil en boutique avant de payer. À récupérer gratuitement à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
+      "images": [
+        "/images/appareils-generique.svg"
+      ],
+      "compatibilite": [],
+      "caracteristiques": {
+        "État": "Occasion testée",
+        "Grade": "C",
+        "Capacité": "64 Go",
+        "Couleur": "Selon arrivage",
+        "Garantie": "6 mois"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 99,
+      "surCommande": true,
+      "appareil": {
+        "reference": "782836",
+        "ean": "3667075224235",
+        "modele": "iPhone 11",
+        "capacite": "64 Go",
+        "couleur": "Selon arrivage",
+        "etat": "Occasion",
+        "grade": "C",
+        "version": "",
+        "infoClient": "Couleur selon arrivage"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "galaxy-s21-5g-128-go-occasion",
+      "slug": "galaxy-s21-5g-128-go-occasion",
+      "nom": "Galaxy S21 5G 128 Go – Occasion",
+      "categorie": "smartphones",
+      "marque": "Samsung",
+      "prix": 199.0,
+      "description": "Occasion testée · 128 Go · couleur selon arrivage",
+      "descriptionLongue": "Galaxy S21 5G 128 Go – Occasion. Occasion testée par l'atelier GCS. La couleur et l’aspect dépendent de l'arrivage : vous voyez l'appareil en boutique avant de payer. À récupérer gratuitement à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
+      "images": [
+        "/images/appareils-generique.svg"
+      ],
+      "compatibilite": [],
+      "caracteristiques": {
+        "État": "Occasion testée",
+        "Grade": "Selon arrivage",
+        "Capacité": "128 Go",
+        "Couleur": "Selon arrivage",
+        "Garantie": "6 mois"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 99,
+      "surCommande": true,
+      "appareil": {
+        "reference": "582485",
+        "ean": "3701569351783",
+        "modele": "Galaxy S21 5G",
+        "capacite": "128 Go",
+        "couleur": "Selon arrivage",
+        "etat": "Occasion",
+        "grade": "Selon arrivage",
+        "version": "",
+        "infoClient": "Couleur selon arrivage"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "pixel-7a-128-go-occasion",
+      "slug": "pixel-7a-128-go-occasion",
+      "nom": "Pixel 7a 128 Go – Occasion",
+      "categorie": "smartphones",
+      "marque": "Google",
+      "prix": 199.0,
+      "description": "Occasion testée · 128 Go · couleur selon arrivage",
+      "descriptionLongue": "Pixel 7a 128 Go – Occasion. Occasion testée par l'atelier GCS. La couleur et l’aspect dépendent de l'arrivage : vous voyez l'appareil en boutique avant de payer. À récupérer gratuitement à la boutique GCS de Montpellier ou en livraison. Garantie 6 mois, en plus de la garantie légale de 2 ans.",
+      "images": [
+        "/images/appareils-generique.svg"
+      ],
+      "compatibilite": [],
+      "caracteristiques": {
+        "État": "Occasion testée",
+        "Grade": "Selon arrivage",
+        "Capacité": "128 Go",
+        "Couleur": "Selon arrivage",
+        "Garantie": "6 mois"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 99,
+      "surCommande": true,
+      "appareil": {
+        "reference": "463937",
+        "ean": "3667075184560",
+        "modele": "Pixel 7a",
+        "capacite": "128 Go",
+        "couleur": "Selon arrivage",
+        "etat": "Occasion",
+        "grade": "Selon arrivage",
+        "version": "",
+        "infoClient": "Couleur selon arrivage"
+      },
+      "manuel": true,
+      "actif": true
     }
   ]
 }

@@ -37,6 +37,8 @@ export type Produit = {
   /** Téléphones et tablettes reconditionnés ou d'occasion. */
   appareil?: {
     reference: string;
+    /** Code-barres du fournisseur, pour retrouver l'appareil dans l'export Tilko. */
+    ean?: string;
     modele: string;
     capacite: string;
     couleur: string;
