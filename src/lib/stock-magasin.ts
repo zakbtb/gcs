@@ -30,7 +30,7 @@ export const normaliser = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 function referencesProduit(p: Produit) {
-  return [p.accessoire?.reference, p.appareil?.reference, p.id].filter(Boolean).map((r) => normaliser(r!));
+  return [p.accessoire?.reference, p.appareil?.reference, p.appareil?.ean, p.id].filter(Boolean).map((r) => normaliser(r!));
 }
 
 /** Associe chaque produit à sa ligne Tilko : lien manuel, puis référence, puis nom identique. */
