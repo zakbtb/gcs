@@ -7,6 +7,11 @@
       "description": "Téléphones d'occasion testés et garantis 6 mois, classés par marque."
     },
     {
+      "id": "coques",
+      "nom": "Coques",
+      "description": "Coques en stock à la boutique GCS de Montpellier."
+    },
+    {
       "id": "chargeurs",
       "nom": "Chargeurs",
       "description": "Chargeurs secteur rapides USB-C et USB."
@@ -4244,6 +4249,503 @@
         "grade": "Selon arrivage",
         "version": "",
         "infoClient": "Couleur selon arrivage"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "coque-silicone-noire-iphone-14-pro-max",
+      "slug": "coque-silicone-noire-iphone-14-pro-max",
+      "nom": "Coque silicone noire iPhone 14 Pro Max",
+      "categorie": "coques",
+      "marque": "COVERME",
+      "prix": 10.0,
+      "description": "Coque · iPhone 14 Pro Max",
+      "descriptionLongue": "Coque silicone noire iPhone 14 Pro Max. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/coque-silicone-noire.webp"
+      ],
+      "compatibilite": [
+        "iPhone 14 Pro Max"
+      ],
+      "caracteristiques": {
+        "Marque": "COVERME",
+        "Type": "Silicone, noire",
+        "Compatibilité": "iPhone 14 Pro Max",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 2,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "109107"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "coque-transparente-magsafe-iphone-14-pro-max",
+      "slug": "coque-transparente-magsafe-iphone-14-pro-max",
+      "nom": "Coque transparente MagSafe iPhone 14 Pro Max",
+      "categorie": "coques",
+      "marque": "COVERME",
+      "prix": 10.0,
+      "description": "Coque · iPhone 14 Pro Max",
+      "descriptionLongue": "Coque transparente MagSafe iPhone 14 Pro Max. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/coque-magsafe-transparente.webp"
+      ],
+      "compatibilite": [
+        "iPhone 14 Pro Max"
+      ],
+      "caracteristiques": {
+        "Marque": "COVERME",
+        "Type": "TPU transparent, compatible MagSafe",
+        "Compatibilité": "iPhone 14 Pro Max",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 2,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "325545"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "coque-transparente-iphone-15",
+      "slug": "coque-transparente-iphone-15",
+      "nom": "Coque transparente iPhone 15",
+      "categorie": "coques",
+      "marque": "COVERME",
+      "prix": 10.0,
+      "description": "Coque · iPhone 15",
+      "descriptionLongue": "Coque transparente iPhone 15. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/coque-tpu-transparente.webp"
+      ],
+      "compatibilite": [
+        "iPhone 15"
+      ],
+      "caracteristiques": {
+        "Marque": "COVERME",
+        "Type": "TPU transparent",
+        "Compatibilité": "iPhone 15",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 1,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "232098"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "coque-transparente-iphone-15-pro",
+      "slug": "coque-transparente-iphone-15-pro",
+      "nom": "Coque transparente iPhone 15 Pro",
+      "categorie": "coques",
+      "marque": "COVERME",
+      "prix": 10.0,
+      "description": "Coque · iPhone 15 Pro",
+      "descriptionLongue": "Coque transparente iPhone 15 Pro. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/coque-tpu-transparente.webp"
+      ],
+      "compatibilite": [
+        "iPhone 15 Pro"
+      ],
+      "caracteristiques": {
+        "Marque": "COVERME",
+        "Type": "TPU transparent",
+        "Compatibilité": "iPhone 15 Pro",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 1,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "755496"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "coque-transparente-avec-anneau-iphone-15-pro-max",
+      "slug": "coque-transparente-avec-anneau-iphone-15-pro-max",
+      "nom": "Coque transparente avec anneau iPhone 15 Pro Max",
+      "categorie": "coques",
+      "marque": "COVERME",
+      "prix": 10.0,
+      "description": "Coque · iPhone 15 Pro Max",
+      "descriptionLongue": "Coque transparente avec anneau iPhone 15 Pro Max. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/coque-anneau-transparente.webp"
+      ],
+      "compatibilite": [
+        "iPhone 15 Pro Max"
+      ],
+      "caracteristiques": {
+        "Marque": "COVERME",
+        "Type": "Transparente avec anneau",
+        "Compatibilité": "iPhone 15 Pro Max",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 1,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "163134"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "coque-transparente-avec-anneau-iphone-16",
+      "slug": "coque-transparente-avec-anneau-iphone-16",
+      "nom": "Coque transparente avec anneau iPhone 16",
+      "categorie": "coques",
+      "marque": "COVERME",
+      "prix": 10.0,
+      "description": "Coque · iPhone 16",
+      "descriptionLongue": "Coque transparente avec anneau iPhone 16. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/coque-anneau-transparente.webp"
+      ],
+      "compatibilite": [
+        "iPhone 16"
+      ],
+      "caracteristiques": {
+        "Marque": "COVERME",
+        "Type": "Transparente avec anneau",
+        "Compatibilité": "iPhone 16",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 1,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "845607"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "coque-transparente-avec-anneau-iphone-16-pro",
+      "slug": "coque-transparente-avec-anneau-iphone-16-pro",
+      "nom": "Coque transparente avec anneau iPhone 16 Pro",
+      "categorie": "coques",
+      "marque": "COVERME",
+      "prix": 10.0,
+      "description": "Coque · iPhone 16 Pro",
+      "descriptionLongue": "Coque transparente avec anneau iPhone 16 Pro. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/coque-anneau-transparente.webp"
+      ],
+      "compatibilite": [
+        "iPhone 16 Pro"
+      ],
+      "caracteristiques": {
+        "Marque": "COVERME",
+        "Type": "Transparente avec anneau",
+        "Compatibilité": "iPhone 16 Pro",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 1,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "700189"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "coque-transparente-iphone-17",
+      "slug": "coque-transparente-iphone-17",
+      "nom": "Coque transparente iPhone 17 / iPhone 18",
+      "categorie": "coques",
+      "marque": "COVERME",
+      "prix": 10.0,
+      "description": "Coque · iPhone 17 et iPhone 18",
+      "descriptionLongue": "Coque transparente iPhone 17 / iPhone 18 (même format). En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/coque-tpu-transparente.webp"
+      ],
+      "compatibilite": [
+        "iPhone 17",
+        "iPhone 18"
+      ],
+      "caracteristiques": {
+        "Marque": "COVERME",
+        "Type": "TPU transparent",
+        "Compatibilité": "iPhone 17 et iPhone 18",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 1,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "835299"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "coque-transparente-iphone-air",
+      "slug": "coque-transparente-iphone-air",
+      "nom": "Coque transparente iPhone Air",
+      "categorie": "coques",
+      "marque": "COVERME",
+      "prix": 10.0,
+      "description": "Coque · iPhone Air",
+      "descriptionLongue": "Coque transparente iPhone Air. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/coque-tpu-transparente.webp"
+      ],
+      "compatibilite": [
+        "iPhone Air"
+      ],
+      "caracteristiques": {
+        "Marque": "COVERME",
+        "Type": "TPU transparent",
+        "Compatibilité": "iPhone Air",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 1,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "536804"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "coque-transparente-honor-400-lite",
+      "slug": "coque-transparente-honor-400-lite",
+      "nom": "Coque transparente Honor 400 Lite",
+      "categorie": "coques",
+      "marque": "COVERME",
+      "prix": 10.0,
+      "description": "Coque · Honor 400 Lite",
+      "descriptionLongue": "Coque transparente Honor 400 Lite. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/coque-tpu-transparente.webp"
+      ],
+      "compatibilite": [
+        "Honor 400 Lite"
+      ],
+      "caracteristiques": {
+        "Marque": "COVERME",
+        "Type": "TPU transparent",
+        "Compatibilité": "Honor 400 Lite",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 1,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "H400LT-TPUCL"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "cable-usb-c-vers-usb-c-60-w-1-m-blanc",
+      "slug": "cable-usb-c-vers-usb-c-60-w-1-m-blanc",
+      "nom": "Câble USB-C vers USB-C 60 W 1 m blanc",
+      "categorie": "cables",
+      "marque": "FAIRPLAY",
+      "prix": 9.9,
+      "description": "Câble · FAIRPLAY · USB-C vers USB-C",
+      "descriptionLongue": "Câble USB-C vers USB-C 60 W 1 m blanc. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/cable-usbc-usbc.webp"
+      ],
+      "compatibilite": [
+        "USB-C vers USB-C"
+      ],
+      "caracteristiques": {
+        "Marque": "FAIRPLAY",
+        "Connectique": "USB-C vers USB-C",
+        "Longueur": "1 m",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 18,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "222114"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "cable-usb-c-vers-lightning-1-m",
+      "slug": "cable-usb-c-vers-lightning-1-m",
+      "nom": "Câble USB-C vers Lightning 1 m",
+      "categorie": "cables",
+      "marque": "FAIRPLAY",
+      "prix": 9.9,
+      "description": "Câble · FAIRPLAY · USB-C vers Lightning",
+      "descriptionLongue": "Câble USB-C vers Lightning 1 m. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/cable-usbc-lightning.webp"
+      ],
+      "compatibilite": [
+        "USB-C vers Lightning"
+      ],
+      "caracteristiques": {
+        "Marque": "FAIRPLAY",
+        "Connectique": "USB-C vers Lightning",
+        "Longueur": "1 m",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 20,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "901684"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "cable-lightning-1-m-blanc",
+      "slug": "cable-lightning-1-m-blanc",
+      "nom": "Câble Lightning 1 m blanc",
+      "categorie": "cables",
+      "marque": "FAIRPLAY",
+      "prix": 9.9,
+      "description": "Câble · FAIRPLAY · Lightning",
+      "descriptionLongue": "Câble Lightning 1 m blanc. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/cable-usba-lightning.webp"
+      ],
+      "compatibilite": [
+        "Lightning"
+      ],
+      "caracteristiques": {
+        "Marque": "FAIRPLAY",
+        "Connectique": "Lightning",
+        "Longueur": "1 m",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 3,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "FP-C03L1B"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "cable-usb-c-1-m-blanc",
+      "slug": "cable-usb-c-1-m-blanc",
+      "nom": "Câble USB-C 1 m blanc",
+      "categorie": "cables",
+      "marque": "FAIRPLAY",
+      "prix": 9.9,
+      "description": "Câble · FAIRPLAY · USB-C",
+      "descriptionLongue": "Câble USB-C 1 m blanc. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/cable-usba-usbc.webp"
+      ],
+      "compatibilite": [
+        "USB-C"
+      ],
+      "caracteristiques": {
+        "Marque": "FAIRPLAY",
+        "Connectique": "USB-C",
+        "Longueur": "1 m",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 3,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "FP-SNC-USBC1"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "cable-usb-c-1-m-torilis",
+      "slug": "cable-usb-c-1-m-torilis",
+      "nom": "Câble USB-C 1 m TORILIS",
+      "categorie": "cables",
+      "marque": "FAIRPLAY",
+      "prix": 9.9,
+      "description": "Câble · FAIRPLAY · USB-C",
+      "descriptionLongue": "Câble USB-C 1 m TORILIS. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/cable-usba-usbc.webp"
+      ],
+      "compatibilite": [
+        "USB-C"
+      ],
+      "caracteristiques": {
+        "Marque": "FAIRPLAY",
+        "Connectique": "USB-C",
+        "Longueur": "1 m",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 10,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "FP-TRLUSBC1M"
+      },
+      "manuel": true,
+      "actif": true
+    },
+    {
+      "id": "apple-earpods-lightning",
+      "slug": "apple-earpods-lightning",
+      "nom": "Apple EarPods Lightning",
+      "categorie": "audio",
+      "marque": "Apple",
+      "prix": 29.9,
+      "description": "Écouteurs · Apple · Lightning",
+      "descriptionLongue": "Apple EarPods Lightning. En stock à la boutique GCS de Montpellier. Retrait gratuit en boutique ou livraison. Photo d'illustration : l'article reçu peut être légèrement différent.",
+      "images": [
+        "/images/accessoires/ecouteurs-lightning.webp"
+      ],
+      "compatibilite": [
+        "Lightning"
+      ],
+      "caracteristiques": {
+        "Marque": "Apple",
+        "Type": "Écouteurs filaires",
+        "Connectique": "Lightning",
+        "Garantie": "2 ans (garantie légale de conformité)"
+      },
+      "options": [],
+      "variantes": [],
+      "stock": 3,
+      "surCommande": false,
+      "accessoire": {
+        "reference": "MMTN2ZM-A"
       },
       "manuel": true,
       "actif": true
