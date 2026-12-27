@@ -16,7 +16,11 @@ from pathlib import Path
 import openpyxl
 
 RACINE = Path(__file__).resolve().parent.parent
-EXCEL = Path(sys.argv[1]) if len(sys.argv) > 1 else RACINE / "Catalogue_Utopya_GCS_dropshipping.xlsx"
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+EXCEL = Path(ARGS[0]) if ARGS else RACINE / "Catalogue_Utopya_GCS_dropshipping.xlsx"
+# Décision de la direction (27/12/2026) : les téléphones du catalogue fournisseur ne sont plus en vente sur le site,
+# seuls les téléphones ajoutés à la main (manuel) restent. --avec-appareils les réimporte.
+AVEC_APPAREILS = "--avec-appareils" in sys.argv
 PRODUITS = RACINE / "data" / "produits.json"
 PHOTOS = RACINE / "data" / "photos-catalogue.json"
 GARANTIE_APPAREILS = "6 mois"  # doit correspondre à boutique.garantieReconditionneMois (24/12/2026)
@@ -93,7 +97,7 @@ def main():
     photos, produits, cats_utilisees = {}, [], []
 
     # ---------- Téléphones, tablettes, montres ----------
-    for g, row, col in lignes(wb["Export site"]):
+    for g, row, col in (lignes(wb["Export site"]) if AVEC_APPAREILS else []):
         ref, titre, famille = g("Réf"), propre(g("Titre")), g("Catégorie")
         cid, cnom, cdesc = CATEGORIES_APPAREILS.get(famille, CATEGORIES_APPAREILS["Smartphone"])
         cats_utilisees.append((cid, cnom, cdesc))

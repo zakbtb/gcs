@@ -113,7 +113,7 @@ export const PAGES_CLES: [string, string, string][] = [
   ["/reparation-telephone-montpellier", "Réparation", "réparation de smartphones, consoles et PC, simulateur de prix"],
   ["/boutique", "Boutique", "téléphones reconditionnés, accessoires, protection hydrogel"],
   ["/boutique/protection-hydrogel", "Protection hydrogel", "film découpé sur mesure, prix et réservation"],
-  ["/telephones-reconditionnes", "iPhone reconditionnés", "téléphones et tablettes garantis"],
+  ["/telephones-reconditionnes", "Téléphones d'occasion", "iPhone, Samsung et Google Pixel garantis"],
   ["/services", "Services", "carte grise, recharge, point relais…"],
   ["/a-propos", "À propos", "qui est GCS"],
   ["/contact", "Contact", "téléphone, WhatsApp, formulaire, plan d'accès"],

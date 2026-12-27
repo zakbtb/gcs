@@ -1,5 +1,6 @@
 "use client";
 
+import { familleTelephone, famillesPresentes } from "@/lib/familles-telephones";
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
@@ -35,6 +36,7 @@ export function CatalogueAppareils({ produits, categories, prefixe = "" }: { pro
 
   const f = {
     categorie: sp.get(prefixe + "categorie") ?? "",
+    marque: sp.get(prefixe + "marque") ?? "",
     modele: sp.get(prefixe + "modele") ?? "",
     capacite: sp.get(prefixe + "capacite") ?? "",
     etat: sp.get(prefixe + "etat") ?? "",
@@ -48,17 +50,17 @@ export function CatalogueAppareils({ produits, categories, prefixe = "" }: { pro
     const p = new URLSearchParams(sp.toString());
     if (valeur && p.get(prefixe + cle) !== valeur) p.set(prefixe + cle, valeur);
     else p.delete(prefixe + cle);
-    if (cle === "categorie") p.delete(prefixe + "modele");
+    if (cle === "categorie" || cle === "marque") p.delete(prefixe + "modele");
     aller(p);
   };
   const effacer = () => {
     const p = new URLSearchParams(sp.toString());
-    for (const k of ["categorie", "modele", "capacite", "etat", "grade", "prix", "tri"]) p.delete(prefixe + k);
+    for (const k of ["categorie", "marque", "modele", "capacite", "etat", "grade", "prix", "tri"]) p.delete(prefixe + k);
     aller(p);
   };
 
   const valeurs = useMemo(() => {
-    const base = f.categorie ? produits.filter((p) => p.categorie === f.categorie) : produits;
+    const base = produits.filter((p) => (!f.categorie || p.categorie === f.categorie) && (!f.marque || familleTelephone(p).id === f.marque));
     const uniq = (k: "modele" | "capacite" | "etat" | "grade") => [...new Set(base.map((p) => p.appareil![k]).filter(Boolean))];
     return {
       modele: uniq("modele").sort((a, b) => rangModele(b) - rangModele(a)),
@@ -66,13 +68,14 @@ export function CatalogueAppareils({ produits, categories, prefixe = "" }: { pro
       etat: uniq("etat").sort(),
       grade: uniq("grade").sort(),
     };
-  }, [produits, f.categorie]);
+  }, [produits, f.categorie, f.marque]);
 
   const resultat = useMemo(() => {
     const tranche = TRANCHES.find((t) => t.id === f.prix);
     const liste = produits.filter((p) => {
       const a = p.appareil!;
       if (f.categorie && p.categorie !== f.categorie) return false;
+      if (f.marque && familleTelephone(p).id !== f.marque) return false;
       if (f.modele && a.modele !== f.modele) return false;
       if (f.capacite && a.capacite !== f.capacite) return false;
       if (f.etat && a.etat !== f.etat) return false;
@@ -83,9 +86,10 @@ export function CatalogueAppareils({ produits, categories, prefixe = "" }: { pro
     if (tri === "prix-desc") return liste.sort((a, b) => b.prix - a.prix);
     if (tri === "recents") return liste.sort((a, b) => rangModele(b.appareil!.modele) - rangModele(a.appareil!.modele) || a.prix - b.prix);
     return liste.sort((a, b) => a.prix - b.prix);
-  }, [produits, f.categorie, f.modele, f.capacite, f.etat, f.grade, f.prix, tri]);
+  }, [produits, f.categorie, f.marque, f.modele, f.capacite, f.etat, f.grade, f.prix, tri]);
 
   const nomCat = Object.fromEntries(categories.map((c) => [c.id, c.nom]));
+  const familles = useMemo(() => famillesPresentes(produits), [produits]);
   const nbFiltres = Object.values(f).filter(Boolean).length;
 
   const puces = (cle: keyof typeof f, titre: string, options: { id: string; nom: string }[]) => (
@@ -109,6 +113,7 @@ export function CatalogueAppareils({ produits, categories, prefixe = "" }: { pro
 
   const filtres = (
     <div className="space-y-7">
+      {familles.length > 1 && puces("marque", "Marque", familles)}
       {categories.length > 1 && puces("categorie", "Catégorie", categories.map((c) => ({ id: c.id, nom: c.nom })))}
       <div>
         <label htmlFor={`${prefixe}filtre-modele`} className="mb-3 block text-sm font-semibold uppercase tracking-wider text-subtle">Modèle</label>
@@ -166,7 +171,7 @@ export function CatalogueAppareils({ produits, categories, prefixe = "" }: { pro
           <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
             {resultat.map((p) => (
               <li key={p.id} className="flex">
-                <div className="w-full"><CarteProduit produit={p} nomCategorie={nomCat[p.categorie]} /></div>
+                <div className="w-full"><CarteProduit produit={p} nomCategorie={familleTelephone(p).nom ?? nomCat[p.categorie]} /></div>
               </li>
             ))}
           </ul>

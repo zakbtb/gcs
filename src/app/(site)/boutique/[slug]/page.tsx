@@ -33,6 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function PageProduit({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const [produit, catalogue] = await Promise.all([getProduit(slug), getCatalogue()]);
+  // Anciens téléphones du catalogue fournisseur (retirés le 27/12/2026) : on renvoie vers les téléphones en vente.
+  if (!produit && /-gcs-\d{3}$/.test(slug)) redirect("/telephones-reconditionnes");
   if (!produit) notFound();
   // Produit retiré (indisponible chez le fournisseur) : on renvoie vers son rayon plutôt qu'une page d'erreur.
   // Redirection temporaire : le produit peut revenir au prochain import du catalogue.

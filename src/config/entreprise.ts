@@ -299,7 +299,7 @@ export const offreTelephone = {
  *  Mettre null pour masquer un prix.
  * ========================================================================== */
 export const prixVitrine = {
-  reconditionnesDes: 119 as number | null, // smartphones reconditionnés, « dès »
+  reconditionnesDes: 139 as number | null, // smartphones reconditionnés, « dès »
   simPrepayee: 9.9 as number | null, // cartes SIM prépayées (prix en ,90 comme le reste)
   coquesDes: 9.9 as number | null,
   hydrogel: 14.9 as number | null, // film hydrogel transparent posé

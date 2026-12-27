@@ -34,7 +34,7 @@ export default function PageServices() {
         `Garantie ${boutique.garantieReconditionneMois} mois minimum sur les reconditionnés`,
         "Effacement sécurisé de vos données",
       ],
-      lien: { href: "/telephones-reconditionnes", nom: "Voir les iPhone reconditionnés" },
+      lien: { href: "/telephones-reconditionnes", nom: "Voir les téléphones d'occasion" },
     },
     {
       id: "accessoires",
