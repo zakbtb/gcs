@@ -26,6 +26,7 @@ export const LIBELLES_STATUT: Record<StatutCommande, string> = {
   livree: "Livrée / retirée",
   annulee: "Annulée",
   paiement_refuse: "Paiement refusé",
+  reservee: "Réservé, à payer en boutique",
 };
 
 export function fraisLivraison(mode: ModeLivraison, sousTotal: number): number {

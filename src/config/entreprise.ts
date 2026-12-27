@@ -142,6 +142,10 @@ export const boutique = {
   // tout se commande et se paie en ligne, WhatsApp sert seulement aux renseignements.
   // false = panier fermé avec les clés Stripe réelles (réservation WhatsApp) ; en mode test, le panier reste ouvert.
   venteProduitsEnLigne: true,
+  // Paiement en ligne suspendu (direction, 27/12/2026, le temps de régler Stripe) : aucun paiement sur le site,
+  // « Paiement en ligne : bientôt disponible » sur les produits, et rendez-vous réservés sans payer (réglés en boutique).
+  // Passer à false pour tout remettre comme avant.
+  paiementEnLigneSuspendu: true,
   // Numéro WhatsApp (format international sans +) pour les réservations
   whatsapp: "33615987593",
   // Délai des produits commandés sur demande (commande passée avant heureLimite)

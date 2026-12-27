@@ -9,7 +9,7 @@ import { BanniereHydrogel } from "@/components/hydrogel/BanniereHydrogel";
 import { boutique, hydrogel } from "@/config/entreprise";
 import { getCatalogue } from "@/lib/produits";
 import { meta } from "@/lib/seo";
-import { venteProduitsOuverte } from "@/lib/stripe";
+import { paiementSuspendu, venteProduitsOuverte } from "@/lib/stripe";
 import { prix, prixCourt } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +24,7 @@ export default async function Boutique() {
   const { produits, categories } = await getCatalogue();
   const actifs = produits.filter((p) => p.actif);
   const paiement = venteProduitsOuverte();
+  const bientot = paiementSuspendu();
   const appareils = actifs.filter((p) => p.appareil);
   const accessoires = actifs.filter((p) => !p.appareil);
   const catsAppareils = categories.filter((c) => appareils.some((p) => p.categorie === c.id));
@@ -53,14 +54,14 @@ export default async function Boutique() {
         ariane={[{ nom: "Accueil", href: "/" }, { nom: "Boutique" }]}
         surtitre="Boutique"
         titre="Téléphones, accessoires et protections"
-        texte={`${boutique.delaiTexte} : retrait gratuit à la boutique de Montpellier ou livraison. ${paiement ? "Commandez et payez en ligne." : "Réservez sur WhatsApp."}`}
+        texte={`${boutique.delaiTexte} : retrait gratuit à la boutique de Montpellier ou livraison. ${paiement ? "Commandez et payez en ligne." : bientot ? "Paiement en ligne bientôt disponible : retrouvez nos articles en boutique." : "Réservez sur WhatsApp."}`}
       >
         <ul className="mt-10 hidden max-w-4xl grid-cols-2 gap-3 text-sm sm:grid lg:grid-cols-4">
           {[
             { i: CalendarClock, t: "On vous prévient dès que c'est prêt" },
             { i: Store, t: "Retrait gratuit en boutique" },
             { i: ShieldCheck, t: `Téléphones garantis ${boutique.garantieReconditionneMois} mois` },
-            { i: MessageCircle, t: paiement ? "Paiement en ligne sécurisé" : "Réservation sur WhatsApp" },
+            { i: MessageCircle, t: paiement ? "Paiement en ligne sécurisé" : bientot ? "Paiement en ligne bientôt" : "Réservation sur WhatsApp" },
           ].map(({ i: I, t }) => (
             <li key={t} className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-3 font-medium">
               <I className="size-5 shrink-0 text-cyan" aria-hidden /> {t}

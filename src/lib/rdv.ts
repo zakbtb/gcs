@@ -145,7 +145,7 @@ export type DonneesRdv = {
   codePromo?: string;
   client: Commande["client"];
   note?: string;
-  fournisseur: "stripe" | "demo";
+  fournisseur: "stripe" | "demo" | "boutique";
 };
 
 export async function creerRdv(d: DonneesRdv) {
@@ -169,7 +169,7 @@ export async function creerRdv(d: DonneesRdv) {
     token: jeton(),
     creeLe: maintenant.toISOString(),
     majLe: maintenant.toISOString(),
-    statut: "en_attente_paiement",
+    statut: d.fournisseur === "boutique" ? "reservee" : "en_attente_paiement",
     client: d.client,
     livraison: { mode: "retrait" },
     note: d.note,
@@ -185,13 +185,13 @@ export async function creerRdv(d: DonneesRdv) {
     sousTotal: total,
     fraisLivraison: 0,
     total,
-    ...(d.mode === "acompte" ? { aPayerEnLigne: Math.min(total, montantAcompte(r.prix, d.reparationId, r.modele.nom)) } : {}),
+    ...(d.fournisseur === "boutique" ? { aPayerEnLigne: 0 } : d.mode === "acompte" ? { aPayerEnLigne: Math.min(total, montantAcompte(r.prix, d.reparationId, r.modele.nom)) } : {}),
     rdv: {
       debut, dureeMinutes: r.duree, modele: r.modele.nom, modeleId: r.modele.id, reparation: r.rep.nom, reparationId: d.reparationId,
       ...(r.qualite ? { qualite: r.qualite } : {}), ...(r.pieceEnStock !== undefined ? { pieceEnStock: r.pieceEnStock } : {}), mode: d.mode,
     },
     paiement: { fournisseur: d.fournisseur },
-    historique: [{ date: maintenant.toISOString(), statut: "en_attente_paiement" }],
+    historique: [{ date: maintenant.toISOString(), statut: d.fournisseur === "boutique" ? "reservee" : "en_attente_paiement" }],
   };
   // Dernière vérification sous verrou : deux clients ne peuvent pas prendre la dernière place du même créneau
   const ok = await modifierJson<Commande[], boolean>(FICHIER, [], (liste) => {

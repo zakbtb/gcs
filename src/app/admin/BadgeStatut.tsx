@@ -10,6 +10,7 @@ const COULEURS: Record<StatutCommande, string> = {
   livree: "bg-success-soft text-success",
   annulee: "bg-line text-muted",
   paiement_refuse: "bg-danger-soft text-danger",
+  reservee: "bg-yellow-100 text-yellow-900",
 };
 
 export function BadgeStatut({ statut }: { statut: StatutCommande }) {

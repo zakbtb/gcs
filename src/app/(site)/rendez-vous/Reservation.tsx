@@ -22,7 +22,7 @@ const Etape = ({ n, titre, children }: { n: number; titre: string; children: Rea
   </fieldset>
 );
 
-export function Reservation({ choix, planning, pas, capacite, initial }: { choix: ChoixReparation[]; planning: { jours: JourPlanning[]; occupations: Occupation[] }; pas: number; capacite: number; initial: { modeleId?: string; reparationId?: string; qualite?: string } }) {
+export function Reservation({ choix, planning, pas, capacite, initial, sansPaiement = false }: { choix: ChoixReparation[]; planning: { jours: JourPlanning[]; occupations: Occupation[] }; pas: number; capacite: number; sansPaiement?: boolean; initial: { modeleId?: string; reparationId?: string; qualite?: string } }) {
   const router = useRouter();
   const modeles = useMemo(() => {
     const m = new Map<string, { id: string; nom: string }[]>();
@@ -61,7 +61,7 @@ export function Reservation({ choix, planning, pas, capacite, initial }: { choix
   const remise = promo && promo.pour === clePromo ? promo.remise : 0;
   const prixFinal = choisi ? Math.round((choisi.prix - remise) * 100) / 100 : 0;
   const acompteFinal = choisi ? Math.min(choisi.acompte, prixFinal) : 0;
-  const acompteUtile = choisi && acompteFinal < prixFinal;
+  const acompteUtile = !sansPaiement && choisi && acompteFinal < prixFinal;
 
   async function appliquerCode() {
     if (!choisi || !codeSaisi.trim()) return;
@@ -112,7 +112,7 @@ export function Reservation({ choix, planning, pas, capacite, initial }: { choix
         setTimeout(() => resume.current?.focus(), 0);
         return;
       }
-      router.push(`/commande/paiement?commande=${encodeURIComponent(r.id)}&t=${encodeURIComponent(r.token)}`);
+      router.push(`/commande/${r.sansPaiement ? "confirmation" : "paiement"}?commande=${encodeURIComponent(r.id)}&t=${encodeURIComponent(r.token)}`);
     } catch {
       setErreur("Connexion impossible. Vérifiez votre réseau et réessayez.");
       setEnvoi(false);
@@ -233,7 +233,10 @@ export function Reservation({ choix, planning, pas, capacite, initial }: { choix
                 {promoMsg && <p className="mt-1.5 text-sm text-white/80" role="status">{promoMsg}</p>}
               </div>
             )}
-            {choisi && (
+            {choisi && sansPaiement && (
+              <p className="mt-5 rounded-2xl border border-white/15 p-3 text-sm"><strong>À régler à la boutique</strong><span className="block text-white/70">Paiement en ligne : bientôt disponible.</span></p>
+            )}
+            {choisi && !sansPaiement && (
               <div className="mt-5 space-y-2" role="radiogroup" aria-label="Paiement">
                 {acompteUtile && (
                   <label className={`flex cursor-pointer gap-3 rounded-2xl border p-3 text-sm ${mode === "acompte" ? "border-cyan bg-white/10" : "border-white/15"}`}>
@@ -257,9 +260,9 @@ export function Reservation({ choix, planning, pas, capacite, initial }: { choix
             <p ref={resume} tabIndex={-1} role="alert" className={erreur ? "rounded-xl bg-white/10 p-3 text-sm font-medium" : "sr-only"}>{erreur}</p>
             <button className="btn-accent w-full" disabled={envoi}>
               {envoi ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Lock className="size-5" aria-hidden />}
-              {choisi ? `Réserver et payer ${prixCourt(acompteUtile && mode === "acompte" ? acompteFinal : prixFinal)}` : "Réserver"}
+              {sansPaiement ? "Réserver mon créneau" : choisi ? `Réserver et payer ${prixCourt(acompteUtile && mode === "acompte" ? acompteFinal : prixFinal)}` : "Réserver"}
             </button>
-            <p className="text-center text-xs text-white/55">Paiement sécurisé. Un empêchement ? Appelez-nous pour déplacer le rendez-vous.</p>
+            <p className="text-center text-xs text-white/55">{sansPaiement ? "Aucun paiement maintenant." : "Paiement sécurisé."} Un empêchement ? Appelez-nous pour déplacer le rendez-vous.</p>
           </div>
         </div>
       </aside>

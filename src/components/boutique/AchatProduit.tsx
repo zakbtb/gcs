@@ -8,9 +8,10 @@ import { boutique, entreprise } from "@/config/entreprise";
 import type { Produit } from "@/lib/types";
 import { prix } from "@/lib/format";
 import { usePanier } from "@/components/panier/PanierProvider";
+import { PaiementBientot } from "./PaiementBientot";
 
 /** Galerie + choix des variantes + quantité + ajout au panier */
-export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false }: { produit: Produit; livraisonTexte: string; paiementEnLigne?: boolean }) {
+export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false, paiementBientot = false }: { produit: Produit; livraisonTexte: string; paiementEnLigne?: boolean; paiementBientot?: boolean }) {
   const { ajouter, articles } = usePanier();
   const aVariantes = produit.variantes.length > 0;
 
@@ -195,7 +196,9 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false 
           )}
         </p>
 
-        {reservation ? (
+        {paiementBientot ? (
+          <PaiementBientot produit={produit.nom} />
+        ) : reservation ? (
           <div className="mt-4">
             <fieldset>
               <legend className="mb-2 text-sm font-semibold">Je le récupère :</legend>
@@ -260,7 +263,7 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false 
             </p>
           </div>
         )}
-        {!reservation && (
+        {!reservation && !paiementBientot && (
           <a href={lienWhatsApp(`Bonjour GCS, j'ai une question sur : ${produit.nom}`)} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-brand underline-offset-2 hover:underline">
             <MessageCircle className="size-4" aria-hidden /> Une question ? Écrivez-nous sur WhatsApp
           </a>

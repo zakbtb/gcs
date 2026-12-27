@@ -2,7 +2,7 @@ import { ShieldCheck, Clock, Scissors, EyeOff } from "lucide-react";
 import { HeroPage } from "@/components/ui/Section";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ChoixHydrogel } from "@/components/hydrogel/ChoixHydrogel";
-import { venteProduitsOuverte } from "@/lib/stripe";
+import { paiementSuspendu, venteProduitsOuverte } from "@/lib/stripe";
 import { entreprise, hydrogel } from "@/config/entreprise";
 import { meta } from "@/lib/seo";
 import { prixCourt } from "@/lib/format";
@@ -56,7 +56,7 @@ export default function ProtectionHydrogel() {
       </HeroPage>
       <section className="py-10 sm:py-14">
         <div className="container-x">
-          <ChoixHydrogel marques={donnees.marques} venteEnLigne={venteProduitsOuverte()} />
+          <ChoixHydrogel marques={donnees.marques} venteEnLigne={venteProduitsOuverte()} paiementBientot={paiementSuspendu()} />
         </div>
       </section>
     </>
