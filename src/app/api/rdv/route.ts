@@ -10,6 +10,7 @@ const schema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choisissez un jour"),
   heure: z.string().regex(/^\d{2}:\d{2}$/, "Choisissez une heure"),
   mode: z.enum(["total", "acompte"]),
+  codePromo: z.string().trim().max(30).optional(),
   client: z.object({
     prenom: z.string().trim().min(1, "Indiquez votre prénom").max(80),
     nom: z.string().trim().min(1, "Indiquez votre nom").max(80),
@@ -31,7 +32,7 @@ export async function POST(req: Request) {
     for (const i of r.error.issues) champs[String(i.path[i.path.length - 1])] ??= i.message;
     return NextResponse.json({ ok: false, erreur: "Merci de vérifier les champs indiqués.", champs }, { status: 422 });
   }
-  const res = await creerRdv({ ...r.data, note: r.data.note || undefined, fournisseur: stripeActif() ? "stripe" : "demo" });
+  const res = await creerRdv({ ...r.data, note: r.data.note || undefined, codePromo: r.data.codePromo || undefined, fournisseur: stripeActif() ? "stripe" : "demo" });
   if (!res.ok) return NextResponse.json({ ok: false, erreur: res.erreur }, { status: 409 });
   return NextResponse.json({ ok: true, id: res.commande.id, token: res.commande.token });
 }
