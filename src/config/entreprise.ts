@@ -298,10 +298,10 @@ export const offreTelephone = {
 // Calculée côté serveur dans le panier et au paiement (ligne « remise-coques »).
 export const offreCoques = {
   actif: true,
-  modeles: /iPhone 1[4-8]/,
+  modeles: /iPhone (1[4-8]|Air)/,
   taille: 2,
   prixLot: 14.9,
-  libelle: "Offre 2 coques iPhone 14 à 18 pour 14,90 €",
+  libelle: "Offre 2 coques iPhone 14 à 18 et Air pour 14,90 €",
 };
 
 /* ============================================================================
