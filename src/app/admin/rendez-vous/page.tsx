@@ -4,10 +4,10 @@ import { exigerAdmin } from "@/lib/admin-auth";
 import { getCommandes, LIBELLES_STATUT } from "@/lib/commandes";
 import { prix } from "@/lib/format";
 import { montantsRdv } from "@/lib/rdv-format";
-import { entreprise } from "@/config/entreprise";
+import { boutique, entreprise } from "@/config/entreprise";
 import { Coque } from "../Coque";
-import { getJoursFermes } from "@/lib/rdv";
-import { basculerJourFerme } from "../actions";
+import { creneauxSansRdv, getJoursFermes, getReglagesSansRdv } from "@/lib/rdv";
+import { basculerCreneauSansRdv, basculerJourFerme } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +44,8 @@ export default async function RendezVous({ searchParams }: { searchParams: Promi
     .filter((c) => c.rdv && c.statut !== "en_attente_paiement" && c.statut !== "paiement_refuse")
     .sort((a, b) => a.rdv!.debut.localeCompare(b.rdv!.debut));
   const fermes = await getJoursFermes();
+  const reglagesSansRdv = await getReglagesSansRdv();
+  const dureeSansRdv = boutique.rendezVous.sansRdv.dureeMinutes;
   const enAttente = (await getCommandes()).filter((c) => c.rdv && c.statut === "en_attente_paiement" && paiementRecent(c.creeLe));
 
   return (
@@ -59,7 +61,7 @@ export default async function RendezVous({ searchParams }: { searchParams: Promi
       }
     >
       <p className="mb-4 text-sm text-muted">
-        Semaine du {libelleJour(debut).replace(/\.$/, "")}. Les clients réservent et paient sur le site (en entier ou un acompte). Un créneau en cours de paiement est gardé 20 minutes.
+        Semaine du {libelleJour(debut).replace(/\.$/, "")}. Les clients réservent et paient sur le site (en entier ou un acompte). Un créneau en cours de paiement est gardé 20 minutes. Les créneaux « sans RDV » ({dureeSansRdv} min) sont gardés pour les clients qui passent : le site les montre simplement indisponibles.
         {enAttente.length > 0 && <> {enAttente.length} paiement{enAttente.length > 1 ? "s" : ""} en cours.</>}
       </p>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
@@ -78,6 +80,30 @@ export default async function RendezVous({ searchParams }: { searchParams: Promi
                 </form>
               </div>
               {fermes.includes(d) && <p className="mt-1 text-xs text-danger">Aucune réservation en ligne ce jour-là.</p>}
+              {!fermes.includes(d) && (
+                <div className="mt-3 rounded-xl bg-surface p-2.5 text-xs">
+                  <p className="font-semibold text-muted">Gardés pour les sans RDV</p>
+                  <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                    {creneauxSansRdv(d, reglagesSansRdv).map((cle) => (
+                      <li key={cle}>
+                        <form action={basculerCreneauSansRdv}>
+                          <input type="hidden" name="date" value={d} />
+                          <input type="hidden" name="heure" value={cle.slice(11)} />
+                          <input type="hidden" name="garde" value="0" />
+                          <button title="Libérer ce créneau" className="rounded-full bg-white px-2 py-0.5 font-semibold ring-1 ring-line hover:ring-danger">{cle.slice(11).replace(":", "h")} ✕</button>
+                        </form>
+                      </li>
+                    ))}
+                  </ul>
+                  <form action={basculerCreneauSansRdv} className="mt-2 flex gap-1.5">
+                    <input type="hidden" name="date" value={d} />
+                    <input type="hidden" name="garde" value="1" />
+                    <label htmlFor={`h-${d}`} className="sr-only">Heure à garder</label>
+                    <input id={`h-${d}`} name="heure" type="time" step={600} required className="min-w-0 flex-1 rounded-lg border border-line bg-white px-2 py-1" />
+                    <button className="rounded-lg bg-ink px-2 py-1 font-semibold text-white">Garder</button>
+                  </form>
+                </div>
+              )}
               {duJour.length === 0 ? (
                 <p className="mt-3 text-sm text-muted">Aucun rendez-vous.</p>
               ) : (
@@ -93,8 +119,8 @@ export default async function RendezVous({ searchParams }: { searchParams: Promi
                           {c.rdv!.qualite && <p className="text-muted">{c.rdv!.qualite}</p>}
                           <p className="mt-1">{c.client.prenom} {c.client.nom} · {c.client.telephone}</p>
                           <p className="mt-1 text-xs font-semibold">
-                            {enBoutique > 0 ? <span className="text-accent-strong">Acompte {prix(enLigne)} payé · reste {prix(enBoutique)}</span> : <span className="text-success">Payé {prix(enLigne)}</span>}
-                            {c.rdv!.pieceEnStock === false && <span className="ml-1 text-danger">· pièce à commander</span>}
+                            {enLigne === 0 ? <span className="text-accent-strong">À payer en boutique : {prix(enBoutique)}</span> : enBoutique > 0 ? <span className="text-accent-strong">Acompte {prix(enLigne)} payé · reste {prix(enBoutique)}</span> : <span className="text-success">Payé {prix(enLigne)}</span>}
+                            {c.rdv!.pieceEnStock === false && <span className={`ml-1 ${c.rdv!.pieceCommandeeLe ? "text-success" : "text-danger"}`}>· {c.rdv!.pieceCommandeeLe ? "pièce commandée" : "pièce à commander"}</span>}
                           </p>
                           {c.statut !== "payee" && !annule && <p className="text-xs text-muted">{LIBELLES_STATUT[c.statut]}</p>}
                         </Link>

@@ -6,7 +6,8 @@ import { dateFr, prix } from "@/lib/format";
 import { boutique } from "@/config/entreprise";
 import { Coque } from "../../Coque";
 import { BadgeStatut } from "../../BadgeStatut";
-import { majStatutCommande } from "../../actions";
+import { majStatutCommande, pieceCommandee } from "../../actions";
+import { arriveePrevue } from "@/lib/rdv";
 import { PanneauReservation } from "./PanneauReservation";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,8 @@ export default async function DetailCommande({ params }: { params: Promise<{ id:
   const { id } = await params;
   const c = await getCommande(decodeURIComponent(id));
   if (!c) notFound();
+  const arrivee = c.rdv?.pieceCommandeeLe ? await arriveePrevue(c.rdv.pieceCommandeeLe) : undefined;
+  const dateRdvJour = c.rdv?.debut.slice(0, 10);
   return (
     <Coque titre={`Commande ${c.id}`} actif="/admin/commandes" actions={<Link href="/admin/commandes" className="btn-ghost btn-sm">← Toutes les commandes</Link>}>
       {c.paiement.fournisseur === "demo" && (
@@ -60,6 +63,20 @@ export default async function DetailCommande({ params }: { params: Promise<{ id:
         </div>
         <div className="space-y-6">
           <PanneauReservation c={c} />
+          {c.rdv?.pieceEnStock === false && c.statut !== "annulee" && (
+            <section className={`rounded-2xl p-5 ring-2 ${arrivee && dateRdvJour && arrivee > dateRdvJour ? "bg-danger-soft ring-danger" : arrivee ? "bg-white ring-line" : "bg-accent-soft ring-accent-strong"}`}>
+              <h2 className="font-semibold">{arrivee ? "Pièce commandée" : "⚠️ Pièce à commander"}</h2>
+              {arrivee ? (
+                <p className="mt-1 text-sm">Arrivée prévue le {dateFr(`${arrivee}T12:00:00Z`)}.{dateRdvJour && arrivee > dateRdvJour && <strong className="text-danger"> C&apos;est après le rendez-vous : appelle le client pour déplacer le créneau.</strong>}</p>
+              ) : (
+                <form action={pieceCommandee} className="mt-3">
+                  <input type="hidden" name="id" value={c.id} />
+                  <p className="mb-3 text-sm">{c.rdv.reparation} · {c.rdv.modele}{c.rdv.qualite ? ` · ${c.rdv.qualite}` : ""}. Clique quand tu as passé la commande.</p>
+                  <button className="btn-dark w-full">Commande passée</button>
+                </form>
+              )}
+            </section>
+          )}
           <section className="rounded-2xl bg-white p-5 ring-1 ring-line">
             <h2 className="font-semibold">Changer le statut</h2>
             <form key={c.majLe} action={majStatutCommande} className="mt-3 space-y-3">

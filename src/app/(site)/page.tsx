@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DernieresReservations } from "@/components/accueil/DernieresReservations";
 import {
   ArrowRight, BadgeCheck, Clock, ShieldCheck, Smartphone, Star, Check, MapPin, Battery, Droplets, Unlock, Database,
   Home as HomeIcon, Stethoscope, Gamepad2, Laptop, RefreshCcw, Code2,
@@ -117,6 +118,7 @@ export default async function Accueil() {
       </section>
 
       {/* ============ PROMOS : une bande qui glisse, après le message ============ */}
+      <DernieresReservations />
       <BandePromos />
 
       {/* ============ ACCÈS RAPIDE : quatre portes, sans boîtes ============ */}

@@ -10,7 +10,7 @@ import { enregistrerProduit, getCatalogue, supprimerProduit } from "@/lib/produi
 import { changerStatut, LIBELLES_STATUT, noterHistorique } from "@/lib/commandes";
 import { envoyerAvisStatut } from "@/lib/emails";
 import { marquerLu, supprimerMessage } from "@/lib/messages";
-import { changerJourFerme } from "@/lib/rdv";
+import { changerCreneauSansRdv, changerJourFerme, marquerPieceCommandee } from "@/lib/rdv";
 import { accepterRetrait, envoyerLien, paiementRecu, refuserReservation } from "@/lib/reservations";
 import { enregistrerImport, lierProduit, lignesDepuisTableau, lireCsv, lireXlsx } from "@/lib/stock-magasin";
 import type { OptionProduit, Produit, StatutCommande, Variante } from "@/lib/types";
@@ -226,4 +226,24 @@ export async function basculerJourFerme(fd: FormData) {
   await changerJourFerme(date, fd.get("ferme") === "1");
   revalidatePath("/admin/rendez-vous");
   revalidatePath("/rendez-vous");
+}
+
+/** Garde ou libère un créneau pour les clients sans rendez-vous. */
+export async function basculerCreneauSansRdv(fd: FormData) {
+  await exigerAdmin();
+  const date = String(fd.get("date") ?? "");
+  const heure = String(fd.get("heure") ?? "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(heure)) return;
+  await changerCreneauSansRdv(`${date}T${heure}`, fd.get("garde") === "1");
+  revalidatePath("/admin/rendez-vous");
+  revalidatePath("/rendez-vous");
+}
+
+/** Pièce d'un rendez-vous commandée chez le fournisseur. */
+export async function pieceCommandee(fd: FormData) {
+  await exigerAdmin();
+  const id = String(fd.get("id"));
+  await marquerPieceCommandee(id);
+  revalidatePath(`/admin/commandes/${id}`);
+  revalidatePath("/admin/rendez-vous");
 }

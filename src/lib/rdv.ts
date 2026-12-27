@@ -46,7 +46,7 @@ function occupe(c: Commande) {
 /** Jours où la boutique ne prend pas de rendez-vous (fériés, congés), réglés dans /admin/rendez-vous. */
 const FICHIER_FERMES = "jours-fermes.json";
 export async function getJoursFermes(): Promise<string[]> {
-  return (await lireJson<string[]>(FICHIER_FERMES, [])).sort();
+  return [...new Set([...(cfg.joursFermes ?? []), ...(await lireJson<string[]>(FICHIER_FERMES, []))])].sort();
 }
 export async function changerJourFerme(date: string, ferme: boolean) {
   await modifierJson<string[]>(FICHIER_FERMES, [], (liste) => {
@@ -56,11 +56,59 @@ export async function changerJourFerme(date: string, ferme: boolean) {
   });
 }
 
-export type Planning = { jours: JourPlanning[]; occupations: Occupation[] };
+/* ---------- Créneaux gardés pour les clients sans rendez-vous ---------- */
+const FICHIER_SANS_RDV = "creneaux-sans-rdv.json";
+type ReglagesSansRdv = { ajouts: string[]; retraits: string[] }; // « AAAA-MM-JJTHH:MM »
+export async function getReglagesSansRdv() {
+  return lireJson<ReglagesSansRdv>(FICHIER_SANS_RDV, { ajouts: [], retraits: [] });
+}
+/** Créneaux gardés un jour donné : heures creuses de la config, moins ceux libérés, plus ceux ajoutés dans l'admin. */
+export function creneauxSansRdv(date: string, r: ReglagesSansRdv): string[] {
+  const base = (cfg.sansRdv.heures[jourSemaine(date)] ?? []).map((h) => `${date}T${h}`).filter((x) => !r.retraits.includes(x));
+  return [...new Set([...base, ...r.ajouts.filter((x) => x.startsWith(date))])].sort();
+}
+export async function changerCreneauSansRdv(cle: string, garde: boolean) {
+  const date = cle.slice(0, 10);
+  const parDefaut = (cfg.sansRdv.heures[jourSemaine(date)] ?? []).includes(cle.slice(11));
+  await modifierJson<ReglagesSansRdv>(FICHIER_SANS_RDV, { ajouts: [], retraits: [] }, (r) => {
+    r.ajouts = r.ajouts.filter((x) => x !== cle);
+    r.retraits = r.retraits.filter((x) => x !== cle);
+    if (garde && !parDefaut) r.ajouts.push(cle);
+    if (!garde && parDefaut) r.retraits.push(cle);
+  });
+}
+/** Les créneaux gardés comptent comme pleins (toute la capacité). */
+function occupationsSansRdv(dates: string[], r: ReglagesSansRdv): Occupation[] {
+  return dates.flatMap((date) =>
+    creneauxSansRdv(date, r).flatMap((cle) => {
+      const debut = minutes(cle.slice(11));
+      return Array.from({ length: cfg.parCreneau }, () => ({ date, debut, fin: debut + cfg.sansRdv.dureeMinutes }));
+    }),
+  );
+}
+
+/* ---------- Pièce sur commande : premier créneau possible ---------- */
+/** Date de réception d'une pièce commandée le jour `commande` (AAAA-MM-JJ). */
+export function arriveePiece(commande: string, fermes: string[] = []) {
+  const p = cfg.pieceSurCommande;
+  let d = ajouterJours(commande, 1);
+  while (!p.joursLivraison.includes(jourSemaine(d)) || fermes.includes(d)) d = ajouterJours(d, 1);
+  return d;
+}
+/** Premier rendez-vous possible si la pièce est réservée maintenant : { date, min } (minutes depuis minuit). */
+export function premierCreneauSurCommande(fermes: string[] = []) {
+  const p = cfg.pieceSurCommande;
+  const { jour, min } = maintenantParis();
+  let commande = min < minutes(p.heureLimite) ? jour : ajouterJours(jour, 1);
+  while (!p.joursCommande.includes(jourSemaine(commande)) || fermes.includes(commande)) commande = ajouterJours(commande, 1);
+  return { date: arriveePiece(commande, fermes), min: minutes(p.heureArrivee) };
+}
+
+export type Planning = { jours: JourPlanning[]; occupations: Occupation[]; surCommande: { date: string; min: number } };
 
 /** Jours ouverts des prochaines semaines et heures déjà prises, pour calculer les créneaux libres d'une réparation. */
 export async function getPlanning(): Promise<Planning> {
-  const [commandes, fermes] = await Promise.all([lireJson<Commande[]>(FICHIER, []), getJoursFermes()]);
+  const [commandes, fermes, sansRdv] = await Promise.all([lireJson<Commande[]>(FICHIER, []), getJoursFermes(), getReglagesSansRdv()]);
   const occupations: Occupation[] = commandes.filter(occupe).map((c) => {
     const [date, h] = c.rdv!.debut.split("T");
     const debut = minutes(h);
@@ -75,7 +123,8 @@ export async function getPlanning(): Promise<Planning> {
     const libelle = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
     jours.push({ date, libelle: i === 0 ? `Aujourd'hui, ${libelle}` : i === 1 ? `Demain, ${libelle}` : libelle, plages, debutMin: i === 0 ? maintenant + cfg.delaiMinimumMinutes : 0 });
   }
-  return { jours, occupations };
+  occupations.push(...occupationsSansRdv(jours.map((j) => j.date), sansRdv));
+  return { jours, occupations, surCommande: premierCreneauSurCommande(fermes) };
 }
 
 export function creneauLibre(p: Planning, date: string, heure: string, duree: number) {
@@ -193,12 +242,20 @@ export async function creerRdv(d: DonneesRdv) {
     paiement: { fournisseur: d.fournisseur },
     historique: [{ date: maintenant.toISOString(), statut: d.fournisseur === "boutique" ? "reservee" : "en_attente_paiement" }],
   };
+  if (r.pieceEnStock === false) {
+    const premier = premierCreneauSurCommande(await getJoursFermes());
+    if (d.date < premier.date || (d.date === premier.date && minutes(d.heure) < premier.min)) {
+      return { ok: false as const, erreur: "Pièce sur commande : choisissez un créneau à partir de la date proposée." };
+    }
+  }
+  const gardes = occupationsSansRdv([d.date], await getReglagesSansRdv());
   // Dernière vérification sous verrou : deux clients ne peuvent pas prendre la dernière place du même créneau
   const ok = await modifierJson<Commande[], boolean>(FICHIER, [], (liste) => {
     const occupations = liste.filter(occupe).map((c) => {
       const [date, h] = c.rdv!.debut.split("T");
       return { date, debut: minutes(h), fin: minutes(h) + (c.rdv!.dureeMinutes ?? cfg.pasMinutes * 2) };
     });
+    occupations.push(...gardes);
     const jour = { date: d.date, libelle: "", plages: [[minutes(d.heure), minutes(d.heure) + r.duree]] as [number, number][], debutMin: 0 };
     if (!heuresPossibles(jour, occupations, r.duree, cfg.pasMinutes, cfg.parCreneau)[0]?.libre) return false;
     liste.push(commande);
@@ -206,4 +263,26 @@ export async function creerRdv(d: DonneesRdv) {
   });
   if (!ok) return { ok: false as const, erreur: "Ce créneau vient d'être pris : choisissez-en un autre." };
   return { ok: true as const, commande };
+}
+
+/** La direction a commandé la pièce aujourd'hui : renvoie la date d'arrivée prévue et si elle tient pour le RDV. */
+export async function marquerPieceCommandee(id: string) {
+  const fermes = await getJoursFermes();
+  const { jour, min } = maintenantParis();
+  const p = cfg.pieceSurCommande;
+  const arrivee = arriveePiece(min < minutes(p.heureLimite) ? jour : ajouterJours(jour, 1), fermes);
+  return modifierJson<Commande[], { arrivee: string; enRetard: boolean } | undefined>(FICHIER, [], (liste) => {
+    const c = liste.find((x) => x.id === id);
+    if (!c?.rdv) return undefined;
+    c.rdv.pieceCommandeeLe = jour;
+    const enRetard = arrivee > c.rdv.debut.slice(0, 10);
+    c.majLe = new Date().toISOString();
+    c.historique.push({ date: c.majLe, statut: c.statut, note: `Pièce commandée, arrivée prévue le ${arrivee}${enRetard ? " : ⚠️ APRÈS le rendez-vous, prévenir le client" : ""}` });
+    return { arrivee, enRetard };
+  });
+}
+
+/** Date d'arrivée prévue d'une pièce commandée le jour `commandeeLe`. */
+export async function arriveePrevue(commandeeLe: string) {
+  return arriveePiece(commandeeLe, await getJoursFermes());
 }
