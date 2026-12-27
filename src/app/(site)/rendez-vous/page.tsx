@@ -11,7 +11,9 @@ import { Reservation, type ChoixReparation } from "./Reservation";
 export const dynamic = "force-dynamic";
 export const metadata = meta({
   titre: "Prendre rendez-vous pour une réparation",
-  description: "Choisissez votre réparation, le jour et l'heure, et payez en ligne ou un acompte. Boutique GCS à Montpellier.",
+  description: paiementSuspendu()
+    ? "Choisissez votre réparation, le jour et l'heure, et réservez votre créneau sans payer : vous réglez à la boutique. GCS à Montpellier."
+    : "Choisissez votre réparation, le jour et l'heure, et payez en ligne ou un acompte. Boutique GCS à Montpellier.",
   chemin: "/rendez-vous",
 });
 

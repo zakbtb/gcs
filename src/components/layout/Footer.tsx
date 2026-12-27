@@ -61,7 +61,7 @@ export function Footer() {
           <Logo dark />
           <p className="max-w-sm text-sm leading-relaxed">
             Réparation de smartphones, consoles et PC, accessoires et téléphones reconditionnés à Montpellier. Et vos
-            démarches du quotidien : carte grise, recharge, billets, transfert d&apos;argent.
+            démarches du quotidien : carte grise, recharge, billets.
           </p>
           <ul className="space-y-3 text-sm">
             <li className="flex gap-3">

@@ -11,6 +11,7 @@ import { changerStatut, LIBELLES_STATUT, noterHistorique } from "@/lib/commandes
 import { envoyerAvisStatut } from "@/lib/emails";
 import { marquerLu, supprimerMessage } from "@/lib/messages";
 import { changerJourFerme } from "@/lib/rdv";
+import { accepterRetrait, envoyerLien, paiementRecu, refuserReservation } from "@/lib/reservations";
 import { enregistrerImport, lierProduit, lignesDepuisTableau, lireCsv, lireXlsx } from "@/lib/stock-magasin";
 import type { OptionProduit, Produit, StatutCommande, Variante } from "@/lib/types";
 
@@ -147,6 +148,26 @@ export async function majStatutCommande(fd: FormData) {
     }
   }
   revalidatePath(`/admin/commandes/${id}`);
+}
+
+/* ---------------- Réservations d'articles ---------------- */
+export async function actionReservation(fd: FormData) {
+  await exigerAdmin();
+  const id = String(fd.get("id"));
+  const action = String(fd.get("action"));
+  try {
+    if (action === "lien") {
+      const lien = String(fd.get("lien") ?? "").trim();
+      if (!/^https:\/\/\S+$/i.test(lien) || lien.length > 500) return;
+      await envoyerLien(id, lien);
+    } else if (action === "retrait") await accepterRetrait(id);
+    else if (action === "paye") await paiementRecu(id, String(fd.get("reference") ?? "").trim().slice(0, 120) || undefined);
+    else if (action === "refuser") await refuserReservation(id, String(fd.get("motif") ?? "").trim().slice(0, 200) || undefined);
+  } catch (e) {
+    console.error("[admin] réservation", action, e);
+  }
+  revalidatePath(`/admin/commandes/${id}`);
+  revalidatePath("/admin");
 }
 
 /* ---------------- Messages ---------------- */

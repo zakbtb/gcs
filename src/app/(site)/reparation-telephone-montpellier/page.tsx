@@ -132,7 +132,8 @@ export default async function PageReparation() {
       <section id="rendez-vous" className="scroll-mt-20 bg-white py-20 sm:py-24" aria-labelledby="t-rdv">
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <EnTeteSection id="t-rdv" surtitre="Rendez-vous" titre="Réservez votre réparation" texte="Indiquez votre modèle et vos disponibilités : nous vous confirmons le créneau par téléphone ou SMS et commandons la pièce si nécessaire." />
+            <EnTeteSection id="t-rdv" surtitre="Rendez-vous" titre="Réservez votre réparation" texte="Choisissez votre réparation, le jour et l'heure en ligne. Autre panne ou autre modèle ? Envoyez-nous une demande avec le formulaire." />
+            <Link href="/rendez-vous" className="btn-accent mt-6">Choisir mon créneau en ligne</Link>
             <div className="mt-8 rounded-3xl bg-ink p-6 text-white">
               <p className="font-semibold">Plus rapide : écrivez-nous sur Snapchat</p>
               <p className="mt-1 text-white/70">Envoyez une photo de votre téléphone, on vous répond avec un prix.</p>

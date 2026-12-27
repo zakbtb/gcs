@@ -99,6 +99,10 @@ export default async function Accueil() {
                 <li key={t} className="flex items-center gap-2"><I className="size-[1.1rem] text-accent" aria-hidden /> {t}</li>
               ))}
             </ul>
+            <div data-cascade className="mt-8 flex flex-wrap gap-3">
+              <Link href="/rendez-vous" className="btn-accent">Prendre rendez-vous</Link>
+              <Link href="#simulateur" className="btn-ghost-dark">Voir le prix</Link>
+            </div>
             <a data-cascade href={entreprise.googleAvis} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm text-ink shadow-pop transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.98]">
               <Star className="size-4 fill-brand text-brand" aria-hidden />
               <span className="font-extrabold">{entreprise.googleNote.toLocaleString("fr-FR")}/5</span>
@@ -107,7 +111,7 @@ export default async function Accueil() {
           </div>
           <div data-cascade id="simulateur" className="min-w-0">
             <Simulateur tarifs={tarifs} compact garantieMois={boutique.garantieReparationMois} piecesEnStock={await getPiecesEnStock(tarifs)} reservationEnLigne={reservationPayanteOuverte()} />
-            <p className="mt-3 text-center text-sm text-white/70 lg:text-left">Autre marque ou autre panne ? <Link href="/reparation-telephone-montpellier#simulateur" className="font-semibold text-white underline underline-offset-4">Tous les tarifs</Link></p>
+            <p className="mt-3 text-center text-sm text-white/70 lg:text-left">Autre marque ou autre panne ? <Link href="/reparation-telephone-montpellier#simulateur" className="font-semibold text-white underline underline-offset-4">Tous les tarifs</Link> · <Link href="/rendez-vous" className="font-semibold text-accent underline underline-offset-4">Prendre rendez-vous</Link></p>
           </div>
         </Apparition>
       </section>
@@ -116,19 +120,19 @@ export default async function Accueil() {
       <BandePromos />
 
       {/* ============ ACCÈS RAPIDE : quatre portes, sans boîtes ============ */}
-      <section className="bg-white py-14 sm:py-20" aria-labelledby="titre-acces">
+      <section className="bg-white pb-10 pt-14 sm:pb-14 sm:pt-20" aria-labelledby="titre-acces">
         <Apparition className="container-x">
           <h2 id="titre-acces" className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">Que cherchez-vous ?</h2>
-          <ul className="mt-4 grid border-t border-line md:grid-cols-4">
+          <ul className="mt-4 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { t: "Réparer mon téléphone", d: "Le prix en ligne, le diagnostic gratuit.", href: "/reparation-telephone-montpellier#simulateur" },
+              { t: "Réparer mon téléphone", d: "Choisissez votre créneau en ligne, diagnostic gratuit.", href: "/rendez-vous" },
               { t: "Protéger mon écran", d: "Film hydrogel découpé sur mesure, posé en boutique.", href: "/boutique/protection-hydrogel" },
               { t: "Acheter un téléphone", d: `iPhone reconditionnés, garantis ${boutique.garantieReconditionneMois} mois.`, href: "/telephones-reconditionnes" },
               { t: "Faire une démarche", d: "Carte grise, recharge, billets, colis.", href: "/services" },
             ].map(({ t, d, href }) => (
-              <li key={href} data-cascade className="border-b border-line md:border-b-0 md:border-r md:last:border-r-0">
-                <Link href={href} className="group flex h-full flex-col gap-2 py-6 pr-6 transition-colors duration-200 md:px-6 md:py-8 md:first:pl-0 hover:bg-surface">
-                  <span className="font-display text-2xl font-extrabold leading-tight text-ink sm:text-[1.7rem]">{t}</span>
+              <li key={href} data-cascade className="min-w-0 border-b border-line sm:odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
+                <Link href={href} className="group flex h-full flex-col gap-2 px-4 py-6 transition-colors duration-200 sm:px-6 lg:py-8 hover:bg-surface">
+                  <span className="font-display text-2xl font-extrabold leading-tight text-balance text-ink lg:text-[1.45rem] xl:text-[1.7rem]">{t}</span>
                   <span className="text-muted">{d}</span>
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-3 font-semibold text-brand">Voir <ArrowRight className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1" aria-hidden /></span>
                 </Link>

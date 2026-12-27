@@ -17,6 +17,11 @@ export const NAVIGATION: LienNav[] = [
     href: "/reparation-telephone-montpellier",
     nom: "Réparation",
     vedette: true,
+    aussi: ["/rendez-vous"],
+    sous: [
+      { href: "/rendez-vous", nom: "Prendre rendez-vous" },
+      { href: "/reparation-telephone-montpellier#simulateur", nom: "Prix de ma réparation" },
+    ],
   },
   {
     href: "/boutique",
@@ -138,8 +143,11 @@ export function Header() {
                 </span>
               )}
             </Link>
-            <Link href="/reparation-telephone-montpellier#simulateur" className="btn-accent btn-sm hidden sm:inline-flex">
+            <Link href="/reparation-telephone-montpellier#simulateur" className="btn-ghost btn-sm hidden xl:inline-flex">
               Prix de ma réparation
+            </Link>
+            <Link href="/rendez-vous" className="btn-accent btn-sm hidden sm:inline-flex">
+              Prendre rendez-vous
             </Link>
             <button
               className="grid size-11 place-items-center rounded-full hover:bg-surface lg:hidden"
@@ -211,7 +219,8 @@ export function Header() {
           </nav>
           <div className="space-y-3 border-t border-line p-4">
             <StatutOuverture className="text-sm text-muted" />
-            <Link href="/reparation-telephone-montpellier#simulateur" className="btn-accent w-full">Prix de ma réparation</Link>
+            <Link href="/rendez-vous" className="btn-accent w-full">Prendre rendez-vous</Link>
+            <Link href="/reparation-telephone-montpellier#simulateur" className="btn-ghost w-full">Prix de ma réparation</Link>
             <Link href="/boutique" className="btn-ghost w-full">Voir la boutique</Link>
           </div>
         </div>

@@ -187,3 +187,105 @@ ${details ? `<table style="font-size:14px;margin:12px 0">${details}</table>` : "
     text: `Merci ${m.nom}, nous avons bien reçu votre demande et vous répondons au plus vite.`,
   });
 }
+
+/* ---------- Réservation d'articles (paiement en ligne suspendu) ---------- */
+type Suggestion = { nom: string; prix: number; url: string };
+
+function bouton(lien: string, texte: string) {
+  return `<p><a href="${lien}" style="display:inline-block;background:#d8ff3e;color:#160c33;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold">${esc(texte)}</a></p>`;
+}
+const lienCommande = (c: Commande) => `${entreprise.siteUrl}/commande/confirmation?commande=${encodeURIComponent(c.id)}&t=${encodeURIComponent(c.token)}`;
+
+/** Réservation reçue : au client (en attente) et à la boutique (à traiter). */
+export async function envoyerReservationArticle(c: Commande) {
+  const mode = c.livraison.mode === "retrait" ? "Retrait en boutique" : `Envoi à : ${[c.livraison.adresse, c.livraison.complement].filter(Boolean).join(" ")}, ${c.livraison.codePostal ?? ""} ${c.livraison.ville ?? ""}`;
+  await envoyerMail({
+    to: c.client.email,
+    subject: `Réservation ${c.id} reçue – GCS Montpellier`,
+    html: gabarit(
+      `Réservation ${c.id}`,
+      `<h1 style="font-size:22px;margin:0 0 8px">Merci ${esc(c.client.prenom)}, votre réservation est enregistrée</h1>
+<p style="color:#4b5568;margin:0 0 16px">Numéro : <strong style="color:#160c33">${esc(c.id)}</strong> · statut : en attente</p>
+${tableauLignes(c)}
+<p>${esc(mode)}.</p>
+<p>Aucun paiement pour l'instant. Nous vérifions l'article et revenons vers vous rapidement${c.livraison.mode === "retrait" ? " : vous pourrez payer sur place au retrait, ou par lien de paiement" : " avec un lien de paiement sécurisé. L'article est envoyé dès réception du paiement"}.</p>
+<p style="font-size:13px;color:#4b5568">Les articles sont attribués au premier client qui paie. Si l'article n'est plus disponible, nous vous prévenons par e-mail.</p>
+${bouton(lienCommande(c), "Voir ma réservation")}`,
+    ),
+    text: `Merci ${c.client.prenom}, votre réservation ${c.id} est enregistrée (en attente). Total : ${prix(c.total)}. Nous revenons vers vous avec un lien de paiement. ${lienCommande(c)}`,
+  });
+  const admin = adresseAdmin();
+  if (admin) {
+    await envoyerMail({
+      to: admin,
+      subject: `🔖 Réservation ${c.id} – ${prix(c.total)} (${c.livraison.mode === "retrait" ? "retrait" : "envoi"}) à traiter`,
+      html: gabarit(
+        "Nouvelle réservation",
+        `<h1 style="font-size:20px">Nouvelle réservation ${esc(c.id)}</h1><p>${esc(c.client.prenom)} ${esc(c.client.nom)} · ${esc(c.client.telephone)} · ${esc(c.client.email)}</p>${tableauLignes(c)}<p>${esc(mode)}</p>${c.note ? `<p>Note du client : ${esc(c.note)}</p>` : ""}${bouton(`${entreprise.siteUrl}/admin/commandes/${encodeURIComponent(c.id)}`, "Accepter ou refuser dans l'admin")}`,
+      ),
+      text: `Nouvelle réservation ${c.id} - ${prix(c.total)} : ${entreprise.siteUrl}/admin/commandes/${c.id}`,
+      replyTo: c.client.email,
+    });
+  }
+}
+
+/** Lien de paiement envoyé par la direction. */
+export async function envoyerLienPaiement(c: Commande, heures: number) {
+  const lien = c.paiement.lien!;
+  await envoyerMail({
+    to: c.client.email,
+    subject: `Votre article est disponible : lien de paiement ${c.id} – GCS Montpellier`,
+    html: gabarit(
+      "Lien de paiement",
+      `<h1 style="font-size:22px;margin:0 0 8px">${esc(c.client.prenom)}, votre article vous attend</h1>
+<p>Votre réservation <strong>${esc(c.id)}</strong> est acceptée. Réglez-la avec ce lien de paiement sécurisé :</p>
+${tableauLignes(c)}
+${bouton(lien, `Payer ${prix(c.total)}`)}
+<p style="font-size:13px;color:#4b5568">L'article est gardé pour vous pendant ${heures} h. Passé ce délai, il peut être proposé au client suivant. ${c.livraison.mode === "retrait" ? "Vous pouvez aussi payer sur place au retrait." : "Nous l'envoyons dès réception du paiement."}</p>`,
+    ),
+    text: `${c.client.prenom}, votre réservation ${c.id} est acceptée. Payez ${prix(c.total)} ici : ${lien} (gardé ${heures} h).`,
+  });
+}
+
+/** Réservation acceptée en retrait boutique, paiement sur place. */
+export async function envoyerReservationAcceptee(c: Commande) {
+  await envoyerMail({
+    to: c.client.email,
+    subject: `Réservation ${c.id} acceptée – GCS Montpellier`,
+    html: gabarit(
+      "Réservation acceptée",
+      `<h1 style="font-size:22px;margin:0 0 8px">${esc(c.client.prenom)}, votre réservation est acceptée</h1>
+<p>Votre article vous attend à la boutique : <strong>${esc(entreprise.adresse.rue)}, ${esc(entreprise.adresse.codePostal)} ${esc(entreprise.adresse.ville)}</strong>, aux horaires d'ouverture. Vous payez sur place.</p>
+${tableauLignes(c)}
+${bouton(lienCommande(c), "Voir ma réservation")}`,
+    ),
+    text: `${c.client.prenom}, votre réservation ${c.id} est acceptée. Retrait et paiement à la boutique : ${entreprise.adresse.rue}, ${entreprise.adresse.codePostal} ${entreprise.adresse.ville}.`,
+  });
+}
+
+/** Article vendu à un autre client, ou réservation refusée : excuse + articles proches (vente rebond). */
+export async function envoyerDesole(c: Commande, raison: "vendu" | "refus", suggestions: Suggestion[]) {
+  const liste = suggestions.length
+    ? `<p style="margin:20px 0 8px;font-weight:bold">Ces articles pourraient vous plaire :</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px">${suggestions
+        .map((s) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e6e1f5"><a href="${s.url}" style="color:#5b2ee6;font-weight:bold;text-decoration:none">${esc(s.nom)}</a></td><td style="padding:10px 0;border-bottom:1px solid #e6e1f5;text-align:right;font-weight:bold">${prix(s.prix)}</td></tr>`)
+        .join("")}</table>
+${bouton(`${entreprise.siteUrl}/boutique`, "Voir la boutique")}`
+    : bouton(`${entreprise.siteUrl}/boutique`, "Voir la boutique");
+  const intro = raison === "vendu"
+    ? "Un autre client a payé cet article avant vous, il n'est plus disponible. Nous sommes désolés."
+    : "Nous n'avons pas pu donner suite à votre réservation, elle est annulée. Aucun paiement n'a été pris.";
+  await envoyerMail({
+    to: c.client.email,
+    subject: raison === "vendu" ? `Désolé, l'article de votre réservation ${c.id} est parti – GCS Montpellier` : `Réservation ${c.id} annulée – GCS Montpellier`,
+    html: gabarit(
+      "Réservation",
+      `<h1 style="font-size:22px;margin:0 0 8px">${esc(c.client.prenom)}, ${raison === "vendu" ? "quelqu'un a été plus rapide" : "votre réservation est annulée"}</h1>
+<p>${intro}</p>
+<p style="color:#4b5568;font-size:14px">Réservation ${esc(c.id)} : ${c.lignes.map((l) => esc(l.nom)).join(", ")}.</p>
+${liste}
+<p style="font-size:13px;color:#4b5568">Une question ? Appelez-nous au ${esc(entreprise.telephone)}.</p>`,
+    ),
+    text: `${c.client.prenom}, ${intro} Réservation ${c.id}. Voir la boutique : ${entreprise.siteUrl}/boutique`,
+  });
+}

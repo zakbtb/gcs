@@ -35,6 +35,7 @@ export default async function Confirmation({ searchParams }: { searchParams: Pro
   if (c.statut === "en_attente_paiement" && !enCours) redirect(`/commande/paiement?${q}`);
 
   const payee = c.statut !== "en_attente_paiement" && c.statut !== "annulee";
+  const resa = !c.rdv && c.paiement.fournisseur === "boutique" && !c.paiement.payeLe; // réservation d'article, pas encore payée
   return (
     <section className="container-x py-10 sm:py-14">
       {payee && !c.rdv && <ViderPanier />}
@@ -48,7 +49,7 @@ export default async function Confirmation({ searchParams }: { searchParams: Pro
               <CheckCircle2 className="size-12 text-success" aria-hidden />
             )}
             <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">
-              {enCours ? "Paiement en cours de validation" : c.rdv ? `Merci ${c.client.prenom}, votre rendez-vous est réservé !` : `Merci ${c.client.prenom}, votre commande est confirmée !`}
+              {enCours ? "Paiement en cours de validation" : c.rdv ? `Merci ${c.client.prenom}, votre rendez-vous est réservé !` : resa ? `Merci ${c.client.prenom}, votre réservation est enregistrée !` : `Merci ${c.client.prenom}, votre commande est confirmée !`}
             </h1>
             <p className="mt-3 text-lg text-muted">
               Numéro de commande : <strong className="font-display text-2xl text-ink" data-testid="numero-commande">{c.id}</strong>
@@ -64,7 +65,13 @@ export default async function Confirmation({ searchParams }: { searchParams: Pro
               {c.livraison.mode === "retrait" ? <Store className="size-5 text-brand" aria-hidden /> : <Truck className="size-5 text-brand" aria-hidden />}
               Et maintenant ?
             </h2>
-            {c.rdv ? (
+            {resa ? (
+              <p className="mt-3 text-muted">
+                {c.statut === "annulee"
+                  ? "Cette réservation est annulée. Aucun paiement n'a été pris."
+                  : <>Aucun paiement pour l&apos;instant. Nous vérifions l&apos;article et vous envoyons un lien de paiement sécurisé par e-mail{c.livraison.mode === "retrait" ? <>, ou vous payez sur place au retrait (<strong className="text-ink"><Val v={entreprise.adresse.rue} />, {entreprise.adresse.codePostal} {entreprise.adresse.ville}</strong>)</> : ". L'article part dès réception du paiement"}. Les articles vont au premier client qui paie : si l&apos;article n&apos;est plus disponible, nous vous prévenons.</>}
+              </p>
+            ) : c.rdv ? (
               <p className="mt-3 text-muted">
                 On vous attend le <strong className="text-ink">{dateRdv(c.rdv.debut)}</strong> à la boutique : <strong className="text-ink"><Val v={entreprise.adresse.rue} />, {entreprise.adresse.codePostal} {entreprise.adresse.ville}</strong>, avec votre téléphone.
                 {montantsRdv(c).enBoutique > 0 && <> {montantsRdv(c).enLigne > 0 ? "Reste à payer" : "À payer"} sur place : <strong className="text-ink">{prix(montantsRdv(c).enBoutique)}</strong>.</>}

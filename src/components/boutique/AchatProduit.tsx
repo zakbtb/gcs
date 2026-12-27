@@ -8,7 +8,6 @@ import { boutique, entreprise } from "@/config/entreprise";
 import type { Produit } from "@/lib/types";
 import { prix } from "@/lib/format";
 import { usePanier } from "@/components/panier/PanierProvider";
-import { PaiementBientot } from "./PaiementBientot";
 
 /** Galerie + choix des variantes + quantité + ajout au panier */
 export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false, paiementBientot = false }: { produit: Produit; livraisonTexte: string; paiementEnLigne?: boolean; paiementBientot?: boolean }) {
@@ -196,9 +195,7 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false,
           )}
         </p>
 
-        {paiementBientot ? (
-          <PaiementBientot produit={produit.nom} />
-        ) : reservation ? (
+        {reservation ? (
           <div className="mt-4">
             <fieldset>
               <legend className="mb-2 text-sm font-semibold">Je le récupère :</legend>
@@ -251,7 +248,7 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false,
               </button>
             </div>
             <button type="button" onClick={onAjouter} disabled={maxAjout <= 0} className="btn-accent flex-1">
-              <ShoppingBag className="size-5" aria-hidden /> Ajouter au panier
+              <ShoppingBag className="size-5" aria-hidden /> {paiementBientot ? "Réserver" : "Ajouter au panier"}
             </button>
           </div>
         ) : (
@@ -263,7 +260,10 @@ export function AchatProduit({ produit, livraisonTexte, paiementEnLigne = false,
             </p>
           </div>
         )}
-        {!reservation && !paiementBientot && (
+        {paiementBientot && stock > 0 && (
+          <p className="mt-2 text-center text-xs text-muted">Paiement en ligne bientôt disponible : vous réservez sans payer, nous vous envoyons ensuite un lien de paiement (ou vous payez sur place au retrait).</p>
+        )}
+        {!reservation && (
           <a href={lienWhatsApp(`Bonjour GCS, j'ai une question sur : ${produit.nom}`)} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-brand underline-offset-2 hover:underline">
             <MessageCircle className="size-4" aria-hidden /> Une question ? Écrivez-nous sur WhatsApp
           </a>
