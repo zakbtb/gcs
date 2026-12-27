@@ -6,6 +6,7 @@ import { getPiecesEnStock } from "@/lib/stock-magasin";
 import { dureeRdv, getPlanning, montantAcompte } from "@/lib/rdv";
 import { demoAutorise, paiementSuspendu, stripeActif } from "@/lib/stripe";
 import { meta } from "@/lib/seo";
+import { reservationsRecentes } from "@/lib/reservations-recentes";
 import { Reservation, type ChoixReparation } from "./Reservation";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +22,7 @@ export default async function RendezVous({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   const [tarifs, planning] = await Promise.all([getTarifs(), getPlanning()]);
   const pieces = await getPiecesEnStock(tarifs);
+  const recentes = (await reservationsRecentes(7, 20)).filter((r) => r.rdv).slice(0, 3);
   const sansPaiement = paiementSuspendu();
   const paiement = sansPaiement || stripeActif() || demoAutorise();
 
@@ -53,6 +55,12 @@ export default async function RendezVous({ searchParams }: { searchParams: Promi
         <li className="flex items-center gap-2"><Store className="size-4 text-brand" aria-hidden /> {entreprise.adresse.rue}, {entreprise.adresse.codePostal} {entreprise.adresse.ville}</li>
         <li className="flex items-center gap-2"><CalendarCheck className="size-4 text-brand" aria-hidden /> Sans rendez-vous aussi, aux horaires d&apos;ouverture</li>
       </ul>
+      {recentes.length > 0 && (
+        <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <span className="font-semibold text-success">● Réservé récemment :</span>
+          {recentes.map((r) => <span key={r.id}>{r.quoi} <span className="text-muted">({r.depuis})</span></span>)}
+        </p>
+      )}
       <div className="mt-10">
         {paiement ? (
           <Reservation choix={choix} planning={planning} pas={boutique.rendezVous.pasMinutes} capacite={boutique.rendezVous.parCreneau} sansPaiement={sansPaiement} initial={{ modeleId: sp.modele, reparationId: sp.reparation, qualite: sp.qualite }} />

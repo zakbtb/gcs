@@ -22,7 +22,7 @@ const Etape = ({ n, titre, children }: { n: number; titre: string; children: Rea
   </fieldset>
 );
 
-export function Reservation({ choix, planning, pas, capacite, initial, sansPaiement = false }: { choix: ChoixReparation[]; planning: { jours: JourPlanning[]; occupations: Occupation[] }; pas: number; capacite: number; sansPaiement?: boolean; initial: { modeleId?: string; reparationId?: string; qualite?: string } }) {
+export function Reservation({ choix, planning, pas, capacite, initial, sansPaiement = false }: { choix: ChoixReparation[]; planning: { jours: JourPlanning[]; occupations: Occupation[]; surCommande?: { date: string; min: number } }; pas: number; capacite: number; sansPaiement?: boolean; initial: { modeleId?: string; reparationId?: string; qualite?: string } }) {
   const router = useRouter();
   const modeles = useMemo(() => {
     const m = new Map<string, { id: string; nom: string }[]>();
@@ -38,7 +38,11 @@ export function Reservation({ choix, planning, pas, capacite, initial, sansPaiem
   const reparations = [...new Map(choix.filter((c) => c.modeleId === modeleId).map((c) => [c.reparationId, c.reparation])).entries()];
 
   // Créneaux libres pour la durée de la réparation choisie (30 min tant que rien n'est choisi)
+  // Pièce sur commande : pas de créneau avant son arrivée
+  const limite = choisi?.enStock === false ? planning.surCommande : undefined;
   const creneaux = planning.jours
+    .filter((j) => !limite || j.date >= limite.date)
+    .map((j) => (limite && j.date === limite.date ? { ...j, debutMin: Math.max(j.debutMin, limite.min) } : j))
     .map((j) => ({ ...j, creneaux: heuresPossibles(j, planning.occupations, choisi?.duree ?? 30, pas, capacite) }))
     .filter((j) => j.creneaux.length);
   const premierJour = creneaux.find((j) => j.creneaux.some((c) => c.libre))?.date ?? "";
@@ -166,7 +170,7 @@ export function Reservation({ choix, planning, pas, capacite, initial, sansPaiem
           )}
           {choisi?.enStock !== undefined && (
             <p className={`mt-4 text-sm font-semibold ${choisi.enStock ? "text-success" : "text-brand-strong"}`}>
-              {choisi.enStock ? "Pièce en stock : réparable le jour même." : "Pièce sur commande : choisissez un créneau dans quelques jours, on vous prévient dès qu'elle arrive."}
+              {choisi.enStock ? "Pièce en stock : réparable le jour même." : `Pièce sur commande : premiers créneaux à partir du ${limite ? new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${limite.date}T12:00:00Z`)) : "jour de son arrivée"}, le temps qu'elle arrive.`}
             </p>
           )}
         </Etape>
@@ -186,9 +190,9 @@ export function Reservation({ choix, planning, pas, capacite, initial, sansPaiem
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6" role="radiogroup" aria-label="Heure">
             {jour?.creneaux.map((c) => (
-              <button key={c.heure} type="button" role="radio" aria-checked={heure === c.heure} disabled={!c.libre} onClick={() => setHeure(c.heure)}
+              <button key={c.heure} type="button" role="radio" aria-checked={heure === c.heure} disabled={!c.libre} title={c.libre ? undefined : "Déjà pris"} onClick={() => setHeure(c.heure)}
                 className={`min-h-11 rounded-xl border text-sm font-semibold disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-subtle disabled:line-through ${heure === c.heure ? "border-brand bg-brand text-white" : "border-line bg-white hover:border-ink"}`}>
-                {c.heure.replace(":", "h")}
+                {c.heure.replace(":", "h")}{!c.libre && <span className="sr-only"> : déjà pris</span>}
               </button>
             ))}
           </div>

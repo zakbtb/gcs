@@ -129,6 +129,8 @@ export type Commande = {
     reparationId: string;
     qualite?: string;
     pieceEnStock?: boolean;
+    /** Pièce sur commande : jour où la direction l'a commandée (AAAA-MM-JJ, heure de Paris). */
+    pieceCommandeeLe?: string;
     mode: "total" | "acompte";
   };
   /** Montant payé en ligne s'il diffère du total (acompte) ; le reste se paie en boutique. */

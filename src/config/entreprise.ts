@@ -158,6 +158,31 @@ export const boutique = {
   delaiTexte: "Commandé pour vous, on vous prévient dès réception",
   // Rendez-vous de réparation réservés et payés sur le site (calendrier dans /admin/rendez-vous)
   rendezVous: {
+    // Créneaux gardés pour les clients sans rendez-vous (direction, 28/12/2026) : affichés « indisponibles » sur /rendez-vous,
+    // comme tout créneau pris, sans rien dire de plus. Heures creuses PROPOSÉES par Claude, à changer ici (jour 1 = lundi … 6 = samedi).
+    // Chaque créneau peut être libéré ou ajouté au cas par cas dans /admin/rendez-vous.
+    // Pièce pas en stock au magasin (direction, 28/12/2026) : commandée le jour même avant heureLimite (jours de commande),
+    // sinon le jour de commande suivant ; reçue le lendemain (pas de livraison le dimanche ni les jours fermés) ;
+    // premier créneau proposé ce jour-là à partir de heureArrivee. Valeurs PROPOSÉES, à changer ici.
+    // Jours fermés décidés par la direction (en plus de ceux réglés dans /admin/rendez-vous) : 1er janvier 2027 (décidé le 27/12/2026).
+    joursFermes: ["2027-01-01"],
+    pieceSurCommande: {
+      heureLimite: "19:00",
+      joursCommande: [1, 2, 3, 4, 5], // lundi à vendredi : une réservation du samedi ou du dimanche est commandée lundi, RDV mardi
+      joursLivraison: [1, 2, 3, 4, 5, 6],
+      heureArrivee: "14:00",
+    },
+    sansRdv: {
+      dureeMinutes: 30,
+      heures: {
+        1: ["10:00", "14:00"],
+        2: ["10:00", "14:00"],
+        3: ["10:00", "14:00"],
+        4: ["10:00", "14:00"],
+        5: ["10:00", "15:00"],
+        6: ["10:00", "14:00"],
+      } as Record<number, string[]>,
+    },
     // Temps bloqué dans le calendrier par réparation (minutes), iPhone. Ordre donné par la direction le 25/12/2026
     // (écran 20 < batterie = caméra < connecteur = haut-parleur = écouteur < boutons ; lentille et vitre 20), durées proposées par Claude.
     durees: {
