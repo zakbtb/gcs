@@ -173,6 +173,10 @@ export const boutique = {
       arrondi: 10,
       pourcentageSinon: 50, // réparations sans forfait connu : moitié du prix, arrondie
     },
+    // Code promo sur la main-d'œuvre des réparations réservées en ligne (DÉCIDÉ par la direction le 27/12/2026 : -20 %).
+    // Remise = pourcentage du forfait ci-dessus, arrondie aux 5 € au-dessus (on n'affiche jamais la main-d'œuvre).
+    // Réparations sans forfait connu : pas de remise. Valable pour une réservation faite entre debut et fin (heure de Paris).
+    codePromo: { code: "FIN2026", pourcent: 20, arrondi: 5, debut: "2026-12-28T00:00:00+01:00", fin: "2026-12-31T23:59:59+01:00" },
     joursAffiches: 14, // jours proposés au client
     delaiMinimumMinutes: 60, // on ne peut pas réserver un créneau qui commence dans moins d'une heure
     reserveMinutes: 20, // un créneau est gardé 20 min pendant le paiement, puis libéré s'il n'est pas payé

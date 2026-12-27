@@ -83,11 +83,31 @@ export function creneauLibre(p: Planning, date: string, heure: string, duree: nu
   return Boolean(jour && heuresPossibles(jour, p.occupations, duree, cfg.pasMinutes, cfg.parCreneau).find((c) => c.heure === heure)?.libre);
 }
 
+/** Forfait de main-d'œuvre connu pour cette réparation (undefined sinon). */
+function forfaitMainOeuvre(reparationId: string, modeleNom: string): number | undefined {
+  const a = cfg.acompte;
+  const generation = Number(/iPhone (\d+)/.exec(modeleNom)?.[1] ?? 0);
+  return reparationId === "ecran" && generation >= 15 ? a.forfaitEcranDepuisIphone15 : a.forfaits[reparationId];
+}
+
+/**
+ * Remise du code promo : null si le code n'existe pas ou n'est plus valable,
+ * 0 si la réparation n'a pas de forfait connu, sinon le montant (arrondi aux 5 € au-dessus).
+ */
+export function remiseCodePromo(code: string, reparationId: string, modeleNom: string, maintenant = new Date()): number | null {
+  const p = cfg.codePromo;
+  if (!p || code.trim().toUpperCase() !== p.code) return null;
+  const t = maintenant.getTime();
+  if (t < Date.parse(p.debut) || t > Date.parse(p.fin)) return null;
+  const forfait = forfaitMainOeuvre(reparationId, modeleNom);
+  if (forfait == null) return 0;
+  return Math.ceil((forfait * p.pourcent) / 100 / p.arrondi) * p.arrondi;
+}
+
 /** Acompte : prix moins le forfait de main-d'œuvre (la pièce), arrondi à la dizaine au-dessus, jamais plus que le prix. */
 export function montantAcompte(total: number, reparationId: string, modeleNom: string) {
   const a = cfg.acompte;
-  const generation = Number(/iPhone (\d+)/.exec(modeleNom)?.[1] ?? 0);
-  const forfait = reparationId === "ecran" && generation >= 15 ? a.forfaitEcranDepuisIphone15 : a.forfaits[reparationId];
+  const forfait = forfaitMainOeuvre(reparationId, modeleNom);
   const base = forfait != null ? total - forfait : (total * a.pourcentageSinon) / 100;
   const acompte = Math.ceil(Math.max(base, 1) / a.arrondi) * a.arrondi;
   return arrondi(Math.min(total, acompte));
@@ -122,6 +142,7 @@ export type DonneesRdv = {
   date: string;
   heure: string;
   mode: "total" | "acompte";
+  codePromo?: string;
   client: Commande["client"];
   note?: string;
   fournisseur: "stripe" | "demo";
@@ -134,7 +155,14 @@ export async function creerRdv(d: DonneesRdv) {
   if (!creneauLibre(await getPlanning(), d.date, d.heure, r.duree)) return { ok: false as const, erreur: "Ce créneau vient d'être pris ou n'est plus disponible : choisissez-en un autre." };
 
   const maintenant = new Date();
-  const total = r.prix;
+  let remise = 0;
+  if (d.codePromo) {
+    const x = remiseCodePromo(d.codePromo, d.reparationId, r.modele.nom, maintenant);
+    if (x == null) return { ok: false as const, erreur: "Ce code promo n'est pas valable." };
+    if (x === 0) return { ok: false as const, erreur: "Ce code promo ne s'applique pas à cette réparation." };
+    remise = Math.min(x, r.prix);
+  }
+  const total = arrondi(r.prix - remise);
   const nom = `${r.rep.nom} ${r.modele.nom}`;
   const commande: Commande = {
     id: `GCS-${maintenant.toISOString().slice(2, 10).replace(/-/g, "")}-${idAleatoire(4)}`,
@@ -148,7 +176,7 @@ export async function creerRdv(d: DonneesRdv) {
     lignes: [{
       produitId: PRODUIT_RDV,
       nom: `Réparation : ${nom}`,
-      variante: [r.qualite, `RDV ${dateRdv(debut)}`].filter(Boolean).join(" · "),
+      variante: [r.qualite, `RDV ${dateRdv(debut)}`, remise ? `code ${cfg.codePromo.code} : -${remise} €` : ""].filter(Boolean).join(" · "),
       image: "/marque/gcs-symbole-couleur.svg",
       prixUnitaire: total,
       quantite: 1,
@@ -157,7 +185,7 @@ export async function creerRdv(d: DonneesRdv) {
     sousTotal: total,
     fraisLivraison: 0,
     total,
-    ...(d.mode === "acompte" ? { aPayerEnLigne: montantAcompte(total, d.reparationId, r.modele.nom) } : {}),
+    ...(d.mode === "acompte" ? { aPayerEnLigne: Math.min(total, montantAcompte(r.prix, d.reparationId, r.modele.nom)) } : {}),
     rdv: {
       debut, dureeMinutes: r.duree, modele: r.modele.nom, modeleId: r.modele.id, reparation: r.rep.nom, reparationId: d.reparationId,
       ...(r.qualite ? { qualite: r.qualite } : {}), ...(r.pieceEnStock !== undefined ? { pieceEnStock: r.pieceEnStock } : {}), mode: d.mode,

@@ -53,7 +53,26 @@ export function Reservation({ choix, planning, pas, capacite, initial }: { choix
   const [erreur, setErreur] = useState("");
   const [envoi, setEnvoi] = useState(false);
   const resume = useRef<HTMLParagraphElement>(null);
-  const acompteUtile = choisi && choisi.acompte < choisi.prix;
+  // Code promo : vérifié par le serveur, qui renvoie seulement la remise
+  const [codeSaisi, setCodeSaisi] = useState("");
+  const [promo, setPromo] = useState<{ code: string; remise: number; pour: string } | null>(null);
+  const [promoMsg, setPromoMsg] = useState("");
+  const clePromo = choisi ? `${choisi.modeleId}|${choisi.reparationId}|${choisi.qualite}` : "";
+  const remise = promo && promo.pour === clePromo ? promo.remise : 0;
+  const prixFinal = choisi ? Math.round((choisi.prix - remise) * 100) / 100 : 0;
+  const acompteFinal = choisi ? Math.min(choisi.acompte, prixFinal) : 0;
+  const acompteUtile = choisi && acompteFinal < prixFinal;
+
+  async function appliquerCode() {
+    if (!choisi || !codeSaisi.trim()) return;
+    setPromoMsg("");
+    try {
+      const res = await fetch("/api/rdv/code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: codeSaisi, modeleId: choisi.modeleId, reparationId: choisi.reparationId, qualite: choisi.qualite || undefined }) });
+      const r = await res.json();
+      if (r.ok) { setPromo({ code: r.code, remise: r.remise, pour: clePromo }); setPromoMsg(`Code ${r.code} appliqué : -${prixCourt(r.remise)}`); }
+      else { setPromo(null); setPromoMsg(r.erreur ?? "Ce code promo n'est pas valable."); }
+    } catch { setPromoMsg("Connexion impossible, réessayez."); }
+  }
 
   async function envoyer(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -80,7 +99,7 @@ export function Reservation({ choix, planning, pas, capacite, initial }: { choix
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          modeleId, reparationId: repId, qualite: choisi!.qualite || undefined, date, heure, mode: acompteUtile ? mode : "total",
+          modeleId, reparationId: repId, qualite: choisi!.qualite || undefined, date, heure, mode: acompteUtile ? mode : "total", codePromo: remise ? promo!.code : undefined,
           client: { prenom: v("prenom"), nom: v("nom"), email: v("email"), telephone: v("telephone") }, note: v("note") || undefined, cgv: true,
         }),
       });
@@ -199,18 +218,32 @@ export function Reservation({ choix, planning, pas, capacite, initial }: { choix
             {choisi?.qualite && <p className="text-white/80">{choisi.qualite}</p>}
             <p className="mt-1 text-white/80 first-letter:uppercase">{heure && jour ? `${jour.libelle.replace(/^(Aujourd'hui|Demain), /, "")} à ${heure.replace(":", "h")}` : "Jour et heure à choisir"}</p>
             <p className="mt-5 text-sm text-white/60">Prix TTC pièce + main-d&apos;œuvre</p>
-            <p className="font-display text-5xl font-bold tracking-tight">{choisi ? prixCourt(choisi.prix) : "— €"}</p>
+            <p className="font-display text-5xl font-bold tracking-tight">
+              {choisi ? prixCourt(prixFinal) : "— €"}
+              {remise > 0 && <span className="ml-2 align-middle text-lg font-medium text-white/60 line-through">{prixCourt(choisi!.prix)}</span>}
+            </p>
+            {choisi && (
+              <div className="mt-4">
+                <label htmlFor="rdv-code" className="text-sm text-white/60">Code promo</label>
+                <div className="mt-1 flex gap-2">
+                  <input id="rdv-code" value={codeSaisi} onChange={(e) => setCodeSaisi(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); appliquerCode(); } }}
+                    className="min-h-11 w-full min-w-0 rounded-xl border border-white/20 bg-white/10 px-3 text-sm uppercase text-white placeholder:text-white/40 focus:border-cyan focus:outline-none" placeholder="Votre code" autoComplete="off" />
+                  <button type="button" onClick={appliquerCode} className="min-h-11 shrink-0 rounded-xl bg-white/15 px-4 text-sm font-semibold hover:bg-white/25">Appliquer</button>
+                </div>
+                {promoMsg && <p className="mt-1.5 text-sm text-white/80" role="status">{promoMsg}</p>}
+              </div>
+            )}
             {choisi && (
               <div className="mt-5 space-y-2" role="radiogroup" aria-label="Paiement">
                 {acompteUtile && (
                   <label className={`flex cursor-pointer gap-3 rounded-2xl border p-3 text-sm ${mode === "acompte" ? "border-cyan bg-white/10" : "border-white/15"}`}>
                     <input type="radio" name="mode" checked={mode === "acompte"} onChange={() => setMode("acompte")} className="mt-0.5 accent-cyan" />
-                    <span><strong>Acompte de {prixCourt(choisi.acompte)}</strong> maintenant<span className="block text-white/70">et {prixCourt(Math.round((choisi.prix - choisi.acompte) * 100) / 100)} à la boutique</span></span>
+                    <span><strong>Acompte de {prixCourt(acompteFinal)}</strong> maintenant<span className="block text-white/70">et {prixCourt(Math.round((prixFinal - acompteFinal) * 100) / 100)} à la boutique</span></span>
                   </label>
                 )}
                 <label className={`flex cursor-pointer gap-3 rounded-2xl border p-3 text-sm ${mode === "total" || !acompteUtile ? "border-cyan bg-white/10" : "border-white/15"}`}>
                   <input type="radio" name="mode" checked={mode === "total" || !acompteUtile} onChange={() => setMode("total")} className="mt-0.5 accent-cyan" />
-                  <span><strong>Tout payer en ligne : {prixCourt(choisi.prix)}</strong><span className="block text-white/70">rien à régler sur place</span></span>
+                  <span><strong>Tout payer en ligne : {prixCourt(prixFinal)}</strong><span className="block text-white/70">rien à régler sur place</span></span>
                 </label>
               </div>
             )}
@@ -224,7 +257,7 @@ export function Reservation({ choix, planning, pas, capacite, initial }: { choix
             <p ref={resume} tabIndex={-1} role="alert" className={erreur ? "rounded-xl bg-white/10 p-3 text-sm font-medium" : "sr-only"}>{erreur}</p>
             <button className="btn-accent w-full" disabled={envoi}>
               {envoi ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Lock className="size-5" aria-hidden />}
-              {choisi ? `Réserver et payer ${prixCourt(acompteUtile && mode === "acompte" ? choisi.acompte : choisi.prix)}` : "Réserver"}
+              {choisi ? `Réserver et payer ${prixCourt(acompteUtile && mode === "acompte" ? acompteFinal : prixFinal)}` : "Réserver"}
             </button>
             <p className="text-center text-xs text-white/55">Paiement sécurisé. Un empêchement ? Appelez-nous pour déplacer le rendez-vous.</p>
           </div>
