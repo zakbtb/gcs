@@ -67,7 +67,7 @@ export default async function Confirmation({ searchParams }: { searchParams: Pro
             {c.rdv ? (
               <p className="mt-3 text-muted">
                 On vous attend le <strong className="text-ink">{dateRdv(c.rdv.debut)}</strong> à la boutique : <strong className="text-ink"><Val v={entreprise.adresse.rue} />, {entreprise.adresse.codePostal} {entreprise.adresse.ville}</strong>, avec votre téléphone.
-                {montantsRdv(c).enBoutique > 0 && <> Reste à payer sur place : <strong className="text-ink">{prix(montantsRdv(c).enBoutique)}</strong>.</>}
+                {montantsRdv(c).enBoutique > 0 && <> {montantsRdv(c).enLigne > 0 ? "Reste à payer" : "À payer"} sur place : <strong className="text-ink">{prix(montantsRdv(c).enBoutique)}</strong>.</>}
                 {" "}Un empêchement ? Appelez-nous pour déplacer le rendez-vous.
               </p>
             ) : c.livraison.mode === "retrait" ? (

@@ -13,8 +13,8 @@ export function RecapCommande({ commande: c }: { commande: Commande }) {
           <div className="flex justify-between gap-4"><dt className="text-muted">Réparation</dt><dd className="text-right font-medium">{c.rdv.reparation}{c.rdv.qualite && <span className="block text-sm font-normal text-muted">{c.rdv.qualite}</span>}</dd></div>
           <div className="flex justify-between gap-4"><dt className="text-muted">Quand</dt><dd className="text-right font-medium first-letter:uppercase">{dateRdv(c.rdv.debut)}</dd></div>
           <div className="flex justify-between gap-4 border-t border-line pt-3"><dt className="text-muted">Prix TTC de la réparation</dt><dd className="font-semibold">{prix(c.total)}</dd></div>
-          <div className="flex justify-between gap-4"><dt className="text-muted">{enBoutique > 0 ? "Acompte payé en ligne" : "Payé en ligne"}</dt><dd>{prix(enLigne)}</dd></div>
-          {enBoutique > 0 && <div className="flex justify-between gap-4 text-lg font-semibold"><dt>Reste à payer en boutique</dt><dd className="font-display text-2xl font-bold">{prix(enBoutique)}</dd></div>}
+          {enLigne > 0 && <div className="flex justify-between gap-4"><dt className="text-muted">{enBoutique > 0 ? "Acompte payé en ligne" : "Payé en ligne"}</dt><dd>{prix(enLigne)}</dd></div>}
+          {enBoutique > 0 && <div className="flex justify-between gap-4 text-lg font-semibold"><dt>{enLigne > 0 ? "Reste à payer" : "À payer"} en boutique</dt><dd className="font-display text-2xl font-bold">{prix(enBoutique)}</dd></div>}
         </dl>
         <p className="mt-5 rounded-2xl bg-surface p-4 text-sm text-muted">Garantie 6 mois pièces et main-d&apos;œuvre. {c.client.prenom} {c.client.nom} · {c.client.telephone}</p>
       </aside>

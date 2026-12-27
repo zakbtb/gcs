@@ -117,8 +117,8 @@ export async function envoyerConfirmationRdv(c: Commande) {
 <tr><td style="padding:6px 0;color:#4b5568">Réparation</td><td style="text-align:right">${esc(c.rdv.reparation)}${c.rdv.qualite ? ` (${esc(c.rdv.qualite)})` : ""}</td></tr>
 <tr><td style="padding:6px 0;color:#4b5568">Rendez-vous</td><td style="text-align:right"><strong>${esc(quand)}</strong></td></tr>
 <tr><td style="padding:6px 0;color:#4b5568">Prix TTC</td><td style="text-align:right">${prix(c.total)}</td></tr>
-<tr><td style="padding:6px 0;color:#4b5568">${enBoutique > 0 ? "Acompte payé en ligne" : "Payé en ligne"}</td><td style="text-align:right">${prix(enLigne)}</td></tr>
-${enBoutique > 0 ? `<tr><td style="padding:6px 0;font-weight:bold">Reste à payer en boutique</td><td style="text-align:right;font-weight:bold">${prix(enBoutique)}</td></tr>` : ""}</table>`;
+${enLigne > 0 ? `<tr><td style="padding:6px 0;color:#4b5568">${enBoutique > 0 ? "Acompte payé en ligne" : "Payé en ligne"}</td><td style="text-align:right">${prix(enLigne)}</td></tr>` : ""}
+${enBoutique > 0 ? `<tr><td style="padding:6px 0;font-weight:bold">${enLigne > 0 ? "Reste à payer" : "À payer"} en boutique</td><td style="text-align:right;font-weight:bold">${prix(enBoutique)}</td></tr>` : ""}</table>`;
   const adresse = `${esc(entreprise.adresse.rue)}, ${esc(entreprise.adresse.codePostal)} ${esc(entreprise.adresse.ville)}`;
   await envoyerMail({
     to: c.client.email,
@@ -132,13 +132,13 @@ ${detail}
 <p><a href="${lien}" style="display:inline-block;background:#d8ff3e;color:#160c33;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Voir mon rendez-vous</a></p>
 <p style="font-size:13px;color:#4b5568">Garantie ${boutique.garantieReparationMois} mois pièces et main-d'œuvre.</p>`,
     ),
-    text: `Merci ${c.client.prenom}, votre rendez-vous ${c.id} est réservé : ${c.rdv.reparation} ${c.rdv.modele}, ${quand}. Payé en ligne : ${prix(enLigne)}.${enBoutique > 0 ? ` Reste en boutique : ${prix(enBoutique)}.` : ""} Adresse : ${entreprise.adresse.rue}, ${entreprise.adresse.codePostal} ${entreprise.adresse.ville}. ${lien}`,
+    text: `Merci ${c.client.prenom}, votre rendez-vous ${c.id} est réservé : ${c.rdv.reparation} ${c.rdv.modele}, ${quand}. ${enLigne > 0 ? `Payé en ligne : ${prix(enLigne)}.` : ""}${enBoutique > 0 ? ` Reste en boutique : ${prix(enBoutique)}.` : ""} Adresse : ${entreprise.adresse.rue}, ${entreprise.adresse.codePostal} ${entreprise.adresse.ville}. ${lien}`,
   });
   const admin = adresseAdmin();
   if (admin) {
     await envoyerMail({
       to: admin,
-      subject: `📅 RDV ${quand} – ${c.rdv.reparation} ${c.rdv.modele} (${enBoutique > 0 ? `acompte ${prix(enLigne)}` : "payé"})`,
+      subject: `📅 RDV ${quand} – ${c.rdv.reparation} ${c.rdv.modele} (${enLigne === 0 ? "à payer en boutique" : enBoutique > 0 ? `acompte ${prix(enLigne)}` : "payé"})`,
       html: gabarit(
         "Nouveau rendez-vous",
         `<h1 style="font-size:20px">Nouveau rendez-vous ${esc(c.id)}</h1><p>${esc(c.client.prenom)} ${esc(c.client.nom)} · ${esc(c.client.telephone)} · ${esc(c.client.email)}</p>${detail}${c.rdv.pieceEnStock === false ? "<p><strong>⚠️ Pièce indiquée sur commande au moment de la réservation : la commander.</strong></p>" : ""}${c.note ? `<p>Note du client : ${esc(c.note)}</p>` : ""}<p><a href="${entreprise.siteUrl}/admin/rendez-vous">Ouvrir le calendrier</a></p>`,

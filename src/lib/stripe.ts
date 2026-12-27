@@ -43,6 +43,7 @@ export function demoAutorise(): boolean {
  * mais le simulateur garde le formulaire de demande de rendez-vous.
  */
 export function reservationPayanteOuverte(): boolean {
+  if (paiementSuspendu()) return true; // réservation sans paiement, réglée en boutique
   return (stripeActif() && !modeTestStripe()) || demoAutorise();
 }
 
@@ -51,6 +52,12 @@ export function reservationPayanteOuverte(): boolean {
  * en production seulement si boutique.venteProduitsEnLigne vaut true. Sinon : réservation WhatsApp.
  */
 export function venteProduitsOuverte(): boolean {
+  if (paiementSuspendu()) return false;
   if (demoAutorise()) return true;
   return stripeActif() && (modeTestStripe() || boutique.venteProduitsEnLigne);
+}
+
+/** Paiement en ligne suspendu par la direction : rendez-vous sans paiement, produits « bientôt disponible ». */
+export function paiementSuspendu(): boolean {
+  return Boolean(boutique.paiementEnLigneSuspendu);
 }

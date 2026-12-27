@@ -69,7 +69,8 @@ export type StatutCommande =
   | "prete_retrait"
   | "livree"
   | "annulee"
-  | "paiement_refuse";
+  | "paiement_refuse"
+  | "reservee";
 
 export type LigneCommande = {
   produitId: string;
@@ -107,7 +108,7 @@ export type Commande = {
   fraisLivraison: number;
   total: number;
   paiement: {
-    fournisseur: "stripe" | "demo";
+    fournisseur: "stripe" | "demo" | "boutique";
     reference?: string;
     payeLe?: string;
     erreur?: string;

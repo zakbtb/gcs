@@ -41,7 +41,7 @@ export default async function DetailCommande({ params }: { params: Promise<{ id:
                 <tr><td colSpan={2} className="py-2 font-semibold">Total TTC</td><td className="py-2 text-right text-lg font-bold">{prix(c.total)}</td></tr>
                 {c.aPayerEnLigne != null && (
                   <>
-                    <tr><td colSpan={2} className="py-2 text-muted">Acompte payé en ligne</td><td className="py-2 text-right">{prix(c.aPayerEnLigne)}</td></tr>
+                    <tr><td colSpan={2} className="py-2 text-muted">{c.aPayerEnLigne === 0 ? "Rien payé en ligne" : "Acompte payé en ligne"}</td><td className="py-2 text-right">{prix(c.aPayerEnLigne)}</td></tr>
                     <tr><td colSpan={2} className="py-2 font-semibold text-accent-strong">Reste à encaisser en boutique</td><td className="py-2 text-right text-lg font-bold text-accent-strong">{prix(Math.round((c.total - c.aPayerEnLigne) * 100) / 100)}</td></tr>
                   </>
                 )}
@@ -89,7 +89,7 @@ export default async function DetailCommande({ params }: { params: Promise<{ id:
             {c.livraison.mode === "livraison" && <p className="mt-2">{c.livraison.adresse}{c.livraison.complement && <><br />{c.livraison.complement}</>}<br />{c.livraison.codePostal} {c.livraison.ville}</p>}
             {c.note && <><h2 className="mt-4 font-semibold">Remarque du client</h2><p className="mt-2 whitespace-pre-wrap">{c.note}</p></>}
             <h2 className="mt-4 font-semibold">Paiement</h2>
-            <p className="mt-2">{c.paiement.fournisseur === "stripe" ? "Stripe" : "Démo"}{c.paiement.reference && <><br /><code className="text-xs">{c.paiement.reference}</code></>}{c.paiement.payeLe && <><br />Payé le {dateFr(c.paiement.payeLe, true)}</>}</p>
+            <p className="mt-2">{c.paiement.fournisseur === "stripe" ? "Stripe" : c.paiement.fournisseur === "boutique" ? "À payer en boutique" : "Démo"}{c.paiement.reference && <><br /><code className="text-xs">{c.paiement.reference}</code></>}{c.paiement.payeLe && <><br />Payé le {dateFr(c.paiement.payeLe, true)}</>}</p>
             <p className="mt-1 text-xs text-muted">E-mail de confirmation : {c.emailEnvoye ? "envoyé" : "non envoyé"}</p>
           </section>
         </div>

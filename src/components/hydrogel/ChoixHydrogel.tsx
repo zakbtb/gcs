@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, MessageCircle, Search, ShoppingBag } from "lucide-react";
 import { usePanier } from "@/components/panier/PanierProvider";
+import { PaiementBientot } from "@/components/boutique/PaiementBientot";
 import { hydrogel } from "@/config/entreprise";
 import { prix } from "@/lib/format";
 import { lienWhatsApp, messageReservation } from "@/lib/whatsapp";
@@ -12,7 +13,7 @@ type Marque = { id: string; nom: string; modeles: string[] };
 const sansAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 /** Sélecteur en 3 étapes : marque, modèle, type de film. Ajout au panier (ou réservation WhatsApp si la vente en ligne est fermée). */
-export function ChoixHydrogel({ marques, venteEnLigne = false }: { marques: Marque[]; venteEnLigne?: boolean }) {
+export function ChoixHydrogel({ marques, venteEnLigne = false, paiementBientot = false }: { marques: Marque[]; venteEnLigne?: boolean; paiementBientot?: boolean }) {
   const { ajouter } = usePanier();
   const [ajoute, setAjoute] = useState(false);
   const [marqueId, setMarqueId] = useState("");
@@ -142,7 +143,9 @@ export function ChoixHydrogel({ marques, venteEnLigne = false }: { marques: Marq
           {hydrogel.afficherPrixBarre && <span className="text-lg text-white/60 line-through">{prix(type.prixBarre)}</span>}
           <span className="text-sm text-white/70">TTC, pose comprise</span>
         </p>
-        {venteEnLigne ? (
+        {paiementBientot ? (
+          <PaiementBientot sombre />
+        ) : venteEnLigne ? (
           <>
             <button type="button" disabled={!pret} className={`btn-accent mt-5 w-full ${pret ? "" : "opacity-50"}`}
               onClick={() => {
@@ -176,7 +179,7 @@ export function ChoixHydrogel({ marques, venteEnLigne = false }: { marques: Marq
             <MessageCircle className="size-5" aria-hidden /> Réserver
           </button>
         )}
-        {!venteEnLigne && <p className="mt-3 text-xs text-white/70">{pret ? "La réservation s'envoie sur WhatsApp. Pose en boutique, en quelques minutes." : "Choisissez la marque et le modèle pour réserver."}</p>}
+        {!venteEnLigne && !paiementBientot && <p className="mt-3 text-xs text-white/70">{pret ? "La réservation s'envoie sur WhatsApp. Pose en boutique, en quelques minutes." : "Choisissez la marque et le modèle pour réserver."}</p>}
       </aside>
     </div>
   );
