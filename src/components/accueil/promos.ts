@@ -16,17 +16,6 @@ type Promo = {
 /** Promos du moment. Prix TTC, cohérents avec data/tarifs-reparation.json. Pas de promo « pour remplir » : une promo retirée, c'est une ligne supprimée ici. */
 export const PROMOS: Promo[] = [
   {
-    id: "snap-ss06",
-    surtitre: "Nouveau",
-    titre: "Snapchat bloqué, erreur SS06",
-    prix: "35 €",
-    note: "Prix TTC. Vous ne payez que si Snapchat se rouvre.",
-    image: "/promos/diagnostic.jpg",
-    alt: "Téléphone posé sur un socle",
-    href: "/reparation-telephone-montpellier#rendez-vous",
-    action: "Prendre rendez-vous",
-  },
-  {
     id: "verre-trempe",
     surtitre: "Protection",
     titre: "Verre trempé",
@@ -50,3 +39,16 @@ export const PROMOS: Promo[] = [
   },
 ];
 
+
+/** Retirée du site le 28/12/2026 (direction, « pour le moment ») : remettre dans PROMOS pour la réafficher. */
+export const PROMO_SS06_EN_PAUSE: Promo = {
+    id: "snap-ss06",
+    surtitre: "Nouveau",
+    titre: "Snapchat bloqué, erreur SS06",
+    prix: "35 €",
+    note: "Prix TTC. Vous ne payez que si Snapchat se rouvre.",
+    image: "/promos/diagnostic.jpg",
+    alt: "Téléphone posé sur un socle",
+    href: "/reparation-telephone-montpellier#rendez-vous",
+    action: "Prendre rendez-vous",
+  };

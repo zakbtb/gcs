@@ -6,7 +6,6 @@ import {
 import { HeroPage, EnTeteSection } from "@/components/ui/Section";
 import { Simulateur } from "@/components/reparation/Simulateur";
 import { FormulaireRdv } from "@/components/reparation/FormulaireRdv";
-import { BanniereSnap } from "@/components/reparation/BanniereSnap";
 import { Accordeon } from "@/components/ui/Accordeon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { boutique, entreprise } from "@/config/entreprise";
@@ -56,7 +55,7 @@ export default async function PageReparation() {
     <>
       <JsonLd data={faqJsonLd(faq)} />
       <JsonLd data={arianeJsonLd(ariane)} />
-      <BanniereSnap />
+      {/* Bannière Snapchat SS06 retirée le 28/12/2026 (direction, « pour le moment ») : <BanniereSnap /> pour la remettre. */}
       <HeroPage
         ariane={[{ nom: "Accueil", href: "/" }, { nom: "Réparation" }]}
         surtitre="Réparation de smartphones · Montpellier"
