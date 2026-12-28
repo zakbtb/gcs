@@ -37,9 +37,9 @@ export const entreprise = {
     latitude: 43.592316 as number | null, // Base Adresse Nationale (api-adresse.data.gouv.fr)
     longitude: 3.884157 as number | null,
   },
-  telephone: "06 15 98 75 93",
+  telephone: "07 59 15 85 32",
   // Format international sans espace, utilisé pour les liens « Appeler »
-  telephoneLien: "+33615987593",
+  telephoneLien: "+33759158532",
   email: "contact@gcs34.fr",
   emailDonneesPersonnelles: "contact@gcs34.fr",
 
@@ -151,7 +151,7 @@ export const boutique = {
   // Délai laissé à un client pour payer avant de passer au suivant (heures), affiché dans l'admin.
   delaiPaiementReservationHeures: 24,
   // Numéro WhatsApp (format international sans +) pour les réservations
-  whatsapp: "33615987593",
+  whatsapp: "33759158532",
   // Délai des produits commandés sur demande (commande passée avant heureLimite)
   delaiSurCommande: "sur commande",
   // Phrase complète affichée sur le site
